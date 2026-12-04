@@ -1449,8 +1449,8 @@ function CategoryNav({
                 onSelect(category);
                 setExpandedCategory(category);
               }}
-              className={`magi-home-category-trigger relative z-10 inline-flex w-max max-w-full shrink-0 items-center gap-1.5 px-2 py-2 rounded-md text-sm font-bold transition-all whitespace-nowrap ${
-                mobile ? 'border-b-2 rounded-none' : 'border-l-4'
+              className={`magi-home-category-trigger relative z-10 inline-flex w-max max-w-full shrink-0 items-center gap-1.5 px-2 py-2 rounded-md text-sm font-bold transition-all ${
+                mobile ? 'whitespace-nowrap border-b-2 rounded-none' : 'whitespace-normal text-left border-l-4'
               } ${
                 isSelected
                   ? activeClass
@@ -1458,7 +1458,7 @@ function CategoryNav({
                     ? 'magi-home-light-nav-item border-transparent'
                     : 'text-gray-500 hover:bg-black/5 border-transparent'
               }`}
-              style={{ width: 'max-content', maxWidth: '100%', flex: '0 0 auto' }}
+              style={mobile ? { width: 'max-content', maxWidth: '100%', flex: '0 0 auto' } : undefined}
               data-selected={isSelected ? 'true' : 'false'}
             >
               <Icon size={16} />
@@ -3243,7 +3243,7 @@ function FrostHome() {
               )}
             </div>
 
-            {!normalizedQuery && selectedCategories.has('character_story') && (
+            {!normalizedQuery && (
               <KanaR18HomeBanner theme={theme} />
             )}
             <StableFolderColumns groups={displayedGroups} theme={theme} />

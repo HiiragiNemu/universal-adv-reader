@@ -41,7 +41,7 @@ export default function LocalStoryPicker({ theme }: LocalStoryPickerProps) {
   };
 
   return (
-    <div className="relative">
+    <div className="magi-local-story-picker relative">
       <input
         ref={inputRef}
         className="sr-only"
@@ -54,7 +54,7 @@ export default function LocalStoryPicker({ theme }: LocalStoryPickerProps) {
         type="button"
         disabled={busy}
         onClick={() => inputRef.current?.click()}
-        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap transition-all disabled:cursor-wait disabled:opacity-60 ${
+        className={`magi-local-story-picker-button flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold whitespace-nowrap transition-all disabled:cursor-wait disabled:opacity-60 ${
           isNightTheme(theme)
             ? 'bg-blue-900/30 border-blue-800 text-blue-300 hover:bg-blue-900/50'
             : theme === 'light' || theme === 'paper'

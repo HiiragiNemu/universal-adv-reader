@@ -38,6 +38,7 @@ import {
 import AboutModal from '@/components/AboutModal';
 import FloatingWindow from '@/components/FloatingWindow';
 import DraggableReaderWidget from '@/components/DraggableReaderWidget';
+import LocalStoryPicker from '@/components/LocalStoryPicker';
 import ReaderFontSettings from '@/components/ReaderFontSettings';
 import {
   KanaR18KeySettingsSection,
@@ -2325,9 +2326,12 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     )}
                   </div>
                   <div className="magi-reader-utility-actions">
-                    <Link href="/" className="magi-reader-utility-button">
-                      🏠 返回首页
-                    </Link>
+                    <div className="magi-reader-utility-home-stack">
+                      <Link href="/" className="magi-reader-utility-button">
+                        🏠 返回首页
+                      </Link>
+                      <LocalStoryPicker theme={theme} />
+                    </div>
                     <button
                       type="button"
                       onClick={() => setAboutOpen(true)}
@@ -2335,6 +2339,16 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     >
                       🔗 我的工具与动态
                     </button>
+                    {!isLocal && !isEditMode && !loadError && (
+                      <div className="magi-reader-utility-voice-actions">
+                        <VoiceSequenceControls
+                          onStart={startLegacyVoiceSequence}
+                          count={legacyVoiceSequence.length}
+                          disabled={loading || legacyVoiceRouteLoading || Boolean(effectiveLegacyVoiceError)}
+                          sourceLabel={mode === 'cn' ? '中文版本原作事件' : mode === 'split' ? '双语模式：日文版本原作事件' : '日文版本原作事件'}
+                        />
+                      </div>
+                    )}
                     <div
                       className="magi-reader-utility-theme-switcher"
                       role="group"
@@ -2731,14 +2745,6 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
             </details> : null}
             {nativeCorrespondenceState.loading && <p role="status" className="mb-4 text-xs opacity-60">正在载入原作事件对应…</p>}
             {nativePresentationState.error && <p role="alert" className="mb-4 text-sm text-red-600">{nativePresentationState.error}</p>}
-            {voicePanelExpanded && !loadError && <div className="mb-4">
-              <VoiceSequenceControls
-                onStart={startLegacyVoiceSequence}
-                count={legacyVoiceSequence.length}
-                disabled={loading || legacyVoiceRouteLoading || Boolean(effectiveLegacyVoiceError)}
-                sourceLabel={mode === 'cn' ? '中文版本原作事件' : mode === 'split' ? '双语模式：日文版本原作事件' : '日文版本原作事件'}
-              />
-            </div>}
             {voicePanelExpanded && detachedLegacyVoiceCues.length > 0 && !loadError && (
               <section
                 data-voice-detached="true"

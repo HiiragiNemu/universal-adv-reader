@@ -171,9 +171,9 @@ function KanaR18UnlockForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className={compact ? 'mt-2 space-y-2' : 'mt-3 space-y-2.5'} data-kana-r18-form="true">
-      <div className="flex flex-wrap items-stretch gap-2">
-        <div className="relative min-w-0 flex-1 basis-44">
+    <form onSubmit={handleSubmit} className={compact ? 'mt-1.5 space-y-1.5 sm:mt-2 sm:space-y-2' : 'mt-3 space-y-2.5'} data-kana-r18-form="true">
+      <div className="flex flex-wrap items-stretch gap-1.5 sm:gap-2">
+        <div className="relative min-w-0 flex-1 basis-36 sm:basis-44">
           <label htmlFor={`${idPrefix}-input`} className="sr-only">
             输入加奈 R18 解锁密码
           </label>
@@ -190,14 +190,14 @@ function KanaR18UnlockForm({
             spellCheck={false}
             disabled={submitting || state.checking}
             data-kana-r18-input="true"
-            className={`w-full border py-2 pl-3 pr-9 text-sm outline-none transition ${controlRadiusClass(theme)} ${inputClasses(theme)}`}
+            className={`w-full border ${compact ? 'py-1.5 pl-2.5 pr-8 text-xs sm:py-2 sm:pl-3 sm:pr-9 sm:text-sm' : 'py-2 pl-3 pr-9 text-sm'} outline-none transition ${controlRadiusClass(theme)} ${inputClasses(theme)}`}
           />
           <button
             type="button"
             onClick={() => setShowPassphrase((value) => !value)}
             aria-label={showPassphrase ? '隐藏密码' : '显示密码'}
             title={showPassphrase ? '隐藏密码' : '显示密码'}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 opacity-70 hover:opacity-100"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 opacity-70 hover:opacity-100 sm:right-2"
           >
             {showPassphrase ? <EyeOff size={15} aria-hidden="true" /> : <Eye size={15} aria-hidden="true" />}
           </button>
@@ -206,13 +206,13 @@ function KanaR18UnlockForm({
           type="submit"
           disabled={submitting || state.checking || !passphrase.trim()}
           data-kana-r18-submit="true"
-          className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 border px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
+          className={`inline-flex ${compact ? 'min-h-8 px-3 py-1.5 sm:min-h-10 sm:px-4 sm:py-2' : 'min-h-10 px-4 py-2'} shrink-0 items-center justify-center gap-1.5 border text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
         >
           <KeyRound size={14} aria-hidden="true" />
           {submitting || state.checking ? '验证密钥中…' : '解锁 R18 内容'}
         </button>
       </div>
-      <label className="inline-flex cursor-pointer items-center gap-2 text-xs opacity-80 select-none">
+      <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] opacity-80 select-none sm:gap-2 sm:text-xs">
         <input
           type="checkbox"
           checked={remember}
@@ -220,7 +220,8 @@ function KanaR18UnlockForm({
           data-kana-r18-remember="true"
           className={`h-3.5 w-3.5 rounded ${checkboxAccentClass(theme)}`}
         />
-        <span>在当前浏览器记住解锁状态（不勾选则关闭标签页后自动重新锁定）</span>
+        <span className="sm:hidden">本浏览器记住解锁状态</span>
+        <span className="hidden sm:inline">在当前浏览器记住解锁状态（不勾选则关闭标签页后自动重新锁定）</span>
       </label>
       {error && (
         <p role="alert" data-kana-r18-error="true" className="text-xs font-semibold text-red-600 dark:text-red-400">
@@ -300,11 +301,12 @@ export function KanaR18ReaderBanner({
     return (
       <aside
         data-kana-r18-banner="unlocked"
-        className={`mb-3 flex flex-wrap items-center justify-between gap-2 border px-3 py-2 text-xs leading-relaxed ${bannerRadiusClass(theme)} ${surfaceClasses(theme)}`}
+        className={`mb-2 flex items-center justify-between gap-2 border px-2.5 py-1.5 text-xs leading-snug sm:mb-3 sm:flex-wrap sm:px-3 sm:py-2 sm:leading-relaxed ${bannerRadiusClass(theme)} ${surfaceClasses(theme)}`}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <LockOpen size={14} aria-hidden="true" className="shrink-0" />
-          <span>
+          <span className="truncate sm:hidden">加奈 R18 已解锁（{sceneCount} 处）</span>
+          <span className="hidden sm:inline">
             《加奈～欢迎回来～》R18 内容已解锁（本篇共 {sceneCount} 处加密片段，当前显示完整正文与语音）。
           </span>
         </div>
@@ -315,7 +317,7 @@ export function KanaR18ReaderBanner({
             lockKanaR18();
             onLock?.();
           }}
-          className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
+          className={`inline-flex min-h-7 shrink-0 items-center gap-1 border px-2 py-1 text-[11px] font-bold transition sm:min-h-8 sm:px-2.5 sm:text-xs ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
         >
           <Lock size={12} aria-hidden="true" />
           重新锁定
@@ -327,21 +329,24 @@ export function KanaR18ReaderBanner({
   return (
     <aside
       data-kana-r18-banner="locked"
-      className={`mb-3 border px-3 py-2.5 text-xs leading-relaxed ${bannerRadiusClass(theme)} ${surfaceClasses(theme)}`}
+      className={`mb-2 border px-2.5 py-1.5 text-xs leading-snug sm:mb-3 sm:px-3 sm:py-2.5 sm:leading-relaxed ${bannerRadiusClass(theme)} ${surfaceClasses(theme)}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <ShieldAlert size={14} aria-hidden="true" className="shrink-0" />
-          <span>
+          <span className="truncate sm:hidden">
+            加奈 R18 加密 <strong>{sceneCount}</strong> 处（{lockedLineCount} 段）
+          </span>
+          <span className="hidden sm:inline">
             本篇包含 <strong>{sceneCount}</strong> 处《加奈～欢迎回来～》R18 加密片段（共 {lockedLineCount} 段正文）；默认隐藏加密片段，可正常阅读全年龄剧情。
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {onJumpToFirstLocked && (
             <button
               type="button"
               onClick={onJumpToFirstLocked}
-              className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
+              className={`inline-flex min-h-7 items-center gap-1 border px-2 py-1 text-[11px] font-bold transition sm:min-h-8 sm:px-2.5 sm:text-xs ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
             >
               定位加密片段
             </button>
@@ -350,10 +355,10 @@ export function KanaR18ReaderBanner({
             type="button"
             data-kana-r18-banner-toggle="true"
             onClick={() => setFormOpen((value) => !value)}
-            className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-7 items-center gap-1 border px-2 py-1 text-[11px] font-bold transition sm:min-h-8 sm:px-2.5 sm:text-xs ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
           >
             <KeyRound size={12} aria-hidden="true" />
-            {formOpen ? '收起输入框' : '输入密码解锁'}
+            {formOpen ? '收起' : '输入密码解锁'}
           </button>
         </div>
       </div>
@@ -429,16 +434,19 @@ export function KanaR18HomeBanner({ theme }: { theme: Theme }) {
   return (
     <aside
       data-kana-r18-home-banner={state.unlocked ? 'unlocked' : 'locked'}
-      className={`mb-4 border px-3.5 py-2.5 text-xs leading-relaxed ${cardRadiusClass(theme)} ${surfaceClasses(theme)}`}
+      className={`mb-2.5 border px-2.5 py-1.5 text-xs leading-snug sm:mb-4 sm:px-3.5 sm:py-2.5 sm:leading-relaxed ${cardRadiusClass(theme)} ${surfaceClasses(theme)}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           {state.unlocked ? (
             <LockOpen size={14} aria-hidden="true" className="shrink-0" />
           ) : (
             <Lock size={14} aria-hidden="true" className="shrink-0" />
           )}
-          <span>
+          <span className="truncate sm:hidden">
+            {state.unlocked ? '加奈 R18 内容已解锁' : '加奈 R18 已加密'}
+          </span>
+          <span className="hidden sm:inline">
             {state.unlocked
               ? '《加奈～欢迎回来～》R18 内容已解锁（7 篇章节共 9 处加密片段可直接阅读）。'
               : '《加奈～欢迎回来～》中的 R18 内容已启用密钥加密，输入访问密码即可解锁完整正文与语音。'}
@@ -449,7 +457,7 @@ export function KanaR18HomeBanner({ theme }: { theme: Theme }) {
             type="button"
             data-kana-r18-relock="true"
             onClick={() => lockKanaR18()}
-            className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-7 shrink-0 items-center gap-1 border px-2 py-1 text-[11px] font-bold transition sm:min-h-8 sm:px-2.5 sm:text-xs ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
           >
             <Lock size={12} aria-hidden="true" />
             重新锁定
@@ -459,10 +467,11 @@ export function KanaR18HomeBanner({ theme }: { theme: Theme }) {
             type="button"
             data-kana-r18-home-toggle="true"
             onClick={() => setExpanded((value) => !value)}
-            className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-7 shrink-0 items-center gap-1 border px-2 py-1 text-[11px] font-bold transition sm:min-h-8 sm:px-2.5 sm:text-xs ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
           >
             <KeyRound size={12} aria-hidden="true" />
-            {expanded ? '收起输入框' : '输入密码解锁'}
+            <span className="sm:hidden">{expanded ? '收起' : '密码解锁'}</span>
+            <span className="hidden sm:inline">{expanded ? '收起输入框' : '输入密码解锁'}</span>
           </button>
         )}
       </div>

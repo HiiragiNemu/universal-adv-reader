@@ -9,10 +9,69 @@
 }
 .adv-voice-time, .adv-voice-position { font: .67rem/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .adv-voice-sequence { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.adv-voice-sequence-bar { display: flex; align-items: center; gap: .38rem; min-width: 0; }
 @media (max-width:767px) {
   .adv-voice-transport { inline-size: min(10.45rem, 100%); }
 }
 @layer reader-visual-revision {
+  /* Inside the floating utility bar: desktop gives the active playback bar its own full-width row below Row 1;
+     mobile compresses the active transport to stay inline on Row 2 without wrapping to a new row. */
+  html body #magi-reader-display .magi-reader-utility-voice-actions,
+  html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence {
+    display: contents !important;
+  }
+  html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-toggle {
+    order: 2 !important;
+  }
+  html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-bar {
+    order: 5 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    margin-top: 1px !important;
+  }
+  html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-bar .adv-voice-transport {
+    flex: 1 1 auto !important;
+    inline-size: auto !important;
+    width: 100% !important;
+    min-block-size: var(--utility-control-height, 28px) !important;
+    height: var(--utility-control-height, 28px) !important;
+  }
+  html body #magi-reader-display .magi-reader-utility-voice-actions .magi-reader-voice-error {
+    order: 6 !important;
+    flex: 1 0 100% !important;
+  }
+  @media (max-width: 767px) {
+    html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-bar {
+      order: 2 !important;
+      flex: 1 1 6.2rem !important;
+      width: auto !important;
+      min-width: 6.2rem !important;
+      max-width: 100% !important;
+      margin-top: 0 !important;
+      gap: 2px !important;
+    }
+    html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-position {
+      display: none !important;
+    }
+    html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-bar .adv-voice-transport {
+      grid-template-columns: 20px minmax(22px, 1fr) max-content !important;
+      column-gap: 2px !important;
+      padding: 0 4px 0 1px !important;
+      min-block-size: 30px !important;
+      height: 30px !important;
+    }
+    html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-bar .adv-voice-transport > button {
+      width: 20px !important;
+      min-width: 20px !important;
+    }
+    html body #magi-reader-display .magi-reader-utility-voice-actions .adv-voice-sequence-bar .adv-voice-time {
+      font-size: 9.5px !important;
+    }
+  }
   html body #magi-reader-display .adv-voice-transport > :is(button,input) {
     border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important;
     outline: 0 !important; box-shadow: none !important; background: transparent !important;

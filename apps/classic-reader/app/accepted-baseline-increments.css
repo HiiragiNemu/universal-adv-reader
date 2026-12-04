@@ -364,3 +364,37 @@ html[data-night-phosphor='amber'][data-reader-theme='dark'] {
     flex-wrap: wrap !important;
   }
 }
+
+/* Allow desktop Home sidebar category titles to wrap cleanly instead of truncating with ellipses. */
+@layer reader-visual-revision {
+  @media (min-width: 768px) {
+    html body .magi-home-shell .magi-home-category-nav > .magi-home-category-node {
+      align-items: center !important;
+    }
+    html body .magi-home-shell .magi-home-category-nav .magi-home-category-select-box {
+      margin-top: 0 !important;
+      align-self: center !important;
+    }
+    html body .magi-home-shell .magi-home-category-nav .magi-home-category-trigger {
+      height: auto !important;
+      min-height: 2.35rem;
+      white-space: normal !important;
+      align-items: center !important;
+      text-align: left !important;
+      overflow: visible !important;
+    }
+    html body .magi-home-shell:not(.magi-home-frost-root)
+      .magi-home-category-nav .magi-home-category-trigger {
+      width: calc(100% - 20px) !important;
+    }
+    html body .magi-home-shell .magi-home-category-nav .magi-home-category-trigger > span {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      line-height: 1.25 !important;
+      text-align: left !important;
+    }
+  }
+}

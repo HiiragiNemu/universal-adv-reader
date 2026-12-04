@@ -48,15 +48,15 @@
       display: contents !important;
     }
     html[data-reader-theme] body #magi-reader-display.magi-reader-root
-      .magi-reader-utility-panel-floating .magi-reader-utility-button {
+      .magi-reader-utility-panel-floating :is(.magi-reader-utility-button,.magi-local-story-picker-button) {
       flex: 0 0 auto !important; width: auto !important; min-width: 0 !important;
-      min-height: 32px !important; padding: 4px 6px !important;
-      font-size: 12px !important; line-height: 20px !important; white-space: nowrap !important;
+      min-height: 30px !important; height: 30px !important; padding: 3px 5px !important;
+      font-size: 11px !important; line-height: 18px !important; white-space: nowrap !important;
     }
     html[data-reader-theme] body #magi-reader-display.magi-reader-root
       .magi-reader-utility-panel-floating .magi-reader-theme-option {
-      flex: 0 0 32px !important; width: 32px !important; min-width: 32px !important;
-      height: 32px !important; min-height: 32px !important; padding: 4px !important;
+      flex: 0 0 30px !important; width: 30px !important; min-width: 30px !important;
+      height: 30px !important; min-height: 30px !important; padding: 3px !important;
       order: 1 !important;
     }
     html[data-reader-theme] body #magi-reader-display.magi-reader-root
