@@ -20,33 +20,73 @@ export function useKanaR18LockState(): KanaR18LockSnapshot {
   );
 }
 
+function cardRadiusClass(theme: Theme): string {
+  if (theme === 'light' || theme === 'frost') {
+    return 'rounded-[0.16rem]';
+  }
+  return 'rounded-xl';
+}
+
+function bannerRadiusClass(theme: Theme): string {
+  if (theme === 'light' || theme === 'frost') {
+    return 'rounded-[0.16rem]';
+  }
+  return 'rounded-lg';
+}
+
+function controlRadiusClass(theme: Theme): string {
+  if (theme === 'light' || theme === 'frost') {
+    return 'rounded-[0.16rem]';
+  }
+  return 'rounded-lg';
+}
+
 function surfaceClasses(theme: Theme): string {
   if (theme === 'frost') {
     return 'border-cyan-400/40 bg-slate-950/75 text-slate-100';
   }
   if (isNightTheme(theme)) {
-    return 'border-amber-500/40 bg-slate-900/80 text-gray-100';
+    return 'border-[#65686b]/70 bg-[#1b1d1f]/92 text-[#e8e8e8]';
   }
   if (theme === 'green') {
-    return 'border-[#5a8b64] bg-[#d6ead3]/85 text-[#143d1d]';
+    return 'border-[#587366]/65 bg-[#e4f1e8]/92 text-[#17382d]';
   }
   if (theme === 'paper') {
-    return 'border-[#c2ad8e] bg-[#f7efdf]/90 text-[#4a3b2a]';
+    return 'border-[#4b3b23]/35 bg-[#f2e8cc]/92 text-[#29251e] shadow-[4px_6px_16px_rgba(55,42,24,0.12)]';
   }
-  return 'border-amber-300 bg-amber-50/85 text-stone-900';
+  return 'border-[#3e4345]/30 bg-[#f4f5f5]/95 text-[#25292a] shadow-[3px_4px_10px_rgba(29,32,33,0.1)]';
+}
+
+function badgeClasses(theme: Theme): string {
+  if (theme === 'frost') {
+    return 'rounded-[0.16rem] border-cyan-300/50 bg-cyan-500/15 text-cyan-100';
+  }
+  if (isNightTheme(theme)) {
+    return 'rounded-full border-[#747c80]/60 bg-white/10 text-[#f2f4f5]';
+  }
+  if (theme === 'green') {
+    return 'rounded-full border-[#587366]/55 bg-[#d4e8da] text-[#17382d]';
+  }
+  if (theme === 'paper') {
+    return 'rounded-full border-[#4b3b23]/40 bg-[#e7d9b3] text-[#29251e]';
+  }
+  return 'rounded-[0.16rem] border-[#383d3e]/55 bg-[#555c5d] text-[#f5f6f6]';
 }
 
 function inputClasses(theme: Theme): string {
+  if (theme === 'frost') {
+    return 'border-cyan-400/35 bg-black/45 text-slate-100 placeholder:text-slate-400 focus:border-cyan-300';
+  }
   if (isNightTheme(theme)) {
-    return 'border-gray-600 bg-black/40 text-gray-100 placeholder:text-gray-400 focus:border-amber-400';
+    return 'border-[#5c6165] bg-[#111314]/85 text-[#e8e8e8] placeholder:text-[#90969a] focus:border-[#9aa1a6]';
   }
   if (theme === 'green') {
-    return 'border-[#64966e] bg-white/85 text-[#143d1d] placeholder:text-[#4e6f54] focus:border-[#2e7d32]';
+    return 'border-[#587366]/55 bg-white/90 text-[#17382d] placeholder:text-[#4e6f54] focus:border-[#2b644e]';
   }
   if (theme === 'paper') {
-    return 'border-[#bda684] bg-white/85 text-[#4a3b2a] placeholder:text-[#8c785c] focus:border-[#8a6a3f]';
+    return 'border-[#4b3b23]/30 bg-[#faf3da]/95 text-[#29251e] placeholder:text-[#7c6a50] focus:border-[#55452e]';
   }
-  return 'border-stone-300 bg-white text-stone-900 placeholder:text-stone-400 focus:border-amber-600';
+  return 'border-[#3e4345]/30 bg-white text-[#282c2d] placeholder:text-[#777e81] focus:border-[#3f4546]';
 }
 
 function primaryButtonClasses(theme: Theme): string {
@@ -54,22 +94,44 @@ function primaryButtonClasses(theme: Theme): string {
     return 'border-cyan-300/70 bg-cyan-500/20 text-cyan-100 hover:bg-cyan-500/30';
   }
   if (isNightTheme(theme)) {
-    return 'border-amber-500/70 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30';
+    return 'border-[#80878c] bg-[#383e42] text-[#f5f7f8] hover:bg-[#495055]';
   }
   if (theme === 'green') {
-    return 'border-[#2e7d32] bg-[#2e7d32] text-white hover:bg-[#1b5e20]';
+    return 'border-[#2b644e] bg-[#2b644e] text-white hover:bg-[#1f4d3b]';
   }
   if (theme === 'paper') {
-    return 'border-[#7c5c33] bg-[#7c5c33] text-[#fdf8ee] hover:bg-[#624624]';
+    return 'border-[#55452e] bg-[#55452e] text-[#fff8e5] hover:bg-[#423522]';
   }
-  return 'border-amber-700 bg-amber-700 text-white hover:bg-amber-800';
+  return 'border-[#454b4c] bg-[#4d5455] text-[#f5f6f6] hover:bg-[#3a4041]';
 }
 
 function secondaryButtonClasses(theme: Theme): string {
-  if (isNightTheme(theme)) {
-    return 'border-gray-600 bg-white/5 text-gray-200 hover:bg-white/10';
+  if (theme === 'frost') {
+    return 'border-cyan-400/35 bg-white/5 text-slate-100 hover:bg-cyan-500/15';
   }
-  return 'border-current/30 bg-white/50 text-current hover:bg-white/80';
+  if (isNightTheme(theme)) {
+    return 'border-[#65686b] bg-white/5 text-[#e8e8e8] hover:bg-white/10';
+  }
+  if (theme === 'light') {
+    return 'border-[#3e4345]/35 bg-white/90 text-[#303536] hover:bg-[#e5e7e7]';
+  }
+  return 'border-current/30 bg-white/55 text-current hover:bg-white/85';
+}
+
+function checkboxAccentClass(theme: Theme): string {
+  if (theme === 'frost') return 'accent-cyan-400';
+  if (isNightTheme(theme)) return 'accent-slate-400';
+  if (theme === 'green') return 'accent-[#2b644e]';
+  if (theme === 'paper') return 'accent-[#55452e]';
+  return 'accent-[#4d5455]';
+}
+
+function focusRingClass(theme: Theme): string {
+  if (theme === 'frost') return 'ring-2 ring-cyan-400/70';
+  if (isNightTheme(theme)) return 'ring-2 ring-slate-300/60';
+  if (theme === 'green') return 'ring-2 ring-[#2b644e]/60';
+  if (theme === 'paper') return 'ring-2 ring-[#55452e]/55';
+  return 'ring-2 ring-[#4d5455]/60';
 }
 
 function KanaR18UnlockForm({
@@ -128,7 +190,7 @@ function KanaR18UnlockForm({
             spellCheck={false}
             disabled={submitting || state.checking}
             data-kana-r18-input="true"
-            className={`w-full rounded-lg border py-2 pl-3 pr-9 text-sm outline-none transition ${inputClasses(theme)}`}
+            className={`w-full border py-2 pl-3 pr-9 text-sm outline-none transition ${controlRadiusClass(theme)} ${inputClasses(theme)}`}
           />
           <button
             type="button"
@@ -144,7 +206,7 @@ function KanaR18UnlockForm({
           type="submit"
           disabled={submitting || state.checking || !passphrase.trim()}
           data-kana-r18-submit="true"
-          className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${primaryButtonClasses(theme)}`}
+          className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 border px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
         >
           <KeyRound size={14} aria-hidden="true" />
           {submitting || state.checking ? '验证密钥中…' : '解锁 R18 内容'}
@@ -156,7 +218,7 @@ function KanaR18UnlockForm({
           checked={remember}
           onChange={(event) => setRemember(event.target.checked)}
           data-kana-r18-remember="true"
-          className="h-3.5 w-3.5 rounded accent-amber-600"
+          className={`h-3.5 w-3.5 rounded ${checkboxAccentClass(theme)}`}
         />
         <span>在当前浏览器记住解锁状态（不勾选则关闭标签页后自动重新锁定）</span>
       </label>
@@ -195,12 +257,12 @@ export function KanaR18SceneLockCard({
       data-kana-r18-locked="true"
       data-kana-r18-scene={sceneId}
       aria-label={`${title}，R18 加密内容`}
-      className={`my-5 rounded-xl border p-4 shadow-sm transition ${surfaceClasses(theme)} ${
-        focused ? 'ring-2 ring-amber-400' : ''
+      className={`my-5 border p-4 shadow-sm transition ${cardRadiusClass(theme)} ${surfaceClasses(theme)} ${
+        focused ? focusRingClass(theme) : ''
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-current/25 px-2.5 py-0.5 text-[11px] font-bold">
+        <span className={`inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-[11px] font-bold ${badgeClasses(theme)}`}>
           <Lock size={12} aria-hidden="true" />
           R18 密钥保护
         </span>
@@ -238,7 +300,7 @@ export function KanaR18ReaderBanner({
     return (
       <aside
         data-kana-r18-banner="unlocked"
-        className={`mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs leading-relaxed ${surfaceClasses(theme)}`}
+        className={`mb-3 flex flex-wrap items-center justify-between gap-2 border px-3 py-2 text-xs leading-relaxed ${bannerRadiusClass(theme)} ${surfaceClasses(theme)}`}
       >
         <div className="flex items-center gap-2">
           <LockOpen size={14} aria-hidden="true" className="shrink-0" />
@@ -253,7 +315,7 @@ export function KanaR18ReaderBanner({
             lockKanaR18();
             onLock?.();
           }}
-          className={`inline-flex min-h-8 items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition ${secondaryButtonClasses(theme)}`}
+          className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
         >
           <Lock size={12} aria-hidden="true" />
           重新锁定
@@ -265,7 +327,7 @@ export function KanaR18ReaderBanner({
   return (
     <aside
       data-kana-r18-banner="locked"
-      className={`mb-3 rounded-lg border px-3 py-2.5 text-xs leading-relaxed ${surfaceClasses(theme)}`}
+      className={`mb-3 border px-3 py-2.5 text-xs leading-relaxed ${bannerRadiusClass(theme)} ${surfaceClasses(theme)}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -279,7 +341,7 @@ export function KanaR18ReaderBanner({
             <button
               type="button"
               onClick={onJumpToFirstLocked}
-              className={`inline-flex min-h-8 items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition ${secondaryButtonClasses(theme)}`}
+              className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
             >
               定位加密片段
             </button>
@@ -288,7 +350,7 @@ export function KanaR18ReaderBanner({
             type="button"
             data-kana-r18-banner-toggle="true"
             onClick={() => setFormOpen((value) => !value)}
-            className={`inline-flex min-h-8 items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition ${primaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
           >
             <KeyRound size={12} aria-hidden="true" />
             {formOpen ? '收起输入框' : '输入密码解锁'}
@@ -347,7 +409,7 @@ export function KanaR18KeySettingsSection({
             type="button"
             data-kana-r18-relock="true"
             onClick={() => lockKanaR18()}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${secondaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-9 items-center gap-1.5 border px-3 py-1.5 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
           >
             <Lock size={13} aria-hidden="true" />
             重新锁定加奈 R18 内容
@@ -367,7 +429,7 @@ export function KanaR18HomeBanner({ theme }: { theme: Theme }) {
   return (
     <aside
       data-kana-r18-home-banner={state.unlocked ? 'unlocked' : 'locked'}
-      className={`mb-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed ${surfaceClasses(theme)}`}
+      className={`mb-4 border px-3.5 py-2.5 text-xs leading-relaxed ${cardRadiusClass(theme)} ${surfaceClasses(theme)}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -387,7 +449,7 @@ export function KanaR18HomeBanner({ theme }: { theme: Theme }) {
             type="button"
             data-kana-r18-relock="true"
             onClick={() => lockKanaR18()}
-            className={`inline-flex min-h-8 items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition ${secondaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${secondaryButtonClasses(theme)}`}
           >
             <Lock size={12} aria-hidden="true" />
             重新锁定
@@ -397,7 +459,7 @@ export function KanaR18HomeBanner({ theme }: { theme: Theme }) {
             type="button"
             data-kana-r18-home-toggle="true"
             onClick={() => setExpanded((value) => !value)}
-            className={`inline-flex min-h-8 items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition ${primaryButtonClasses(theme)}`}
+            className={`inline-flex min-h-8 items-center gap-1 border px-2.5 py-1 text-xs font-bold transition ${controlRadiusClass(theme)} ${primaryButtonClasses(theme)}`}
           >
             <KeyRound size={12} aria-hidden="true" />
             {expanded ? '收起输入框' : '输入密码解锁'}

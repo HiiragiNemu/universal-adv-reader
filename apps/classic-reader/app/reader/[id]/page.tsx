@@ -2343,9 +2343,9 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                       {([
                         { key: 'light', icon: Sun, label: '亮色' },
                         { key: 'paper', icon: BookOpen, label: '护眼' },
+                        { key: 'green', icon: Leaf, label: '绿色' },
                         { key: 'dark', icon: Moon, label: '暗黑' },
                         { key: 'frost', icon: ScanLine, label: '冷辉' },
-                        { key: 'green', icon: Leaf, label: '绿色' },
                       ] as const).map(option => (
                         <button
                           type="button"
