@@ -328,11 +328,11 @@ html body #magi-home-display.magi-home-dark-root *::-webkit-scrollbar-button { d
   html body #magi-home-display.magi-home-dark-root .magi-home-mobile-category-nav {
     width: 100% !important; max-width: 100% !important; margin: 0 !important;
     padding: 6px !important; transform: none !important;
-    grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+    grid-template-columns: repeat(var(--magi-category-columns),minmax(0,1fr)) !important;
     column-gap: 3px !important; row-gap: 18px !important;
   }
   html body #magi-home-display.magi-home-dark-root .magi-home-mobile-category-nav[data-mobile-layout='single-row'] {
-    grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+    grid-template-columns: repeat(var(--magi-category-columns),minmax(0,1fr)) !important;
   }
   html body #magi-home-display.magi-home-dark-root .magi-home-mobile-category-nav :is(.magi-home-category-node,.magi-home-category-trigger) {
     width: 100% !important; min-width: 0 !important; max-width: 100% !important;

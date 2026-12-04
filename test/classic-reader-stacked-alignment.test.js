@@ -17,10 +17,10 @@ function components(theme, status = 'idle') {
   const modules = classicModules(theme), text = modules.load('components/StoryText.tsx');
   const snapshot = { status, cueId: 'native-cue', sourceUrl: '/corpus/voice/native.ogg', error: status === 'error' ? '原作音频读取失败' : null };
   const { VoicePlayButton } = modules.fragments('components/voice/VoicePlayButton.tsx', ['VoicePlayButton'], {
-    useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot(),
-    voicePlaybackController: { subscribe() {}, getSnapshot: () => snapshot, getServerSnapshot: () => snapshot, toggle() {} },
+    ...modules.load('components/voice/VoiceTransport.tsx'),
+    useCuePlayback: () => snapshot,
     isLegacyVnVoiceUrl: modules.load('lib/audio/voice-cue.ts').isLegacyVnVoiceUrl,
-    LoaderCircle: 'svg', Square: 'svg', Volume2: 'svg',
+    voicePlaybackController: modules.load('lib/audio/voice-player.ts').voicePlaybackController,
   });
   return modules.fragments('app/reader/[id]/page.tsx', ['countLineBreaks','translatedSpeaker','lineTextAlignClass','lineKindClass','speakerColor','SourceStatistics','SpeakerLabel','StoryRow'], {
     StoryText: text.default, LineBreakMarkerText: text.LineBreakMarkerText,
@@ -48,7 +48,7 @@ test('actual reader imports byte-exact pinned stacked stylesheet and scoped nati
   for (const filename of [cssFile, nativeFile]) require('lightningcss').transform({ filename, code: fs.readFileSync(filename), minify: true });
 });
 
-test('actual StoryRow and VoicePlayButton DOM match voice/name/text columns across 480 theme-mode-edit-voice-layout cases', () => {
+test('a resolved recording has one neutral centered row, outside both language panes, across 480 theme-mode-edit-voice-layout cases', () => {
   const declarations = scopedDeclarations(fs.readFileSync(cssFile,'utf8') + '\n' + fs.readFileSync(nativeFile,'utf8'));
   let cases = 0, paneChecks = 0;
   for (const theme of ['light','paper','green','dark','frost']) {
@@ -68,18 +68,25 @@ test('actual StoryRow and VoicePlayButton DOM match voice/name/text columns acro
           const text = pane.children.find(n => Object.hasOwn(n.attrs,'data-reader-text-cell'));
           assert.ok(name); assert.ok(text); assert.equal(declarations(name,width)['grid-column'],'2'); assert.equal(declarations(text,width)['grid-column'],'3');
           if (name.tag === 'input') assert.equal(name.attrs.value,'','intentional empty name');
-          for (const slot of pane.children.filter(n => n.attrs['data-voice-slot'] === 'true')) {
-            assert.equal(declarations(slot,width)['grid-column'],'1'); assert.equal(declarations(slot,width)['grid-row'],'1');
-            const controls = query(slot,'.magi-reader-voice-button');
-            assert.equal(controls.length,voice === 'resolved' ? 1 : 0);
-            for (const control of controls) {
-              assert.match(control.attrs['aria-label'],/native-cue/);
-              if (grid) { assert.equal(declarations(control,width).width,'24px'); assert.equal(declarations(control,width).height,'24px'); }
-            }
-          }
+          assert.equal(query(pane,'[data-voice-slot]').length,0);
           paneChecks++;
         }
-        assert.equal(query(dom,'[data-voice-slot]').length,voice === 'resolved' ? 1 : 0);
+        const slots = query(dom,'.magi-bilingual-pair > [data-voice-slot]');
+        assert.equal(slots.length,voice === 'resolved' ? 1 : 0);
+        if (slots.length) {
+          const [slot] = slots, siblings = slot.parent.children;
+          if (mode === 'split') assert.ok(siblings.indexOf(panes[0]) < siblings.indexOf(slot) && siblings.indexOf(slot) < siblings.indexOf(panes[1]));
+          const style = declarations(slot,width);
+          assert.equal(style['justify-content'],'center');
+          if (mode === 'split' && layout === 'side-by-side' && width >= 768) {
+            assert.equal(style.order,'1'); assert.equal(style['flex-basis'],'100%');
+          }
+          const [group] = query(slot,'[role="group"]'), [button,range,clock] = group.children;
+          assert.equal(button.tag,'button'); assert.match(button.attrs['aria-label'],/native-cue/);
+          assert.equal(range.tag,'input'); assert.equal(range.attrs.type,'range');
+          assert.equal(clock.attrs.class,'adv-voice-time');
+        }
+        assert.equal(query(dom,'[data-voice-timeline]').length,voice === 'resolved' ? 1 : 0);
         cases++;
       }
   }
@@ -100,9 +107,9 @@ test('native missing-language placeholders occupy the same text column, with no 
 test('actual native voice button retains loading/playing/error accessibility and compact selector while source URL routing stays native', () => {
   for (const status of ['idle','loading','playing','paused','error']) {
     const { StoryRow } = components('frost',status), dom = markup(StoryRow,propsFor('frost','split','stacked',false,'resolved'));
-    const buttons = query(dom,'.magi-reader-voice-button'); assert.equal(buttons.length,1);
-    assert.match(buttons[0].attrs['aria-label'],status === 'loading' ? /停止加载/ : ['playing','paused'].includes(status) ? /停止语音/ : /播放/);
-    assert.equal(buttons[0].attrs['aria-pressed'],String(['playing','paused'].includes(status)));
+    const buttons = query(dom,'.adv-voice-toggle'); assert.equal(buttons.length,1);
+    assert.match(buttons[0].attrs['aria-label'],status === 'loading' ? /停止加载/ : status === 'playing' ? /暂停/ : status === 'paused' ? /继续/ : /播放/);
+    assert.equal(buttons[0].attrs['aria-pressed'],String(status === 'playing'));
     assert.equal(query(dom,'[role="status"]').length,status === 'error' ? 1 : 0);
   }
 });

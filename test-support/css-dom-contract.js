@@ -69,19 +69,21 @@ export function query(root, selector) {
 export function scopedDeclarations(css) {
   const parsed = postcss.parse(css), rules = [];
   parsed.walkRules(rule => {
-    let maxWidth = Infinity;
+    let minWidth = 0, maxWidth = Infinity;
     for (let parent = rule.parent; parent; parent = parent.parent) if (parent.type === 'atrule') {
       if (parent.name === 'media') {
-        const match = /^\(max-width:\s*(\d+)px\)$/.exec(parent.params);
-        assert.ok(match, 'supported explicit viewport condition'); maxWidth = Math.min(maxWidth, Number(match[1]));
+        const match = /^\((min|max)-width:\s*(\d+)px\)$/.exec(parent.params);
+        assert.ok(match, 'supported explicit viewport condition');
+        if (match[1] === 'min') minWidth = Math.max(minWidth, Number(match[2]));
+        else maxWidth = Math.min(maxWidth, Number(match[2]));
       } else assert.equal(parent.name, 'layer');
     }
-    rules.push({ selectors: selectors().astSync(rule.selector), maxWidth,
+    rules.push({ selectors: selectors().astSync(rule.selector), minWidth, maxWidth,
       declarations: rule.nodes.filter(n => n.type === 'decl').map(n => ({ prop: n.prop, value: n.value, important: Boolean(n.important) })) });
   });
   return (node, width) => {
     const result = {}, priorities = {};
-    for (const rule of rules) if (width <= rule.maxWidth && rule.selectors.nodes.some(s => matches(node, s))) {
+    for (const rule of rules) if (width >= rule.minWidth && width <= rule.maxWidth && rule.selectors.nodes.some(s => matches(node, s))) {
       for (const d of rule.declarations) if (!priorities[d.prop] || d.important) {
         result[d.prop] = d.value; priorities[d.prop] = d.important;
       }

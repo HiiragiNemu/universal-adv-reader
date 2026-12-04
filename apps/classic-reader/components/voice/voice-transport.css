@@ -1,0 +1,31 @@
+/* One themed face (the existing voice-notice material). The operable button
+   and native range inside are distinct focus targets, not separately painted cards. */
+.adv-voice-transport {
+  display: inline-grid; grid-template-columns: 24px minmax(0, 1fr) max-content;
+  align-items: center; column-gap: .25rem; box-sizing: border-box;
+  inline-size: min(11rem, 100%); max-inline-size: 100%; vertical-align: middle;
+  min-block-size: 1.8rem; padding: 0 .38rem 0 .1rem; border: 1px solid; border-radius: .55rem;
+  white-space: nowrap; line-height: 1; text-align: left;
+}
+.adv-voice-time, .adv-voice-position { font: .67rem/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.adv-voice-sequence { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+@media (max-width:767px) {
+  .adv-voice-transport { inline-size: min(10.45rem, 100%); }
+}
+@layer reader-visual-revision {
+  html body #magi-reader-display .adv-voice-transport > :is(button,input) {
+    border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important;
+    outline: 0 !important; box-shadow: none !important; background: transparent !important;
+    height: 24px !important; min-height: 24px !important; color: inherit !important;
+  }
+  html body #magi-reader-display .adv-voice-transport > button {
+    width: 24px !important; min-width: 24px !important; display: inline-grid; place-items:center; cursor: pointer;
+  }
+  html body #magi-reader-display .adv-voice-transport > input {
+    width: 100% !important; min-width: 0 !important; cursor: pointer; touch-action: pan-y;
+  }
+  html body #magi-reader-display .adv-voice-transport > input:disabled { cursor: default; }
+  html body #magi-reader-display .adv-voice-transport > :is(button,input):focus-visible {
+    outline: 2px solid currentColor !important; outline-offset: -2px;
+  }
+}

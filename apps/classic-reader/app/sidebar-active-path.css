@@ -20,6 +20,24 @@
     > :is(span:not(.magi-reader-story-meta),svg) {
     color: inherit !important; -webkit-text-fill-color: currentColor !important;
   }
+  /* Reserve paint space for the elbow without removing content-visibility. */
+  html:is([data-reader-theme='light'],[data-reader-theme='paper'],[data-reader-theme='green'])
+    body #magi-reader-display.magi-reader-root .magi-reader-sidebar {
+    .magi-sidebar-folder-collapsed { overflow-clip-margin: 1rem; }
+    @supports not (overflow-clip-margin: 1rem) {
+      .magi-sidebar-folder-collapsed { content-visibility: visible; }
+    }
+    .magi-reader-sidebar-folder-node:not(:has(> [data-current-path]))::before {
+      border-top-color: var(--magi-tree-node, currentColor) !important;
+    }
+    .magi-reader-sidebar-folder-button:not([data-current-path]) {
+      border: 1px solid color-mix(in srgb, var(--magi-tree-node,currentColor) 72%, transparent) !important;
+    }
+    @media (pointer: fine) {
+      .magi-reader-sidebar-category-button { padding-block:.43rem !important; min-height:1.85rem !important; }
+      .magi-reader-sidebar-folder-button { padding-block:.28rem !important; min-height:1.65rem !important; }
+    }
+  }
   /* Mark actual reading ancestry, separately from translation and keyboard focus. */
   html[data-reader-theme] body #magi-reader-display .magi-reader-sidebar
     :is([data-current-path='true'],.magi-reader-story-link[aria-current='page'],.magi-reader-sidebar-section-item[aria-current='location']):not(:focus-visible) {

@@ -19,54 +19,47 @@
       transform 180ms ease !important;
   }
 
-  /* A wide, continuous exposure boundary rather than an abrupt two-colour cut. */
-  html[data-reader-theme] body :is(#magi-home-display, .magi-home-shell).magi-home-shell[data-theme] .magi-folder-source-card[data-source-progress='true'] > button {
-    --magi-folder-progress-feather: 5%;
-    --magi-folder-progress-feather-mid: 2.5%;
-    --magi-folder-progress-feather-near: 1%;
+  /* Source bands come exclusively from the ADV row ledger. The theme supplies
+     material, not an independent calculation or implied verification status. */
+  #magi-home-display[data-theme='light'] {
+    --adv-base: linear-gradient(105deg,#5d6465,#777e7e); --adv-ink:#fafbf9;
   }
-  html[data-reader-theme] body :is(#magi-home-display, .magi-home-shell).magi-home-shell[data-theme] .magi-folder-source-card[data-source-progress='true'] > button::after {
-    display: block !important;
-    background: linear-gradient(90deg,
-      var(--magi-folder-human-fill) 0 max(0%, calc(var(--magi-folder-human-progress-end) - 5%)),
-      var(--magi-folder-verified-fill) min(100%, calc(var(--magi-folder-human-progress-end) + 5%))
-        max(var(--magi-folder-human-progress-end), calc(var(--magi-folder-translated-progress-end) - 5%)),
-      color-mix(in srgb, var(--magi-folder-verified-fill) 40%, transparent)
-        max(var(--magi-folder-human-progress-end), calc(var(--magi-folder-translated-progress-end) - 2%)),
-      transparent var(--magi-folder-translated-progress-end) 100%) !important;
-    mask-image: linear-gradient(90deg, #000 0 max(0%, calc(var(--magi-folder-translated-progress-end) - 2%)),
-      transparent var(--magi-folder-translated-progress-end)) !important;
-    pointer-events: none;
+  #magi-home-display[data-theme='paper'] {
+    --adv-base: linear-gradient(105deg,#675231,#7e6741); --adv-ink:#fff6dc;
   }
-  html[data-reader-theme] body :is(#magi-home-display, .magi-home-shell).magi-home-shell[data-theme] .magi-folder-source-card[data-human-progress-percent='0'] > button {
-    --magi-folder-human-fill: var(--magi-source-verified-progress-end);
+  #magi-home-display[data-theme='green'] {
+    --adv-base: linear-gradient(105deg,#235c40,#317550); --adv-ink:#f4fff4;
   }
-  html[data-reader-theme] body :is(#magi-home-display, .magi-home-shell).magi-home-shell[data-theme] .magi-folder-source-card[data-verified-progress-percent='0'] > button {
-    --magi-folder-verified-fill: var(--magi-source-human-progress-end);
+  #magi-home-display[data-theme='dark'] {
+    --adv-base: linear-gradient(105deg,var(--monitor-bg,#1c1913),var(--monitor-bg,#1c1913));
+    --adv-ink: var(--monitor-ink,#f5d39b);
+    --adv-reviewed: rgba(var(--home-crt-rgb,192,150,82),.32); --adv-pending:#8a594e75; --adv-missing:transparent;
   }
-
-  /* Green keeps its vivid source colours. Feather each boundary around its
-     actual percentage, without a second mask cutting off half the transition.
-     Cap the feather by neighbouring segment lengths so stops stay ordered. */
-  html[data-reader-theme='green'] body #magi-home-display.magi-home-shell.magi-home-green-root[data-theme='green'] .magi-folder-source-card[data-source-progress='true'] > button::after {
-    --magi-green-human-feather: min(5%, calc(var(--magi-folder-human-progress-end) * .5),
-      calc((var(--magi-folder-translated-progress-end) - var(--magi-folder-human-progress-end)) * .5));
-    --magi-green-pending-feather: min(5%, calc(var(--magi-folder-translated-progress-end) * .5),
-      calc((100% - var(--magi-folder-translated-progress-end)) * .5));
-    background: linear-gradient(90deg,
-      var(--magi-folder-human-fill) 0 calc(var(--magi-folder-human-progress-end) - var(--magi-green-human-feather)),
-      var(--magi-folder-verified-fill) calc(var(--magi-folder-human-progress-end) + var(--magi-green-human-feather))
-        max(calc(var(--magi-folder-human-progress-end) + var(--magi-green-human-feather)),
-          calc(var(--magi-folder-translated-progress-end) - var(--magi-green-pending-feather))),
-      transparent calc(var(--magi-folder-translated-progress-end) + var(--magi-green-pending-feather)) 100%) !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
+  html[data-reader-theme='frost'] #magi-home-display {
+    --adv-base: linear-gradient(145deg,rgba(24,58,62,.92),rgba(8,29,35,.96)); --adv-ink:#cce1df;
+    --adv-reviewed: hsl(161 34% 48% / .23); --adv-pending:hsl(215 17% 42% / .18); --adv-missing:transparent;
   }
-  html[data-reader-theme='green'] body #magi-home-display.magi-home-shell.magi-home-green-root[data-theme='green'] .magi-folder-source-card[data-human-progress-percent='0'] > button {
-    --magi-folder-human-fill: var(--magi-source-verified-progress-end) !important;
+  #magi-home-display:is([data-theme='light'],[data-theme='paper'],[data-theme='green']) {
+    --adv-reviewed: transparent; --adv-pending: var(--magi-source-unverified-progress-end,#97658880);
+    --adv-missing: #16212a73;
   }
-  html[data-reader-theme='green'] body #magi-home-display.magi-home-shell.magi-home-green-root[data-theme='green'] .magi-folder-source-card[data-verified-progress-percent='0'] > button {
-    --magi-folder-verified-fill: var(--magi-source-human-progress-end) !important;
+  html[data-reader-theme] body #magi-home-display.magi-home-shell[data-theme]
+    .magi-folder-source-card[data-native-composition] {
+    & > .magi-folder-heading-flow, & article.magi-story-source-link[data-native-composition] {
+      background:var(--adv-source-wash),var(--adv-base) !important; color:var(--adv-ink) !important;
+    }
+    & > .magi-folder-heading-flow .magi-folder-display-title:not([style]),
+    & :is(.magi-source-completion,.magi-home-story-progress,.magi-home-story-primary-link > div,.magi-home-episode-label) {
+      color:var(--adv-ink) !important;
+    }
+    & > .magi-folder-heading-flow::after, & > .magi-folder-heading-flow::before,
+    & article[data-native-composition]::after, & article[data-native-composition]::before { content:none !important; }
+    & article[data-native-composition] > :is(.magi-home-story-heading-row,.magi-home-episode-list) {
+      background:transparent !important; color:inherit !important;
+    }
+    & article[data-native-composition] :is(.magi-home-story-primary-link,.magi-home-episode-link,.magi-home-story-heading-row > button) {
+      background:transparent !important; color:var(--adv-ink) !important;
+    }
   }
 
   html[data-reader-theme] body :is(#magi-home-display, .magi-home-shell).magi-home-shell[data-theme].magi-home-dark-root {

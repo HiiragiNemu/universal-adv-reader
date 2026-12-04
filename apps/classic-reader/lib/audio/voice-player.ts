@@ -18,10 +18,11 @@ export interface VoicePlaybackState {
   status: VoicePlaybackStatus;
   currentTime: number;
   duration: number | null;
+  seekable: boolean;
   sequence: { index: number; total: number; rowIndex: number | null; eventId: string } | null;
 }
 const IDLE_STATE: VoicePlaybackState = {
-  cueId: null, sourceUrl: null, error: null, status: 'idle', currentTime: 0, duration: null, sequence: null,
+  cueId: null, sourceUrl: null, error: null, status: 'idle', currentTime: 0, duration: null, seekable: false, sequence: null,
 };
 type Session = {
   audio: HTMLAudioElement;
@@ -103,6 +104,21 @@ export class VoicePlaybackController {
   resume = (): void => {
     if (this.session && this.state.status === 'paused') this.requestPlay(this.session);
   };
+  seek = (cueId: string | null, sourceUrl: string | null, seconds: number): void => {
+    const session = this.session, state = this.state;
+    if (!session || cueId !== state.cueId || sourceUrl !== state.sourceUrl || !Number.isFinite(seconds) || !state.seekable) return;
+    const audio = session.audio, ranges = audio.seekable;
+    if (!ranges.length || !Number.isFinite(audio.duration)) return;
+    const target = Math.max(0, Math.min(audio.duration, seconds));
+    // Never jump across a gap in an unbuffered/non-range stream.
+    for (let i = 0; i < ranges.length; i++) {
+      if (target < ranges.start(i) || target > ranges.end(i)) continue;
+      audio.currentTime = target;
+      this.update({ ...state, currentTime: audio.currentTime });
+      if (state.status === 'playing') this.armTimer(session, Math.max(90_000, (audio.duration - target + 10) * 1_000));
+      break;
+    }
+  };
   private requestPlay(session: Session) {
     const attempt = ++session.attempt;
     this.update({ ...this.state, status: 'loading', error: null });
@@ -161,7 +177,7 @@ export class VoicePlaybackController {
     if (this.sequence) this.sequence.audio = audio;
     const session: Session = { audio, attempt: 0, resolve };
     this.session = session;
-    this.update({ ...this.state, cueId, sourceUrl, error: null, status: 'loading', currentTime: 0, duration: null });
+    this.update({ ...this.state, cueId, sourceUrl, error: null, status: 'loading', currentTime: 0, duration: null, seekable: false });
     if (signal) {
       const abort = () => { if (this.session === session) this.stop(); };
       signal.addEventListener('abort', abort, { once: true });
@@ -172,6 +188,7 @@ export class VoicePlaybackController {
     const updateTimeline = () => {
       if (this.session !== session) return;
       this.update({ ...this.state, currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+        seekable: !!audio.seekable?.length && audio.seekable.end(audio.seekable.length - 1) > 0,
         duration: Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : null });
     };
     audio.ontimeupdate = updateTimeline; audio.ondurationchange = updateTimeline;
@@ -182,7 +199,7 @@ export class VoicePlaybackController {
         audio.currentTime = Number.isFinite(audio.duration) ? Math.min(time, Math.max(0, audio.duration - 0.001)) : time;
         updateTimeline();
         if (this.state.status !== 'paused') this.requestPlay(session);
-      } else this.repairUnseekableStaticMedia(session, sourceUrl);
+      } else { updateTimeline(); this.repairUnseekableStaticMedia(session, sourceUrl); }
     };
     audio.preload = 'auto'; audio.src = sourceUrl;
     this.requestPlay(session);
@@ -193,12 +210,6 @@ export class VoicePlaybackController {
     this.stop(); return this.start(cueId, sourceUrl, signal);
   };
   play = (cueId: string, sourceUrl?: string): void => { void this.playAndWait(cueId, sourceUrl); };
-  toggle = (cueId: string, sourceUrl?: string): void => {
-    if (this.state.cueId === cueId && this.state.sourceUrl === sourceUrl && ['loading', 'playing', 'paused'].includes(this.state.status)) {
-      this.stop();
-    } else this.play(cueId, sourceUrl);
-  };
-
   playSequence = (
     entries: readonly VoiceSequenceEntry[],
     onEntry?: (entry: VoiceSequenceEntry) => void,

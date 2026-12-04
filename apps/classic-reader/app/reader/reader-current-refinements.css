@@ -13807,6 +13807,25 @@ html body .magi-reader-root.magi-reader-theme-frost .magi-reader-branch-header {
   }
 }
 
+/* The phone drawer uses a wide disclosure target, not a square that forces
+   every one-line chapter title to be 44px tall. The grid can grow with text. */
+@media (max-width: 767px) {
+  .magi-reader-root:is(.magi-reader-theme-light, .magi-reader-theme-paper, .magi-reader-theme-green) .magi-reader-sidebar .magi-reader-story-row {
+    min-height: 1.875rem;
+    > :is(.magi-reader-story-expand-button, .magi-reader-story-leaf-marker) {
+      min-height: 1.875rem;
+    }
+    > .magi-reader-story-link {
+      padding-block: .1875rem;
+    }
+    .magi-reader-story-label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-overflow: clip;
+    }
+  }
+}
+
 /* User accepted v3 grain/wear. Extend that SAME optical surface across Reader,
    not just its paper: no duplicate grain and no changes to the day/night themes. */
 /* Only the underlying illumination changes: shade the left/sidebar field,

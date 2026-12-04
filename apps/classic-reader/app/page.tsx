@@ -50,7 +50,7 @@ import { createSearchWorkerClient, type SearchWorkerClient } from '@/lib/search-
 import { GENERIC_CATEGORIES, isGenericCategory, genericCategory, genericSearchTitle } from '@/lib/generic-search-catalog';
 import { loadStoryIndex } from '@/lib/story-index';
 import { readGenericProgress, type GenericProgress } from '@/lib/generic-progress';
-import {sourceRowTotals,sourcePercent} from '@/lib/source-progress-metrics';
+import {sourceRowTotals,sourcePercent,nativeSourceWash} from '@/lib/source-progress-metrics';
 import { storySectionDetails } from '@/lib/story-parser';
 import { categoryOrder } from '@/lib/category-order';
 import { genericStoryLabel } from '@/lib/generic-story-label';
@@ -351,6 +351,7 @@ function FolderCard({ group, theme }: { group: StoryGroup; theme: string }) {
   const chineseScriptCount = group.items.filter(story => story.has_cn).length;
   const isOpen = hasSearchMatches || manuallyOpen;
   const rowProgress=sourceRowTotals(group.items);
+  const folderWash = nativeSourceWash(rowProgress);
   const pendingParagraphCount=rowProgress?.pending??sourceUnverifiedPending;
   const avgPercent=rowProgress?.coveragePercent??Math.round(group.items.reduce((sum,story)=>sum+storyProgress(story),0)/group.items.length);
   const groupProgressStatus = translationProgressStatus(avgPercent);
@@ -406,6 +407,7 @@ function FolderCard({ group, theme }: { group: StoryGroup; theme: string }) {
       data-translation-status={groupProgressStatus}
       data-translation-origin={coldGroupState.origin}
       data-source-status={groupSourceStatus}
+      data-native-composition={folderWash ? true : undefined}
       data-source-progress={groupSourceProgressEnabled ? 'true' : 'false'}
       data-completion-percent={completionPercent}
       data-translation-coverage-percent={avgPercent}
@@ -413,6 +415,7 @@ function FolderCard({ group, theme }: { group: StoryGroup; theme: string }) {
       data-verified-progress-percent={groupSourceProgress.verifiedPercent}
       style={{
         ...translationVisualStyle(coldGroupState),
+        '--adv-source-wash': folderWash,
         '--magi-folder-human-progress-end': `${groupSourceProgress.humanPercent}%`,
         '--magi-folder-translated-progress-end': `${avgPercent}%`,
       } as CSSProperties}
@@ -543,6 +546,7 @@ function FolderCard({ group, theme }: { group: StoryGroup; theme: string }) {
                 const completionPercent = progress;
                 const itemProgressStatus = translationProgressStatus(progress);
                 const coldStoryState = translationVisualState(story);
+                const chapterWash = nativeSourceWash(sourceRowTotals([story]));
                 const sourceVisualStatus = storySourceVisualStatus(story);
                 const snippet = group.matchSnippets?.[story.id];
                 const sourceUnverifiedPendingStory =
@@ -585,10 +589,12 @@ function FolderCard({ group, theme }: { group: StoryGroup; theme: string }) {
                       data-translation-status={itemProgressStatus}
                       data-translation-origin={coldStoryState.origin}
                       data-source-status={sourceVisualStatus}
+                      data-native-composition={chapterWash ? true : undefined}
                       data-progress-percent={completionPercent}
                       data-translation-coverage-percent={progress}
                       style={{
                         '--magi-story-progress': `${completionPercent}%`,
+                        '--adv-source-wash': chapterWash,
                         '--magi-folder-human-progress-end': `${!story.source_unverified && !story.official_tw ? progress : 0}%`,
                         '--magi-folder-translated-progress-end': `${progress}%`,
                         ...(theme === 'frost' ? translationVisualStyle(coldStoryState) : {}),

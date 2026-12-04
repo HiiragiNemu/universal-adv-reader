@@ -8,3 +8,26 @@ export function sourceRowTotals(stories: readonly SourceRowProgress[]) {
   if(totals.reviewed+totals.pending!==totals.chinese||totals.chinese>totals.rows)throw Error('来源进度分母错误');
   return {...totals,coveragePercent:sourcePercent(totals.chinese,totals.rows),reviewedPercent:sourcePercent(totals.reviewed,totals.rows),pendingPercent:sourcePercent(totals.pending,totals.rows)};
 }
+
+/** Source composition, not translation coverage: original/reviewed rows,
+ * pending Chinese rows, and rows without a Chinese line partition the corpus.
+ * Bound both sides of each transition by the smaller adjacent band. */
+export function nativeSourceWash(totals: ReturnType<typeof sourceRowTotals>) {
+  if (!totals?.rows) return undefined;
+  const { rows, reviewed, pending, chinese } = totals;
+  const bands = [
+    { n: reviewed, ink: 'var(--adv-reviewed)' },
+    { n: pending, ink: 'var(--adv-pending)' },
+    { n: rows - chinese, ink: 'var(--adv-missing)' },
+  ].filter(b => b.n > 0);
+  const feather = (a: number, b: number) => Math.min(.05 * rows, a / 2, b / 2);
+  const pct = (n: number) => Number((100 * n / rows).toFixed(6)) + '%';
+  let end = 0;
+  const stops = bands.map(({n, ink}, i) => {
+    const start = end;
+    end += n;
+    return ink + ' ' + pct(start + (i ? feather(bands[i-1].n, n) : 0))
+      + ' ' + pct(end - (i + 1 < bands.length ? feather(n, bands[i+1].n) : 0));
+  });
+  return 'linear-gradient(90deg, ' + stops.join(', ') + ')';
+}

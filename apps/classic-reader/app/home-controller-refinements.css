@@ -465,7 +465,7 @@ html body .magi-home-shell .magi-home-mobile-source-filter-label {
 
 /* Keep every category label intact: the horizontal lane scrolls, not the text. */
 html body .magi-home-shell .magi-home-mobile-category-nav[data-mobile-layout='graph'] {
-  grid-template-columns: repeat(5, minmax(80px, 1fr)) !important;
+  grid-template-columns: repeat(var(--magi-category-columns), minmax(0, 1fr)) !important;
   overflow-x: auto !important;
   touch-action: pan-x;
 }

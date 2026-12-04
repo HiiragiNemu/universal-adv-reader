@@ -2650,7 +2650,6 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                       cueId={cue.cueId}
                       sourceUrl={cue.url}
                       label={`播放独立语音 ${cueIndex + 1}`}
-                      className="shrink-0 px-2"
                     />
                   ))}
                 </div>
@@ -3209,31 +3208,27 @@ function StoryRow({
     </span>);
   };
   const legacyVoiceCues = voiceSlot?.cues ?? [];
-  const renderVoiceControls = () => {
-    if (!voicePanelExpanded || legacyVoiceCues.length === 0) return null;
-    return (
-      <span
-        data-voice-slot="true"
-        data-voice-slot-status="resolved"
-        className="inline-flex shrink-0 flex-col items-start gap-1"
-      >
-        {legacyVoiceCues.map((cue, cueIndex) => (
-          <span
-            key={`${cue.cueId}:${cue.url}`}
-            data-voice-cue-id={cue.cueId}
-            data-voice-source-key={cue.sourceKey}
-          >
-            <VoicePlayButton
-              cueId={cue.cueId}
-              sourceUrl={cue.url}
-              label={legacyVoiceCues.length > 1 ? `播放 ${cueIndex + 1}` : '播放'}
-              className="shrink-0 px-2"
-            />
-          </span>
-        ))}
-      </span>
-    );
-  };
+  const hasVoice = voicePanelExpanded && legacyVoiceCues.length > 0;
+  const voiceStrip = hasVoice && (
+    <span
+      data-voice-slot="true"
+      data-voice-slot-status="resolved"
+    >
+      {legacyVoiceCues.map((cue, cueIndex) => (
+        <span
+          key={`${cue.cueId}:${cue.url}`}
+          data-voice-cue-id={cue.cueId}
+          data-voice-source-key={cue.sourceKey}
+        >
+          <VoicePlayButton
+            cueId={cue.cueId}
+            sourceUrl={cue.url}
+            label={legacyVoiceCues.length > 1 ? `播放 ${cueIndex + 1}` : '播放'}
+          />
+        </span>
+      ))}
+    </span>
+  );
   const editedText = editedLines[editIndex]?.text || '';
   const editedLineBreakCount = showLineBreaks
     ? countLineBreaks(editedText)
@@ -3246,6 +3241,7 @@ function StoryRow({
       data-reader-row-index={index}
         data-native-event-keys={'nativeKeys' in row ? JSON.stringify(row.nativeKeys) : undefined}
         data-native-pairing={'pairing' in row ? String(row.pairing ?? 'same-variant') : undefined}
+      data-voice-layout={hasVoice ? (mode === 'split' ? bilingualLayout : 'single') : undefined}
       data-lines-cn={lineCounts?.cn}
       data-native-review={reviewedRow.reviewedPassage ? 'source-correspondence' : undefined}
       data-correspondence-layout={sourceStoryId === 'narcissu-3rd/nard01' && mode === 'split' && (reviewedRow.reviewedPassage || reviewedRow.pendingReviewPassage) ? bilingualLayout : undefined}
@@ -3278,7 +3274,6 @@ function StoryRow({
               : 'w-full'
           }`}
         >
-          {renderVoiceControls()}
           {isEditMode ? nativeReadOnlyReason === 'translation-on-relocated-source' && counterpartRelation ? (
             <p data-reader-text-cell="cn-relocated-note" className="flex-1 py-2 text-sm opacity-70">
               对应原译文位于本章另一位置，请在原译位置编辑。
@@ -3386,6 +3381,7 @@ function StoryRow({
         </div>
       )}
 
+      {voiceStrip}
       {mode !== 'cn' && (
         <div
           lang="ja"
@@ -3395,7 +3391,6 @@ function StoryRow({
             'jp',
           )}`}
         >
-          {mode === 'jp' && renderVoiceControls()}
           {row.jp ? (
             <>
               <SpeakerLabel line={row.jp} highlighted={jpSpeakerMatches} faded language="jp" native={nativeSpeakerEditable !== undefined} />

@@ -60,6 +60,18 @@ test('pause/resume retains native timeline; paused loading rejection is not an e
   audio.ontimeupdate(); assert.equal(c.getSnapshot().currentTime, 0.7); assert.equal(c.getSnapshot().duration, 2);
   audio.onended(); assert.equal(await done, 'ended');
 });
+test('a timeline seeks only its own loaded track and preserves paused state and queue order', async t => {
+  const c=setup(t), plan=[entry('a'),entry('b')];
+  const done=c.playSequence(plan); await tick();
+  const a=FakeAudio.instances[0]; a.seekable={length:1,start:()=>0,end:()=>a.duration};
+  a.ontimeupdate(); c.pause();
+  c.seek(plan[0].cueId,plan[0].sourceUrl,1.25);
+  assert.equal(a.currentTime,1.25); assert.equal(c.getSnapshot().currentTime,1.25); assert.equal(c.getSnapshot().status,'paused');
+  c.seek(plan[0].cueId,plan[0].sourceUrl,NaN);assert.equal(a.currentTime,1.25);
+  c.resume();await tick();a.onended();await tick();a.currentTime=0;a.ontimeupdate();
+  c.seek(plan[0].cueId,plan[0].sourceUrl,1.8); assert.equal(a.currentTime,0);assert.equal(c.getSnapshot().sequence.index,1);
+  a.onended();assert.equal(await done,'ended'); assert.equal(FakeAudio.instances.length,1);
+});
 test('sequence preserves order and identical URLs in distinct events and reuses one native element', async t => {
   const c = setup(t), observed = []; const plan = [entry('a'), entry('b', null), entry('c', 9)];
   const done = c.playSequence(plan, item => observed.push(item.eventId)); await tick();
@@ -200,17 +212,20 @@ test('actual transport JSX dispatches start/pause/resume/stop and reports timeli
   const modules = classicModules(); let state = { status: 'idle', sequence: null, currentTime: 0, duration: null, error: null };
   const calls = [];
   const controller = { subscribe() {}, getSnapshot() { return state; }, getServerSnapshot() { return state; }, pause() { calls.push('pause'); }, resume() { calls.push('resume'); }, stop() { calls.push('stop'); } };
+  const shared=modules.fragments('components/voice/VoiceTransport.tsx',['VoiceTransport','clock'],{
+    LoaderCircle:'i',Pause:'i',Play:'i',Volume2:'i', voicePlaybackController:controller
+  });
   const file = 'components/voice/VoiceSequenceControls.tsx';
   const { VoiceSequenceControls } = modules.fragments(file, ['VoiceSequenceControls'], {
     useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot(), voicePlaybackController: controller,
-    Volume2: 'i', Square: 'i', Pause: 'i', Play: 'i', LoaderCircle: 'i',
+    ...shared, Volume2: 'i', Square: 'i', Pause: 'i', Play: 'i', LoaderCircle: 'i',
   });
-  const descendants = n => !n || typeof n !== 'object' ? [] : Array.isArray(n) ? n.flatMap(descendants) : [n, ...descendants(n.props?.children)];
+  const descendants = n => !n || typeof n !== 'object' ? [] : Array.isArray(n) ? n.flatMap(descendants) : typeof n.type === 'function' ? descendants(n.type(n.props)) : [n, ...descendants(n.props?.children)];
   const render = () => descendants(VoiceSequenceControls({ onStart: () => calls.push('start'), count: 3, disabled: false, sourceLabel: '日文原作' }));
   render().find(n => n.type === 'button').props.onClick();
-  state = { ...state, status: 'playing', currentTime: 1, duration: 2, sequence: { index: 1, total: 3, rowIndex: 5, eventId: 'mjo-269' } };
-  let nodes = render(); nodes.find(n => n.props?.['aria-label'] === '暂停语音').props.onClick();
-  state = { ...state, status: 'paused' }; nodes = render(); nodes.find(n => n.props?.['aria-label'] === '继续语音').props.onClick();
+  state = { ...state, cueId:'cue-test', status: 'playing', currentTime: 1, duration: 2, sequence: { index: 1, total: 3, rowIndex: 5, eventId: 'mjo-269' } };
+  let nodes = render(); nodes.find(n => n.props?.['aria-label'] ?.startsWith('暂停：')).props.onClick();
+  state = { ...state, status: 'paused' }; nodes = render(); nodes.find(n => n.props?.['aria-label'] ?.startsWith('继续：')).props.onClick();
   nodes.find(n => n.props?.['aria-label'] === '停止顺序播放').props.onClick();
   assert.deepEqual(calls, ['start', 'pause', 'resume', 'stop']);
   assert.ok(nodes.some(n => n.props?.['data-voice-timeline'] === 'true'));
