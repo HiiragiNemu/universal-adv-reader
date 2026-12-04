@@ -6,6 +6,7 @@ import { createHash, webcrypto } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { classicApp, classicModules, ts } from '../test-support/classic-module-loader.js';
+import { isKanaR18MarkerText } from '../tools/lib/kana-r18-policy.mjs';
 const root = path.resolve(classicApp, '../..');
 const pub = process.env.ADV_CLASSIC_PUBLIC_ROOT ?? path.join(classicApp, 'public');
 const read = p => fs.readFileSync(path.join(pub, p));
@@ -51,8 +52,9 @@ test('generic search artifacts bind the current selected catalog, every CN/JP bo
   for(const s of stories) for(const l of ['cn','jp']) if(s[`path_${l}`]||(l==='cn'&&registry.entries[s.source_identity])) {
     const record=l==='cn'?registry.entries[s.source_identity]:null;
     const lines=record?read(record.textPath.slice(1)).toString('utf8').trimEnd().split('\n').slice(1).map(JSON.parse).filter(r=>r.target):parseStoryContent(read(s[`path_${l}`].slice(1)).toString('utf8'),{mergeConsecutiveTextLines:false}).lines;
-    for(const row of lines) if(!row.isHeader && (row.choiceLabel || row.text).trim()) expected.push({id:s.id,l,c:[row.speaker,row.choiceLabel || row.text].filter(Boolean).join('：')});
+    for(const row of lines) if(!row.isHeader && (row.choiceLabel || row.text).trim() && !isKanaR18MarkerText(row.choiceLabel || row.text)) expected.push({id:s.id,l,c:[row.speaker,row.choiceLabel || row.text].filter(Boolean).join('：')});
   }
+  assert.equal(entries.some(e => e.c.includes('[R18-LOCKED:')), false, 'search index must never expose R18 lock markers');
   assert.deepEqual(entries,expected);assert.deepEqual([...new Set(entries.map(e=>e.id))].sort(),stories.map(s=>s.id).sort());
   assert.deepEqual(stories.filter(s=>!s.supplement_source).map(s=>s.source_identity).sort(),selectedAdapterStories.map(s=>s.readerIdentity??s.canonicalStoryId).sort());
   assert.equal(new Set(stories.map(s=>s.id)).size,stories.length);assert.deepEqual(m.works,selectedWorkCounts);

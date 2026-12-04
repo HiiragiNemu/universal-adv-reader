@@ -5236,8 +5236,8 @@
             "zhOffset": 14586,
             "jaOffset": 13448,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「我想要……夕美。」",
-              "ja-JP": "隆　道：「したいんだ……夕美」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-34b6",
@@ -5256,28 +5256,14 @@
             "zhOffset": 14638,
             "jaOffset": 13494,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊嗯……」",
-              "ja-JP": "夕　美：「やぁん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-34e8",
           "textLineIndex": {
             "ja-JP": 177
-          },
-          "cues": [
-            {
-              "cueId": "cue-3c96c4f02cb96219",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-8d3d3c2bb54f9975",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5426",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5426.OGG",
-                "instructionIndex": 1280
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-34e8",
@@ -5290,8 +5276,8 @@
             "zhOffset": 14691,
             "jaOffset": 13544,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「夕美……」",
-              "ja-JP": "隆　道：「夕美……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3511",
@@ -5310,28 +5296,14 @@
             "zhOffset": 14735,
             "jaOffset": 13585,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……嗯……现在妈不在……去二楼……」",
-              "ja-JP": "夕　美：「あ……ん……今、お母さんとかいないから……二階へ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-357c",
           "textLineIndex": {
             "ja-JP": 179
-          },
-          "cues": [
-            {
-              "cueId": "cue-af0e693d2e006d5c",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-8c04fb36ccee5076",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5427",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5427.OGG",
-                "instructionIndex": 1286
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-357c",
@@ -5344,8 +5316,8 @@
             "zhOffset": 14843,
             "jaOffset": 13692,
             "originalDisplayText": {
-              "zh-CN": "　而我实在是忍不到二楼了。",
-              "ja-JP": "　とても、二階まで我慢がききそうにない。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-35ac",
@@ -5364,8 +5336,8 @@
             "zhOffset": 14893,
             "jaOffset": 13740,
             "originalDisplayText": {
-              "zh-CN": "　刚进玄关，就把夕美按倒在旁边的一间屋子里，强行脱起了她的衣服。",
-              "ja-JP": "　玄関に上がり、手近な部屋に押し倒して、強引に服を脱がせていく。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3652",
@@ -5384,8 +5356,8 @@
             "zhOffset": 15078,
             "jaOffset": 13906,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「藤，藤堂……君……」",
-              "ja-JP": "夕　美：「と、藤堂く……ん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-36a7",
@@ -5393,31 +5365,6 @@
             "ja-JP": 182
           },
           "cues": [
-            {
-              "cueId": "cue-15bd8ce0febd2d3b",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-2734dc279848712f",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5428",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5428.OGG",
-                "instructionIndex": 1316
-              }
-            },
-            {
-              "cueId": "cue-77879c3020738763",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-e439924e4a4c9d1c",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE026",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE026.png",
-                "instructionIndex": 1302,
-                "targetInstructionIndex": 3412
-              }
-            },
             {
               "cueId": "cue-37e2121af36a0851",
               "kind": "bgm",
@@ -5444,8 +5391,8 @@
             "zhOffset": 15168,
             "jaOffset": 13991,
             "originalDisplayText": {
-              "zh-CN": "　夕美制作出微弱的抵抗。",
-              "ja-JP": "　わずかに抵抗しようとする夕美。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-36d3",
@@ -5464,8 +5411,8 @@
             "zhOffset": 15216,
             "jaOffset": 14035,
             "originalDisplayText": {
-              "zh-CN": "　当我爱抚到她的胸部时，她整个人都放松了。",
-              "ja-JP": "　はだけた胸の間を責めると、途端に身体の力を抜いた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-372c",
@@ -5484,28 +5431,14 @@
             "zhOffset": 15309,
             "jaOffset": 14124,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「藤堂君想要的话……在这种地方做……也是……没关系的……啊嗯。」",
-              "ja-JP": "夕　美：「藤堂君がそうしたいなら……こ、こんなところで……するのも……いいかも……あ、はぁ！」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-37ac",
           "textLineIndex": {
             "ja-JP": 185
-          },
-          "cues": [
-            {
-              "cueId": "cue-cbbd0c172cbd5c17",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-917a9b2e64ba2000",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5429",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5429.OGG",
-                "instructionIndex": 1335
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-37ac",
@@ -5518,8 +5451,8 @@
             "zhOffset": 15441,
             "jaOffset": 14252,
             "originalDisplayText": {
-              "zh-CN": "　我快要爆发了。",
-              "ja-JP": "　俺はもう爆発しそうだった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-37d5",
@@ -5538,8 +5471,8 @@
             "zhOffset": 15481,
             "jaOffset": 14293,
             "originalDisplayText": {
-              "zh-CN": "　狂热地吻着夕美。",
-              "ja-JP": "　夢中で唇を這わせる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3817",
@@ -5558,28 +5491,14 @@
             "zhOffset": 15550,
             "jaOffset": 14359,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……那种动作……好下流……」",
-              "ja-JP": "夕　美：「あっ……その動き……いやらしい…よ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-385c",
           "textLineIndex": {
             "ja-JP": 188
-          },
-          "cues": [
-            {
-              "cueId": "cue-e72d59ba0ceb58d0",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-339dbdae51da939e",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5430",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5430.OGG",
-                "instructionIndex": 1354
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-385c",
@@ -5592,8 +5511,8 @@
             "zhOffset": 15623,
             "jaOffset": 14428,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「……」",
-              "ja-JP": "隆　道：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-389c",
@@ -5612,8 +5531,8 @@
             "zhOffset": 15690,
             "jaOffset": 14492,
             "originalDisplayText": {
-              "zh-CN": "　一边享受着上半身，我脱去夕美的内裤让她全裸在我面前。",
-              "ja-JP": "　上半身に執拗に愛撫を加えながら、下着をはいで全裸にさせる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-38de",
@@ -5632,8 +5551,8 @@
             "zhOffset": 15768,
             "jaOffset": 14558,
             "originalDisplayText": {
-              "zh-CN": "　夕美已经兴奋起来了。",
-              "ja-JP": "　すでに夕美は興奮している。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3908",
@@ -5652,8 +5571,8 @@
             "zhOffset": 15814,
             "jaOffset": 14600,
             "originalDisplayText": {
-              "zh-CN": "　当手指侵入到下面的秘所时，夕美马上弓起身体颤抖着。",
-              "ja-JP": "　下った指先が、その秘所を撫で上げると、ぴくんと背中を浮き上がらせて身悶えた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3970",
@@ -5672,28 +5591,14 @@
             "zhOffset": 15917,
             "jaOffset": 14704,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……啊……」",
-              "ja-JP": "夕　美：「あ……あ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-39bf",
           "textLineIndex": {
             "ja-JP": 193
-          },
-          "cues": [
-            {
-              "cueId": "cue-53eba1d1d0f560da",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-1c9e20b82938bd7d",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5431",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5431.OGG",
-                "instructionIndex": 1379
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-39bf",
@@ -5706,8 +5611,8 @@
             "zhOffset": 16001,
             "jaOffset": 14783,
             "originalDisplayText": {
-              "zh-CN": "　把手指向那里插去。",
-              "ja-JP": "　指を差し入れる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-39e3",
@@ -5726,8 +5631,8 @@
             "zhOffset": 16045,
             "jaOffset": 14819,
             "originalDisplayText": {
-              "zh-CN": "　湿湿的。",
-              "ja-JP": "　ぬるり。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3a1b",
@@ -5746,28 +5651,14 @@
             "zhOffset": 16106,
             "jaOffset": 14875,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊嗯！」",
-              "ja-JP": "夕　美：「あん！」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3a63",
           "textLineIndex": {
             "ja-JP": 196
-          },
-          "cues": [
-            {
-              "cueId": "cue-6ad4cc14631bc772",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-ee631db4e2e037e4",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5432",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5432.OGG",
-                "instructionIndex": 1398
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3a63",
@@ -5780,8 +5671,8 @@
             "zhOffset": 16184,
             "jaOffset": 14947,
             "originalDisplayText": {
-              "zh-CN": "　带着粘稠湿润的声音，我的手指深深地进入了那个温暖的地方。",
-              "ja-JP": "　湿った音とともに、俺の指先が熱を持ったその場所に沈みこむ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3aa3",
@@ -5800,8 +5691,8 @@
             "zhOffset": 16266,
             "jaOffset": 15011,
             "originalDisplayText": {
-              "zh-CN": "　仿佛那里在吸引我的手指一般。",
-              "ja-JP": "　そこは俺の指を誘いこむようだった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3ad0",
@@ -5820,8 +5711,8 @@
             "zhOffset": 16320,
             "jaOffset": 15056,
             "originalDisplayText": {
-              "zh-CN": "　稍微加点力气，手指变直达尽头。",
-              "ja-JP": "　ぐっと力をこめると、指はたやすく根元まで呑み込まれた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3b25",
@@ -5840,28 +5731,14 @@
             "zhOffset": 16403,
             "jaOffset": 15141,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯——」",
-              "ja-JP": "夕　美：「んーーーーっ」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3b74",
           "textLineIndex": {
             "ja-JP": 200
-          },
-          "cues": [
-            {
-              "cueId": "cue-3ff734b25cb5d76b",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-2f024c96138f3923",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5433",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5433.OGG",
-                "instructionIndex": 1420
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3b74",
@@ -5874,8 +5751,8 @@
             "zhOffset": 16481,
             "jaOffset": 15220,
             "originalDisplayText": {
-              "zh-CN": "　夕美那肉感良好的大腿紧紧地夹住了我的胳膊。",
-              "ja-JP": "　夕美の肉感的な太股が、きゅっと閉じて俺の腕を挟む。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3bb4",
@@ -5894,8 +5771,8 @@
             "zhOffset": 16549,
             "jaOffset": 15284,
             "originalDisplayText": {
-              "zh-CN": "　尽管如此，我也没有停下手指抽插的动作。",
-              "ja-JP": "　そのまま構わず、指を出し入れする。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3be2",
@@ -5914,8 +5791,8 @@
             "zhOffset": 16613,
             "jaOffset": 15330,
             "originalDisplayText": {
-              "zh-CN": "　时不时还扭动一下，给予入口处强烈的刺激。",
-              "ja-JP": "　時折ひねりを加え、入口のあたりを強く刺激する。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3c38",
@@ -5934,28 +5811,14 @@
             "zhOffset": 16706,
             "jaOffset": 15416,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……嗯嗯……不要……好下流的声音……我的……啊，啊啊！」",
-              "ja-JP": "夕　美：「あ……うぅ…ん………やだ……いやらしい音が……私の……あ、ああ！」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3c91",
           "textLineIndex": {
             "ja-JP": 204
-          },
-          "cues": [
-            {
-              "cueId": "cue-f576d5adbaad284e",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-574c598de53823ba",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5434",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5434.OGG",
-                "instructionIndex": 1442
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3c91",
@@ -5968,8 +5831,8 @@
             "zhOffset": 16807,
             "jaOffset": 15505,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「就算是把腿闭起来，也是听得见的啊。」",
-              "ja-JP": "隆　道：「脚を閉じたって……聞こえてくるだろ」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3cc8",
@@ -5988,28 +5851,14 @@
             "zhOffset": 16877,
             "jaOffset": 15560,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「不要ぞぞぞ」",
-              "ja-JP": "夕　美：「いゃぁぁぁん」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3d16",
           "textLineIndex": {
             "ja-JP": 206
-          },
-          "cues": [
-            {
-              "cueId": "cue-761dee22959f24af",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-95408c9a30c3ba79",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5435",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5435.OGG",
-                "instructionIndex": 1448
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3d16",
@@ -6022,8 +5871,8 @@
             "zhOffset": 16956,
             "jaOffset": 15638,
             "originalDisplayText": {
-              "zh-CN": "　淫荡的叫声又勾起了我的欲火。",
-              "ja-JP": "　鼻にかかったような声が、俺をさらにかきたてた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3d4c",
@@ -6042,8 +5891,8 @@
             "zhOffset": 17010,
             "jaOffset": 15692,
             "originalDisplayText": {
-              "zh-CN": "　含住那由于兴奋变硬的乳头，咬住轻轻拉起。",
-              "ja-JP": "　興奮で固くしこった乳首をくわえ、噛むように引っ張る。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3da5",
@@ -6062,28 +5911,14 @@
             "zhOffset": 17103,
             "jaOffset": 15781,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊啊嗯……疼……」",
-              "ja-JP": "夕　美：「ひゃうん……痛……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3de2",
           "textLineIndex": {
             "ja-JP": 209
-          },
-          "cues": [
-            {
-              "cueId": "cue-9c42fa762315e785",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-6963888c252610c0",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5436",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5436.OGG",
-                "instructionIndex": 1467
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3de2",
@@ -6096,8 +5931,8 @@
             "zhOffset": 17169,
             "jaOffset": 15842,
             "originalDisplayText": {
-              "zh-CN": "　被我吮吸的胸部已经完全适应了我的手掌，真想永远这样下去。",
-              "ja-JP": "　じっとりと熱を含んだ胸は、俺の手にしっとりとなじみ、いつまでも触れていたかった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3e29",
@@ -6116,8 +5951,8 @@
             "zhOffset": 17251,
             "jaOffset": 15913,
             "originalDisplayText": {
-              "zh-CN": "　像这样玩弄了一会儿后，",
-              "ja-JP": "　しばらくそうしてじゃれていると、"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3e6d",
@@ -6136,28 +5971,14 @@
             "zhOffset": 17326,
             "jaOffset": 15981,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「藤堂君……也让我来做吧……」",
-              "ja-JP": "夕　美：「藤堂君……私にもさせて……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3eac",
           "textLineIndex": {
             "ja-JP": 212
-          },
-          "cues": [
-            {
-              "cueId": "cue-893d51ebe21fbba7",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-523cc9806dd28def",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5437",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5437.OGG",
-                "instructionIndex": 1482
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3eac",
@@ -6170,8 +5991,8 @@
             "zhOffset": 17397,
             "jaOffset": 16044,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「做什么……」",
-              "ja-JP": "隆　道：「何を……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3eef",
@@ -6190,8 +6011,8 @@
             "zhOffset": 17470,
             "jaOffset": 16111,
             "originalDisplayText": {
-              "zh-CN": "　夕美弯起了身体，来到我的下身。",
-              "ja-JP": "　夕美は身体をくの字に曲げて、俺の下半身に顔を寄せた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3f2e",
@@ -6210,8 +6031,8 @@
             "zhOffset": 17526,
             "jaOffset": 16174,
             "originalDisplayText": {
-              "zh-CN": "　脸上浮满了淫荡。",
-              "ja-JP": "　淫靡な顔をしていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3f80",
@@ -6230,29 +6051,14 @@
             "zhOffset": 17612,
             "jaOffset": 16256,
             "originalDisplayText": {
-              "zh-CN": "　夕美……用嘴含住了。",
-              "ja-JP": "　夕美は……口に含んだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3faa",
           "textLineIndex": {
             "ja-JP": 216
-          },
-          "cues": [
-            {
-              "cueId": "cue-e118f13b5baac413",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-2ef1e943ed67de8f",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE027",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE027.png",
-                "instructionIndex": 1499,
-                "targetInstructionIndex": 3417
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-3faa",
@@ -6265,8 +6071,8 @@
             "zhOffset": 17658,
             "jaOffset": 16298,
             "originalDisplayText": {
-              "zh-CN": "　没有一丝厌恶地，突然就含住了我的分身。",
-              "ja-JP": "　嫌悪一つ見せず、いきりたった俺の分身をくわえたのだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-3fe4",
@@ -6285,8 +6091,8 @@
             "zhOffset": 17722,
             "jaOffset": 16356,
             "originalDisplayText": {
-              "zh-CN": "　然后用柔软的嘴唇和舌头刺激了起来。",
-              "ja-JP": "　そして柔らかい舌と唇を使って、刺激を加えてきた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4037",
@@ -6305,8 +6111,8 @@
             "zhOffset": 17809,
             "jaOffset": 16439,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「唔……」",
-              "ja-JP": "隆　道：「くっ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-405e",
@@ -6325,28 +6131,14 @@
             "zhOffset": 17851,
             "jaOffset": 16478,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「让你……舒服哦……」",
-              "ja-JP": "夕　美：「気持ち良く……してあげるね……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-40b9",
           "textLineIndex": {
             "ja-JP": 220
-          },
-          "cues": [
-            {
-              "cueId": "cue-35abdd166255fc3c",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-ba72e88fa55b9636",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5438",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5438.OGG",
-                "instructionIndex": 1523
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-40b9",
@@ -6359,8 +6151,8 @@
             "zhOffset": 17941,
             "jaOffset": 16569,
             "originalDisplayText": {
-              "zh-CN": "　…………",
-              "ja-JP": "　ぴちゃ……ぺちゃ……"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-40e2",
@@ -6379,8 +6171,8 @@
             "zhOffset": 17975,
             "jaOffset": 16610,
             "originalDisplayText": {
-              "zh-CN": "　下面传来了湿湿的声音。",
-              "ja-JP": "　湿った音が、下方から聞こえはじめた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4112",
@@ -6399,8 +6191,8 @@
             "zhOffset": 18023,
             "jaOffset": 16658,
             "originalDisplayText": {
-              "zh-CN": "　夕美的舌头紧紧地贴着我的身体来回舔着，用唾液浸湿了我的阴茎。",
-              "ja-JP": "　まとわりつくような舌が、茎の部分を舐めあげ、唾液に濡らした。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4151",
@@ -6419,8 +6211,8 @@
             "zhOffset": 18109,
             "jaOffset": 16721,
             "originalDisplayText": {
-              "zh-CN": "　这种小小的快乐并不能满足我。",
-              "ja-JP": "　その快楽はどこかもどかしく、物足りなかった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4184",
@@ -6439,8 +6231,8 @@
             "zhOffset": 18163,
             "jaOffset": 16772,
             "originalDisplayText": {
-              "zh-CN": "　不过，平常一直都说着乐观开朗的话的夕美的嘴，现在却在吮吸着我肮脏的部位，想到这里，就感到一阵几乎要眩晕的兴奋。",
-              "ja-JP": "　だが、いつも明朗に言葉を発する夕美の口が、俺の不浄の器官をためらいもなく呑み込んだことに、目眩のするような興奮を覚えていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-41ef",
@@ -6459,8 +6251,8 @@
             "zhOffset": 18299,
             "jaOffset": 16879,
             "originalDisplayText": {
-              "zh-CN": "　我也忘记了对夕美的爱抚，沉浸在这种愉悦之中。",
-              "ja-JP": "　俺は夕美への愛撫も忘れて、一方的に与えられる悦楽に酔った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-424d",
@@ -6479,28 +6271,14 @@
             "zhOffset": 18396,
             "jaOffset": 16973,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯……嗯嗯……嗯嗯……啊嗯……」",
-              "ja-JP": "夕　美：「ん……んむ……んん…………あんっ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-42b1",
           "textLineIndex": {
             "ja-JP": 227
-          },
-          "cues": [
-            {
-              "cueId": "cue-65e3b711fb334235",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-61c0298972d86135",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5439",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5439.OGG",
-                "instructionIndex": 1554
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-42b1",
@@ -6513,8 +6291,8 @@
             "zhOffset": 18498,
             "jaOffset": 17073,
             "originalDisplayText": {
-              "zh-CN": "　仿佛全身的血液都流向了下半身。",
-              "ja-JP": "　全身の血液が、下半身に集まるような感覚がある。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4309",
@@ -6533,28 +6311,14 @@
             "zhOffset": 18581,
             "jaOffset": 17161,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯嗯……好厉害……变大了呢……兴奋起来了啊……」",
-              "ja-JP": "夕　美：「んん……すごい……大きくなってる……興奮、してくれてるんだ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4360",
           "textLineIndex": {
             "ja-JP": 229
-          },
-          "cues": [
-            {
-              "cueId": "cue-970bb004373a2c1b",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-e2fbaa87c34569a9",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5440",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5440.OGG",
-                "instructionIndex": 1570
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4360",
@@ -6567,8 +6331,8 @@
             "zhOffset": 18672,
             "jaOffset": 17248,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「啊啊……」",
-              "ja-JP": "隆　道：「ああ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-43a2",
@@ -6587,8 +6351,8 @@
             "zhOffset": 18743,
             "jaOffset": 17314,
             "originalDisplayText": {
-              "zh-CN": "　我抱住夕美的头，继续要求着口交。",
-              "ja-JP": "　俺は夕美の頭を抱えるように、口による愛撫を求めた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-43e0",
@@ -6607,8 +6371,8 @@
             "zhOffset": 18801,
             "jaOffset": 17376,
             "originalDisplayText": {
-              "zh-CN": "　牙齿碰到了。",
-              "ja-JP": "　歯が当たる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4401",
@@ -6627,8 +6391,8 @@
             "zhOffset": 18839,
             "jaOffset": 17409,
             "originalDisplayText": {
-              "zh-CN": "　虽然有点疼不过忽略了。",
-              "ja-JP": "　多少苦痛があるが、気にならない。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-444a",
@@ -6647,28 +6411,14 @@
             "zhOffset": 18914,
             "jaOffset": 17482,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯……啊嗯……嗯，嗯，嗯……」",
-              "ja-JP": "夕　美：「ふぁ……んむ……んっ、んっ、んっ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-44ab",
           "textLineIndex": {
             "ja-JP": 234
-          },
-          "cues": [
-            {
-              "cueId": "cue-8a444c87dddca10d",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-fa2279937a9907aa",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5441",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5441.OGG",
-                "instructionIndex": 1595
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-44ab",
@@ -6681,8 +6431,8 @@
             "zhOffset": 19014,
             "jaOffset": 17579,
             "originalDisplayText": {
-              "zh-CN": "　夕美的头上下摇动着。",
-              "ja-JP": "　夕美の頭が、小刻みに上下する。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-44da",
@@ -6701,8 +6451,8 @@
             "zhOffset": 19060,
             "jaOffset": 17626,
             "originalDisplayText": {
-              "zh-CN": "　有时回左右略微摇摆来改变角度。",
-              "ja-JP": "　時折、首を左右に振るようにして、角度を変えた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4531",
@@ -6721,28 +6471,14 @@
             "zhOffset": 19143,
             "jaOffset": 17713,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯，嗯，嗯，嗯，嗯，嗯，嗯……」",
-              "ja-JP": "夕　美：「んっ、んっ、んっ、んっ、んっ、んっ、んっ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-458e",
           "textLineIndex": {
             "ja-JP": 237
-          },
-          "cues": [
-            {
-              "cueId": "cue-be037a74e1317b16",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-f35fe98601c1dd5f",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5442",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5442.OGG",
-                "instructionIndex": 1614
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-458e",
@@ -6755,8 +6491,8 @@
             "zhOffset": 19245,
             "jaOffset": 17806,
             "originalDisplayText": {
-              "zh-CN": "　也许是舔着舔着自己也兴奋了吧，夕美专心致志地做着。",
-              "ja-JP": "　しゃぶりながら、自分も興奮しているのか、夕美は一心不乱に行為に没頭していた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-45db",
@@ -6775,8 +6511,8 @@
             "zhOffset": 19321,
             "jaOffset": 17883,
             "originalDisplayText": {
-              "zh-CN": "　一阵疲软的感觉从腰上传来。",
-              "ja-JP": "　けだるい感覚が、腰の奥から込み上げてきた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-460f",
@@ -6795,8 +6531,8 @@
             "zhOffset": 19373,
             "jaOffset": 17935,
             "originalDisplayText": {
-              "zh-CN": "　比以往来的要早啊。",
-              "ja-JP": "　いつになく早い到来。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4670",
@@ -6815,29 +6551,14 @@
             "zhOffset": 19476,
             "jaOffset": 18032,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「夕美……」",
-              "ja-JP": "隆　道：「夕美……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4699",
           "textLineIndex": {
             "ja-JP": 241
-          },
-          "cues": [
-            {
-              "cueId": "cue-17f1622fba5c015d",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-75fd9b1ad9c13e0b",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE027A01",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE027A01.png",
-                "instructionIndex": 1633,
-                "targetInstructionIndex": 3969
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4699",
@@ -6850,28 +6571,14 @@
             "zhOffset": 19520,
             "jaOffset": 18073,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「可以的……」",
-              "ja-JP": "夕　美：「いいよ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-46e5",
           "textLineIndex": {
             "ja-JP": 242
-          },
-          "cues": [
-            {
-              "cueId": "cue-f1c46b67c1dae7bf",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-5e042aa25d151e70",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5443",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5443.OGG",
-                "instructionIndex": 1645
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-46e5",
@@ -6884,8 +6591,8 @@
             "zhOffset": 19602,
             "jaOffset": 18149,
             "originalDisplayText": {
-              "zh-CN": "　露出妖艳的微笑，夕美抱紧了我的腰。",
-              "ja-JP": "　艶然とほほ笑み、夕美は俺の腰を抱き寄せた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-471c",
@@ -6904,8 +6611,8 @@
             "zhOffset": 19662,
             "jaOffset": 18204,
             "originalDisplayText": {
-              "zh-CN": "　虽然并不是全部，不过我清楚地感到自己已经深深地插入了夕美的口中。",
-              "ja-JP": "　全部とはいかないが、夕美の口を奥まで犯したという感覚があった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4778",
@@ -6924,28 +6631,14 @@
             "zhOffset": 19779,
             "jaOffset": 18296,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯唔……嗯……」",
-              "ja-JP": "夕　美：「んむぅ……ん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-47ea",
           "textLineIndex": {
             "ja-JP": 245
-          },
-          "cues": [
-            {
-              "cueId": "cue-e575457b387a52cb",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-6c0c3ea5bd2c012d",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5444",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5444.OGG",
-                "instructionIndex": 1664
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-47ea",
@@ -6958,29 +6651,14 @@
             "zhOffset": 19897,
             "jaOffset": 18410,
             "originalDisplayText": {
-              "zh-CN": "　我释放了出来。",
-              "ja-JP": "　俺は精を放った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4829",
           "textLineIndex": {
             "ja-JP": 246
-          },
-          "cues": [
-            {
-              "cueId": "cue-ddc636a145242516",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-75fd9b1ad9c13e0b",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE027A01",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE027A01.png",
-                "instructionIndex": 1669,
-                "targetInstructionIndex": 3979
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4829",
@@ -6993,28 +6671,14 @@
             "zhOffset": 19964,
             "jaOffset": 18473,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「……嗯咕……嗯……」",
-              "ja-JP": "夕　美：「……んく……ん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-489d",
           "textLineIndex": {
             "ja-JP": 247
-          },
-          "cues": [
-            {
-              "cueId": "cue-6fe7f222f1eb3758",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-2b45ddaefdcb380e",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5445",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5445.OGG",
-                "instructionIndex": 1686
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-489d",
@@ -7027,29 +6691,14 @@
             "zhOffset": 20086,
             "jaOffset": 18589,
             "originalDisplayText": {
-              "zh-CN": "　紧贴住我我夕美耸动着喉头，将我的东西都咽了下去。",
-              "ja-JP": "　くわえたままの夕美が、喉仏を嚥下させて、俺の排泄したものを飲み干した。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-48e4",
           "textLineIndex": {
             "ja-JP": 248
-          },
-          "cues": [
-            {
-              "cueId": "cue-db30420cfad32edf",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-fbf222e2177603b5",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE027A25",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE027A25.png",
-                "instructionIndex": 1691,
-                "targetInstructionIndex": 3985
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-48e4",
@@ -7062,8 +6711,8 @@
             "zhOffset": 20160,
             "jaOffset": 18660,
             "originalDisplayText": {
-              "zh-CN": "　咕噜。",
-              "ja-JP": "　ぬるり。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4901",
@@ -7082,8 +6731,8 @@
             "zhOffset": 20192,
             "jaOffset": 18689,
             "originalDisplayText": {
-              "zh-CN": "　将失去活力的分身拔出来时，前段引出一跳粘稠的白线。",
-              "ja-JP": "　力を失った分身を抜くと、先端と夕美の口の間に白い液体が糸を引いた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4972",
@@ -7102,41 +6751,14 @@
             "zhOffset": 20307,
             "jaOffset": 18802,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「哈，哈……嗯……好怪的味道……」",
-              "ja-JP": "夕　美：「はぁ、はぁ……ふふ……変な味……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-49d1",
           "textLineIndex": {
             "ja-JP": 251
-          },
-          "cues": [
-            {
-              "cueId": "cue-abdfa16b48180cd3",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-7bc66eaec260c553",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5446",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5446.OGG",
-                "instructionIndex": 1716
-              }
-            },
-            {
-              "cueId": "cue-73f764f7f80fdbcb",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-fbf222e2177603b5",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE027A25",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE027A25.png",
-                "instructionIndex": 1710,
-                "targetInstructionIndex": 3991
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-49d1",
@@ -7149,8 +6771,8 @@
             "zhOffset": 20409,
             "jaOffset": 18897,
             "originalDisplayText": {
-              "zh-CN": "　夕美露出小恶魔般的笑容。",
-              "ja-JP": "　小悪魔の笑みを浮かべる夕美。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-49ff",
@@ -7169,8 +6791,8 @@
             "zhOffset": 20459,
             "jaOffset": 18943,
             "originalDisplayText": {
-              "zh-CN": "　我的股间瞬间又恢复了硬度。",
-              "ja-JP": "　俺の股間は、瞬間的に硬度を取り戻す。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4a4f",
@@ -7189,8 +6811,8 @@
             "zhOffset": 20538,
             "jaOffset": 19023,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「夕美……」",
-              "ja-JP": "隆　道：「夕美……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4aa5",
@@ -7209,8 +6831,8 @@
             "zhOffset": 20627,
             "jaOffset": 19109,
             "originalDisplayText": {
-              "zh-CN": "　推倒她。",
-              "ja-JP": "　押し倒す。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4b1d",
@@ -7229,41 +6851,14 @@
             "zhOffset": 20749,
             "jaOffset": 19229,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「不是吧……已经没关系了？」",
-              "ja-JP": "夕　美：「うそ……もう？」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4b6b",
           "textLineIndex": {
             "ja-JP": 256
-          },
-          "cues": [
-            {
-              "cueId": "cue-87dbc3cb81eff46b",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-3c7cbdb804437954",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5447",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5447.OGG",
-                "instructionIndex": 1762
-              }
-            },
-            {
-              "cueId": "cue-799f069c6ac7f5ea",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-6361c614d9d5782e",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE028",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE028.png",
-                "instructionIndex": 1749,
-                "targetInstructionIndex": 3422
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4b6b",
@@ -7276,8 +6871,8 @@
             "zhOffset": 20845,
             "jaOffset": 19307,
             "originalDisplayText": {
-              "zh-CN": "　摆好体位，一口气插了进去。",
-              "ja-JP": "　位置を定め、一気に腰を進めた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4bb5",
@@ -7296,28 +6891,14 @@
             "zhOffset": 20924,
             "jaOffset": 19381,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊嗯」",
-              "ja-JP": "夕　美：「あぁん」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4bfe",
           "textLineIndex": {
             "ja-JP": 258
-          },
-          "cues": [
-            {
-              "cueId": "cue-6b477cd1680db119",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-10ee5678c40b14e1",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5448",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5448.OGG",
-                "instructionIndex": 1778
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4bfe",
@@ -7330,8 +6911,8 @@
             "zhOffset": 21000,
             "jaOffset": 19454,
             "originalDisplayText": {
-              "zh-CN": "　野兽般地挺动起了腰。",
-              "ja-JP": "　獣のように腰を動かす。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4c40",
@@ -7350,28 +6931,14 @@
             "zhOffset": 21073,
             "jaOffset": 19520,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……啊……好舒服……」",
-              "ja-JP": "夕　美：「あん……あ……いい……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4c96",
           "textLineIndex": {
             "ja-JP": 260
-          },
-          "cues": [
-            {
-              "cueId": "cue-72dd9889b15b5918",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-7e9a257f936007e2",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5449",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5449.OGG",
-                "instructionIndex": 1794
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4c96",
@@ -7384,8 +6951,8 @@
             "zhOffset": 21167,
             "jaOffset": 19606,
             "originalDisplayText": {
-              "zh-CN": "　一种莫名的激情促使我来回突进着。",
-              "ja-JP": "　自分を突き動かすものは、得体の知れない激情だった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4cd1",
@@ -7404,8 +6971,8 @@
             "zhOffset": 21225,
             "jaOffset": 19665,
             "originalDisplayText": {
-              "zh-CN": "　不，或许我已经明白那是什么了。然而却不敢正视，只能自己加以掩盖。",
-              "ja-JP": "　いや、本当は気づいていたのかも知れない。気づいていて、それを直視するのが怖くて、蓋をしてしまっているのかも知れない。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4d49",
@@ -7424,28 +6991,14 @@
             "zhOffset": 21342,
             "jaOffset": 19785,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「嗯啊……今天的藤堂君……啊……厉害……好厉害啊……啊啊。」",
-              "ja-JP": "夕　美：「ふわぁ……今日の藤堂君……あっ………すごい……すごいよ……あぁぁ」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4dc1",
           "textLineIndex": {
             "ja-JP": 263
-          },
-          "cues": [
-            {
-              "cueId": "cue-8290949ae6eb058e",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-00da4aa7f2760260",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5450",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5450.OGG",
-                "instructionIndex": 1813
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4dc1",
@@ -7458,8 +7011,8 @@
             "zhOffset": 21470,
             "jaOffset": 19905,
             "originalDisplayText": {
-              "zh-CN": "　明明才刚结合不久，夕美就已经发出了悲鸣。",
-              "ja-JP": "　まだ繋がって間もないというのに、夕美はせっぱ詰まった悲鳴をあげる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4e03",
@@ -7478,8 +7031,8 @@
             "zhOffset": 21536,
             "jaOffset": 19971,
             "originalDisplayText": {
-              "zh-CN": "　继续律动着。",
-              "ja-JP": "　律動を続ける。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4e26",
@@ -7498,8 +7051,8 @@
             "zhOffset": 21574,
             "jaOffset": 20006,
             "originalDisplayText": {
-              "zh-CN": "　感觉仿佛能永远这样下去。",
-              "ja-JP": "　いつまでも突いていられそうな気がした。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4e6f",
@@ -7518,28 +7071,14 @@
             "zhOffset": 21651,
             "jaOffset": 20079,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「……感觉……好奇怪啊……啊……哈啊啊……」",
-              "ja-JP": "夕　美：「……気が……変になるぅ……うあ……はぁぁ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4ed9",
           "textLineIndex": {
             "ja-JP": 267
-          },
-          "cues": [
-            {
-              "cueId": "cue-bc9b0f82d90ce10d",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-40240b9eb093698f",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5451",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5451.OGG",
-                "instructionIndex": 1835
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-4ed9",
@@ -7552,8 +7091,8 @@
             "zhOffset": 21763,
             "jaOffset": 20185,
             "originalDisplayText": {
-              "zh-CN": "　一边沉浸在兽欲中，我一边问自己。",
-              "ja-JP": "　そうして激しい行為にふけりながら、ふと思う。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4f0c",
@@ -7572,8 +7111,8 @@
             "zhOffset": 21821,
             "jaOffset": 20236,
             "originalDisplayText": {
-              "zh-CN": "　我真的爱鹿岛夕美吗？",
-              "ja-JP": "　俺は、鹿島夕美を本当に愛しているのだろうか？"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4f43",
@@ -7592,8 +7131,8 @@
             "zhOffset": 21867,
             "jaOffset": 20291,
             "originalDisplayText": {
-              "zh-CN": "　这种行为，真的是因为爱才做的吗？",
-              "ja-JP": "　この行為は、愛情に裏打ちされたものなのだろうか？"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-4f95",
@@ -7612,28 +7151,14 @@
             "zhOffset": 21952,
             "jaOffset": 20373,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「要麻掉了……不要……啊啊，饶了我吧……已，已经……啊啊……」",
-              "ja-JP": "夕　美：「痺れるよ……いや……あぁぁぁ、助けて……も、もう……はあぁぁ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-500b",
           "textLineIndex": {
             "ja-JP": 271
-          },
-          "cues": [
-            {
-              "cueId": "cue-8b8f39611ef65424",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-eec31ba9b288155a",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5452",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5452.OGG",
-                "instructionIndex": 1857
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-500b",
@@ -7646,8 +7171,8 @@
             "zhOffset": 22082,
             "jaOffset": 20491,
             "originalDisplayText": {
-              "zh-CN": "　夕美的秘所就像吸盘一样吸住了我。",
-              "ja-JP": "　夕美の秘所が、吸盤のように吸いつき、蠢く。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5041",
@@ -7666,8 +7191,8 @@
             "zhOffset": 22140,
             "jaOffset": 20545,
             "originalDisplayText": {
-              "zh-CN": "　大脑中的愉悦感几乎要四溢而出。",
-              "ja-JP": "　脳に突き抜けるような悦楽がある。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-506f",
@@ -7686,8 +7211,8 @@
             "zhOffset": 22196,
             "jaOffset": 20591,
             "originalDisplayText": {
-              "zh-CN": "　我感到第二次高潮的来临，开始了无技巧的直接抽插。",
-              "ja-JP": "　俺は二度目の高ぶりを予感し、腰を直情的な動きに切り替える。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-50ce",
@@ -7706,28 +7231,14 @@
             "zhOffset": 22297,
             "jaOffset": 20686,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊，啊，啊，啊，啊，啊……」",
-              "ja-JP": "夕　美：「あっ、あっ、あっ、あっ、あっ、あっ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5128",
           "textLineIndex": {
             "ja-JP": 275
-          },
-          "cues": [
-            {
-              "cueId": "cue-c7610ac4c58c9f43",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-841f4a8d57359299",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5453",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5453.OGG",
-                "instructionIndex": 1879
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-5128",
@@ -7740,8 +7251,8 @@
             "zhOffset": 22395,
             "jaOffset": 20776,
             "originalDisplayText": {
-              "zh-CN": "　夕美配合着我断断续续的行为发出有节奏的呻吟。",
-              "ja-JP": "　断続的な行為に、夕美はリズミカルにあえぐ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5160",
@@ -7760,8 +7271,8 @@
             "zhOffset": 22465,
             "jaOffset": 20832,
             "originalDisplayText": {
-              "zh-CN": "　几乎要窒息一般地响应着我。",
-              "ja-JP": "　息も絶え絶えになり、こちらの動きの合間を縫って、苦しそうに空気を取り込む。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-51c5",
@@ -7780,28 +7291,14 @@
             "zhOffset": 22544,
             "jaOffset": 20933,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……要……要来了……」",
-              "ja-JP": "夕　美：「あ……くる……く………………」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5222",
           "textLineIndex": {
             "ja-JP": 278
-          },
-          "cues": [
-            {
-              "cueId": "cue-f550d874d99beb57",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-8884dba595539404",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5454",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5454.OGG",
-                "instructionIndex": 1898
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-5222",
@@ -7814,8 +7311,8 @@
             "zhOffset": 22638,
             "jaOffset": 21026,
             "originalDisplayText": {
-              "zh-CN": "　要迎来高潮的夕美微微地颤抖着。",
-              "ja-JP": "　限界を迎える夕美が、弱々しくわなないた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5271",
@@ -7834,28 +7331,14 @@
             "zhOffset": 22721,
             "jaOffset": 21105,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「啊……………………」",
-              "ja-JP": "夕　美：「あ……………………」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-52c7",
           "textLineIndex": {
             "ja-JP": 280
-          },
-          "cues": [
-            {
-              "cueId": "cue-2b38c2763265a113",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-71bb8eaf6cdfd543",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5455",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5455.OGG",
-                "instructionIndex": 1914
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-52c7",
@@ -7868,8 +7351,8 @@
             "zhOffset": 22811,
             "jaOffset": 21191,
             "originalDisplayText": {
-              "zh-CN": "　夕美的身体弓了起来。",
-              "ja-JP": "　夕美の身体が弓なりにしなる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-52f3",
@@ -7888,8 +7371,8 @@
             "zhOffset": 22857,
             "jaOffset": 21235,
             "originalDisplayText": {
-              "zh-CN": "　我就这样和她紧密结合着，把液体化的冲动全部释放了出来。",
-              "ja-JP": "　俺は深く結合したまま、液状化した衝動を幾度も放った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5351",
@@ -7908,28 +7391,14 @@
             "zhOffset": 22968,
             "jaOffset": 21329,
             "originalDisplayText": {
-              "zh-CN": "夕　美：「……嗯啊啊啊啊啊！」",
-              "ja-JP": "夕　美：「……はあぁぁぁぁぁぁぁぁっ！」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "end-001",
           "textLineIndex": {
             "ja-JP": 283
-          },
-          "cues": [
-            {
-              "cueId": "cue-a743dd9eb2c05e28",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-76577fc7ab2c093e",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Yum5456",
-                "playbackPath": "raw/kana/VOICE.unpacked/YUM5456.OGG",
-                "instructionIndex": 1934
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "end-001",
@@ -13335,8 +12804,8 @@
                 "zhOffset": 14586,
                 "jaOffset": 13448,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「我想要……夕美。」",
-                  "ja-JP": "隆　道：「したいんだ……夕美」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-34b6",
@@ -13356,29 +12825,15 @@
                 "zhOffset": 14638,
                 "jaOffset": 13494,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊嗯……」",
-                  "ja-JP": "夕　美：「やぁん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-34e8",
               "textLineIndex": {
                 "ja-JP": 177,
                 "zh-CN": 177
-              },
-              "cues": [
-                {
-                  "cueId": "cue-3c96c4f02cb96219",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-8d3d3c2bb54f9975",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5426",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5426.OGG",
-                    "instructionIndex": 1280
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-34e8",
@@ -13391,8 +12846,8 @@
                 "zhOffset": 14691,
                 "jaOffset": 13544,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「夕美……」",
-                  "ja-JP": "隆　道：「夕美……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3511",
@@ -13412,29 +12867,15 @@
                 "zhOffset": 14735,
                 "jaOffset": 13585,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……嗯……现在妈不在……去二楼……」",
-                  "ja-JP": "夕　美：「あ……ん……今、お母さんとかいないから……二階へ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-357c",
               "textLineIndex": {
                 "ja-JP": 179,
                 "zh-CN": 179
-              },
-              "cues": [
-                {
-                  "cueId": "cue-af0e693d2e006d5c",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-8c04fb36ccee5076",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5427",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5427.OGG",
-                    "instructionIndex": 1286
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-357c",
@@ -13447,8 +12888,8 @@
                 "zhOffset": 14843,
                 "jaOffset": 13692,
                 "originalDisplayText": {
-                  "zh-CN": "　而我实在是忍不到二楼了。",
-                  "ja-JP": "　とても、二階まで我慢がききそうにない。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-35ac",
@@ -13468,8 +12909,8 @@
                 "zhOffset": 14893,
                 "jaOffset": 13740,
                 "originalDisplayText": {
-                  "zh-CN": "　刚进玄关，就把夕美按倒在旁边的一间屋子里，强行脱起了她的衣服。",
-                  "ja-JP": "　玄関に上がり、手近な部屋に押し倒して、強引に服を脱がせていく。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3652",
@@ -13489,8 +12930,8 @@
                 "zhOffset": 15078,
                 "jaOffset": 13906,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「藤，藤堂……君……」",
-                  "ja-JP": "夕　美：「と、藤堂く……ん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-36a7",
@@ -13499,31 +12940,6 @@
                 "zh-CN": 182
               },
               "cues": [
-                {
-                  "cueId": "cue-15bd8ce0febd2d3b",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-2734dc279848712f",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5428",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5428.OGG",
-                    "instructionIndex": 1316
-                  }
-                },
-                {
-                  "cueId": "cue-77879c3020738763",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-e439924e4a4c9d1c",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE026",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE026.png",
-                    "instructionIndex": 1302,
-                    "targetInstructionIndex": 3412
-                  }
-                },
                 {
                   "cueId": "cue-37e2121af36a0851",
                   "kind": "bgm",
@@ -13550,8 +12966,8 @@
                 "zhOffset": 15168,
                 "jaOffset": 13991,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美制作出微弱的抵抗。",
-                  "ja-JP": "　わずかに抵抗しようとする夕美。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-36d3",
@@ -13571,8 +12987,8 @@
                 "zhOffset": 15216,
                 "jaOffset": 14035,
                 "originalDisplayText": {
-                  "zh-CN": "　当我爱抚到她的胸部时，她整个人都放松了。",
-                  "ja-JP": "　はだけた胸の間を責めると、途端に身体の力を抜いた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-372c",
@@ -13592,29 +13008,15 @@
                 "zhOffset": 15309,
                 "jaOffset": 14124,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「藤堂君想要的话……在这种地方做……也是……没关系的……啊嗯。」",
-                  "ja-JP": "夕　美：「藤堂君がそうしたいなら……こ、こんなところで……するのも……いいかも……あ、はぁ！」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-37ac",
               "textLineIndex": {
                 "ja-JP": 185,
                 "zh-CN": 185
-              },
-              "cues": [
-                {
-                  "cueId": "cue-cbbd0c172cbd5c17",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-917a9b2e64ba2000",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5429",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5429.OGG",
-                    "instructionIndex": 1335
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-37ac",
@@ -13627,8 +13029,8 @@
                 "zhOffset": 15441,
                 "jaOffset": 14252,
                 "originalDisplayText": {
-                  "zh-CN": "　我快要爆发了。",
-                  "ja-JP": "　俺はもう爆発しそうだった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-37d5",
@@ -13648,8 +13050,8 @@
                 "zhOffset": 15481,
                 "jaOffset": 14293,
                 "originalDisplayText": {
-                  "zh-CN": "　狂热地吻着夕美。",
-                  "ja-JP": "　夢中で唇を這わせる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3817",
@@ -13669,29 +13071,15 @@
                 "zhOffset": 15550,
                 "jaOffset": 14359,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……那种动作……好下流……」",
-                  "ja-JP": "夕　美：「あっ……その動き……いやらしい…よ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-385c",
               "textLineIndex": {
                 "ja-JP": 188,
                 "zh-CN": 188
-              },
-              "cues": [
-                {
-                  "cueId": "cue-e72d59ba0ceb58d0",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-339dbdae51da939e",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5430",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5430.OGG",
-                    "instructionIndex": 1354
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-385c",
@@ -13704,8 +13092,8 @@
                 "zhOffset": 15623,
                 "jaOffset": 14428,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「……」",
-                  "ja-JP": "隆　道：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-389c",
@@ -13725,8 +13113,8 @@
                 "zhOffset": 15690,
                 "jaOffset": 14492,
                 "originalDisplayText": {
-                  "zh-CN": "　一边享受着上半身，我脱去夕美的内裤让她全裸在我面前。",
-                  "ja-JP": "　上半身に執拗に愛撫を加えながら、下着をはいで全裸にさせる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-38de",
@@ -13746,8 +13134,8 @@
                 "zhOffset": 15768,
                 "jaOffset": 14558,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美已经兴奋起来了。",
-                  "ja-JP": "　すでに夕美は興奮している。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3908",
@@ -13767,8 +13155,8 @@
                 "zhOffset": 15814,
                 "jaOffset": 14600,
                 "originalDisplayText": {
-                  "zh-CN": "　当手指侵入到下面的秘所时，夕美马上弓起身体颤抖着。",
-                  "ja-JP": "　下った指先が、その秘所を撫で上げると、ぴくんと背中を浮き上がらせて身悶えた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3970",
@@ -13788,29 +13176,15 @@
                 "zhOffset": 15917,
                 "jaOffset": 14704,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……啊……」",
-                  "ja-JP": "夕　美：「あ……あ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-39bf",
               "textLineIndex": {
                 "ja-JP": 193,
                 "zh-CN": 193
-              },
-              "cues": [
-                {
-                  "cueId": "cue-53eba1d1d0f560da",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-1c9e20b82938bd7d",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5431",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5431.OGG",
-                    "instructionIndex": 1379
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-39bf",
@@ -13823,8 +13197,8 @@
                 "zhOffset": 16001,
                 "jaOffset": 14783,
                 "originalDisplayText": {
-                  "zh-CN": "　把手指向那里插去。",
-                  "ja-JP": "　指を差し入れる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-39e3",
@@ -13844,8 +13218,8 @@
                 "zhOffset": 16045,
                 "jaOffset": 14819,
                 "originalDisplayText": {
-                  "zh-CN": "　湿湿的。",
-                  "ja-JP": "　ぬるり。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3a1b",
@@ -13865,29 +13239,15 @@
                 "zhOffset": 16106,
                 "jaOffset": 14875,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊嗯！」",
-                  "ja-JP": "夕　美：「あん！」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3a63",
               "textLineIndex": {
                 "ja-JP": 196,
                 "zh-CN": 196
-              },
-              "cues": [
-                {
-                  "cueId": "cue-6ad4cc14631bc772",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-ee631db4e2e037e4",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5432",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5432.OGG",
-                    "instructionIndex": 1398
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3a63",
@@ -13900,8 +13260,8 @@
                 "zhOffset": 16184,
                 "jaOffset": 14947,
                 "originalDisplayText": {
-                  "zh-CN": "　带着粘稠湿润的声音，我的手指深深地进入了那个温暖的地方。",
-                  "ja-JP": "　湿った音とともに、俺の指先が熱を持ったその場所に沈みこむ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3aa3",
@@ -13921,8 +13281,8 @@
                 "zhOffset": 16266,
                 "jaOffset": 15011,
                 "originalDisplayText": {
-                  "zh-CN": "　仿佛那里在吸引我的手指一般。",
-                  "ja-JP": "　そこは俺の指を誘いこむようだった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3ad0",
@@ -13942,8 +13302,8 @@
                 "zhOffset": 16320,
                 "jaOffset": 15056,
                 "originalDisplayText": {
-                  "zh-CN": "　稍微加点力气，手指变直达尽头。",
-                  "ja-JP": "　ぐっと力をこめると、指はたやすく根元まで呑み込まれた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3b25",
@@ -13963,29 +13323,15 @@
                 "zhOffset": 16403,
                 "jaOffset": 15141,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯——」",
-                  "ja-JP": "夕　美：「んーーーーっ」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3b74",
               "textLineIndex": {
                 "ja-JP": 200,
                 "zh-CN": 200
-              },
-              "cues": [
-                {
-                  "cueId": "cue-3ff734b25cb5d76b",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-2f024c96138f3923",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5433",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5433.OGG",
-                    "instructionIndex": 1420
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3b74",
@@ -13998,8 +13344,8 @@
                 "zhOffset": 16481,
                 "jaOffset": 15220,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美那肉感良好的大腿紧紧地夹住了我的胳膊。",
-                  "ja-JP": "　夕美の肉感的な太股が、きゅっと閉じて俺の腕を挟む。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3bb4",
@@ -14019,8 +13365,8 @@
                 "zhOffset": 16549,
                 "jaOffset": 15284,
                 "originalDisplayText": {
-                  "zh-CN": "　尽管如此，我也没有停下手指抽插的动作。",
-                  "ja-JP": "　そのまま構わず、指を出し入れする。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3be2",
@@ -14040,8 +13386,8 @@
                 "zhOffset": 16613,
                 "jaOffset": 15330,
                 "originalDisplayText": {
-                  "zh-CN": "　时不时还扭动一下，给予入口处强烈的刺激。",
-                  "ja-JP": "　時折ひねりを加え、入口のあたりを強く刺激する。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3c38",
@@ -14061,29 +13407,15 @@
                 "zhOffset": 16706,
                 "jaOffset": 15416,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……嗯嗯……不要……好下流的声音……我的……啊，啊啊！」",
-                  "ja-JP": "夕　美：「あ……うぅ…ん………やだ……いやらしい音が……私の……あ、ああ！」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3c91",
               "textLineIndex": {
                 "ja-JP": 204,
                 "zh-CN": 204
-              },
-              "cues": [
-                {
-                  "cueId": "cue-f576d5adbaad284e",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-574c598de53823ba",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5434",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5434.OGG",
-                    "instructionIndex": 1442
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3c91",
@@ -14096,8 +13428,8 @@
                 "zhOffset": 16807,
                 "jaOffset": 15505,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「就算是把腿闭起来，也是听得见的啊。」",
-                  "ja-JP": "隆　道：「脚を閉じたって……聞こえてくるだろ」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3cc8",
@@ -14117,29 +13449,15 @@
                 "zhOffset": 16877,
                 "jaOffset": 15560,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「不要ぞぞぞ」",
-                  "ja-JP": "夕　美：「いゃぁぁぁん」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3d16",
               "textLineIndex": {
                 "ja-JP": 206,
                 "zh-CN": 206
-              },
-              "cues": [
-                {
-                  "cueId": "cue-761dee22959f24af",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-95408c9a30c3ba79",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5435",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5435.OGG",
-                    "instructionIndex": 1448
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3d16",
@@ -14152,8 +13470,8 @@
                 "zhOffset": 16956,
                 "jaOffset": 15638,
                 "originalDisplayText": {
-                  "zh-CN": "　淫荡的叫声又勾起了我的欲火。",
-                  "ja-JP": "　鼻にかかったような声が、俺をさらにかきたてた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3d4c",
@@ -14173,8 +13491,8 @@
                 "zhOffset": 17010,
                 "jaOffset": 15692,
                 "originalDisplayText": {
-                  "zh-CN": "　含住那由于兴奋变硬的乳头，咬住轻轻拉起。",
-                  "ja-JP": "　興奮で固くしこった乳首をくわえ、噛むように引っ張る。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3da5",
@@ -14194,29 +13512,15 @@
                 "zhOffset": 17103,
                 "jaOffset": 15781,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊啊嗯……疼……」",
-                  "ja-JP": "夕　美：「ひゃうん……痛……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3de2",
               "textLineIndex": {
                 "ja-JP": 209,
                 "zh-CN": 209
-              },
-              "cues": [
-                {
-                  "cueId": "cue-9c42fa762315e785",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-6963888c252610c0",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5436",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5436.OGG",
-                    "instructionIndex": 1467
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3de2",
@@ -14229,8 +13533,8 @@
                 "zhOffset": 17169,
                 "jaOffset": 15842,
                 "originalDisplayText": {
-                  "zh-CN": "　被我吮吸的胸部已经完全适应了我的手掌，真想永远这样下去。",
-                  "ja-JP": "　じっとりと熱を含んだ胸は、俺の手にしっとりとなじみ、いつまでも触れていたかった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3e29",
@@ -14250,8 +13554,8 @@
                 "zhOffset": 17251,
                 "jaOffset": 15913,
                 "originalDisplayText": {
-                  "zh-CN": "　像这样玩弄了一会儿后，",
-                  "ja-JP": "　しばらくそうしてじゃれていると、"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3e6d",
@@ -14271,29 +13575,15 @@
                 "zhOffset": 17326,
                 "jaOffset": 15981,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「藤堂君……也让我来做吧……」",
-                  "ja-JP": "夕　美：「藤堂君……私にもさせて……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3eac",
               "textLineIndex": {
                 "ja-JP": 212,
                 "zh-CN": 212
-              },
-              "cues": [
-                {
-                  "cueId": "cue-893d51ebe21fbba7",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-523cc9806dd28def",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5437",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5437.OGG",
-                    "instructionIndex": 1482
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3eac",
@@ -14306,8 +13596,8 @@
                 "zhOffset": 17397,
                 "jaOffset": 16044,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「做什么……」",
-                  "ja-JP": "隆　道：「何を……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3eef",
@@ -14327,8 +13617,8 @@
                 "zhOffset": 17470,
                 "jaOffset": 16111,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美弯起了身体，来到我的下身。",
-                  "ja-JP": "　夕美は身体をくの字に曲げて、俺の下半身に顔を寄せた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3f2e",
@@ -14348,8 +13638,8 @@
                 "zhOffset": 17526,
                 "jaOffset": 16174,
                 "originalDisplayText": {
-                  "zh-CN": "　脸上浮满了淫荡。",
-                  "ja-JP": "　淫靡な顔をしていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3f80",
@@ -14369,30 +13659,15 @@
                 "zhOffset": 17612,
                 "jaOffset": 16256,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美……用嘴含住了。",
-                  "ja-JP": "　夕美は……口に含んだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3faa",
               "textLineIndex": {
                 "ja-JP": 216,
                 "zh-CN": 216
-              },
-              "cues": [
-                {
-                  "cueId": "cue-e118f13b5baac413",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-2ef1e943ed67de8f",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE027",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE027.png",
-                    "instructionIndex": 1499,
-                    "targetInstructionIndex": 3417
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-3faa",
@@ -14405,8 +13680,8 @@
                 "zhOffset": 17658,
                 "jaOffset": 16298,
                 "originalDisplayText": {
-                  "zh-CN": "　没有一丝厌恶地，突然就含住了我的分身。",
-                  "ja-JP": "　嫌悪一つ見せず、いきりたった俺の分身をくわえたのだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-3fe4",
@@ -14426,8 +13701,8 @@
                 "zhOffset": 17722,
                 "jaOffset": 16356,
                 "originalDisplayText": {
-                  "zh-CN": "　然后用柔软的嘴唇和舌头刺激了起来。",
-                  "ja-JP": "　そして柔らかい舌と唇を使って、刺激を加えてきた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4037",
@@ -14447,8 +13722,8 @@
                 "zhOffset": 17809,
                 "jaOffset": 16439,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「唔……」",
-                  "ja-JP": "隆　道：「くっ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-405e",
@@ -14468,29 +13743,15 @@
                 "zhOffset": 17851,
                 "jaOffset": 16478,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「让你……舒服哦……」",
-                  "ja-JP": "夕　美：「気持ち良く……してあげるね……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-40b9",
               "textLineIndex": {
                 "ja-JP": 220,
                 "zh-CN": 220
-              },
-              "cues": [
-                {
-                  "cueId": "cue-35abdd166255fc3c",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-ba72e88fa55b9636",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5438",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5438.OGG",
-                    "instructionIndex": 1523
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-40b9",
@@ -14503,8 +13764,8 @@
                 "zhOffset": 17941,
                 "jaOffset": 16569,
                 "originalDisplayText": {
-                  "zh-CN": "　…………",
-                  "ja-JP": "　ぴちゃ……ぺちゃ……"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-40e2",
@@ -14524,8 +13785,8 @@
                 "zhOffset": 17975,
                 "jaOffset": 16610,
                 "originalDisplayText": {
-                  "zh-CN": "　下面传来了湿湿的声音。",
-                  "ja-JP": "　湿った音が、下方から聞こえはじめた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4112",
@@ -14545,8 +13806,8 @@
                 "zhOffset": 18023,
                 "jaOffset": 16658,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美的舌头紧紧地贴着我的身体来回舔着，用唾液浸湿了我的阴茎。",
-                  "ja-JP": "　まとわりつくような舌が、茎の部分を舐めあげ、唾液に濡らした。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4151",
@@ -14566,8 +13827,8 @@
                 "zhOffset": 18109,
                 "jaOffset": 16721,
                 "originalDisplayText": {
-                  "zh-CN": "　这种小小的快乐并不能满足我。",
-                  "ja-JP": "　その快楽はどこかもどかしく、物足りなかった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4184",
@@ -14587,8 +13848,8 @@
                 "zhOffset": 18163,
                 "jaOffset": 16772,
                 "originalDisplayText": {
-                  "zh-CN": "　不过，平常一直都说着乐观开朗的话的夕美的嘴，现在却在吮吸着我肮脏的部位，想到这里，就感到一阵几乎要眩晕的兴奋。",
-                  "ja-JP": "　だが、いつも明朗に言葉を発する夕美の口が、俺の不浄の器官をためらいもなく呑み込んだことに、目眩のするような興奮を覚えていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-41ef",
@@ -14608,8 +13869,8 @@
                 "zhOffset": 18299,
                 "jaOffset": 16879,
                 "originalDisplayText": {
-                  "zh-CN": "　我也忘记了对夕美的爱抚，沉浸在这种愉悦之中。",
-                  "ja-JP": "　俺は夕美への愛撫も忘れて、一方的に与えられる悦楽に酔った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-424d",
@@ -14629,29 +13890,15 @@
                 "zhOffset": 18396,
                 "jaOffset": 16973,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯……嗯嗯……嗯嗯……啊嗯……」",
-                  "ja-JP": "夕　美：「ん……んむ……んん…………あんっ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-42b1",
               "textLineIndex": {
                 "ja-JP": 227,
                 "zh-CN": 227
-              },
-              "cues": [
-                {
-                  "cueId": "cue-65e3b711fb334235",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-61c0298972d86135",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5439",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5439.OGG",
-                    "instructionIndex": 1554
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-42b1",
@@ -14664,8 +13911,8 @@
                 "zhOffset": 18498,
                 "jaOffset": 17073,
                 "originalDisplayText": {
-                  "zh-CN": "　仿佛全身的血液都流向了下半身。",
-                  "ja-JP": "　全身の血液が、下半身に集まるような感覚がある。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4309",
@@ -14685,29 +13932,15 @@
                 "zhOffset": 18581,
                 "jaOffset": 17161,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯嗯……好厉害……变大了呢……兴奋起来了啊……」",
-                  "ja-JP": "夕　美：「んん……すごい……大きくなってる……興奮、してくれてるんだ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4360",
               "textLineIndex": {
                 "ja-JP": 229,
                 "zh-CN": 229
-              },
-              "cues": [
-                {
-                  "cueId": "cue-970bb004373a2c1b",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-e2fbaa87c34569a9",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5440",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5440.OGG",
-                    "instructionIndex": 1570
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4360",
@@ -14720,8 +13953,8 @@
                 "zhOffset": 18672,
                 "jaOffset": 17248,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「啊啊……」",
-                  "ja-JP": "隆　道：「ああ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-43a2",
@@ -14741,8 +13974,8 @@
                 "zhOffset": 18743,
                 "jaOffset": 17314,
                 "originalDisplayText": {
-                  "zh-CN": "　我抱住夕美的头，继续要求着口交。",
-                  "ja-JP": "　俺は夕美の頭を抱えるように、口による愛撫を求めた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-43e0",
@@ -14762,8 +13995,8 @@
                 "zhOffset": 18801,
                 "jaOffset": 17376,
                 "originalDisplayText": {
-                  "zh-CN": "　牙齿碰到了。",
-                  "ja-JP": "　歯が当たる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4401",
@@ -14783,8 +14016,8 @@
                 "zhOffset": 18839,
                 "jaOffset": 17409,
                 "originalDisplayText": {
-                  "zh-CN": "　虽然有点疼不过忽略了。",
-                  "ja-JP": "　多少苦痛があるが、気にならない。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-444a",
@@ -14804,29 +14037,15 @@
                 "zhOffset": 18914,
                 "jaOffset": 17482,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯……啊嗯……嗯，嗯，嗯……」",
-                  "ja-JP": "夕　美：「ふぁ……んむ……んっ、んっ、んっ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-44ab",
               "textLineIndex": {
                 "ja-JP": 234,
                 "zh-CN": 234
-              },
-              "cues": [
-                {
-                  "cueId": "cue-8a444c87dddca10d",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-fa2279937a9907aa",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5441",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5441.OGG",
-                    "instructionIndex": 1595
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-44ab",
@@ -14839,8 +14058,8 @@
                 "zhOffset": 19014,
                 "jaOffset": 17579,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美的头上下摇动着。",
-                  "ja-JP": "　夕美の頭が、小刻みに上下する。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-44da",
@@ -14860,8 +14079,8 @@
                 "zhOffset": 19060,
                 "jaOffset": 17626,
                 "originalDisplayText": {
-                  "zh-CN": "　有时回左右略微摇摆来改变角度。",
-                  "ja-JP": "　時折、首を左右に振るようにして、角度を変えた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4531",
@@ -14881,29 +14100,15 @@
                 "zhOffset": 19143,
                 "jaOffset": 17713,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯，嗯，嗯，嗯，嗯，嗯，嗯……」",
-                  "ja-JP": "夕　美：「んっ、んっ、んっ、んっ、んっ、んっ、んっ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-458e",
               "textLineIndex": {
                 "ja-JP": 237,
                 "zh-CN": 237
-              },
-              "cues": [
-                {
-                  "cueId": "cue-be037a74e1317b16",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-f35fe98601c1dd5f",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5442",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5442.OGG",
-                    "instructionIndex": 1614
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-458e",
@@ -14916,8 +14121,8 @@
                 "zhOffset": 19245,
                 "jaOffset": 17806,
                 "originalDisplayText": {
-                  "zh-CN": "　也许是舔着舔着自己也兴奋了吧，夕美专心致志地做着。",
-                  "ja-JP": "　しゃぶりながら、自分も興奮しているのか、夕美は一心不乱に行為に没頭していた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-45db",
@@ -14937,8 +14142,8 @@
                 "zhOffset": 19321,
                 "jaOffset": 17883,
                 "originalDisplayText": {
-                  "zh-CN": "　一阵疲软的感觉从腰上传来。",
-                  "ja-JP": "　けだるい感覚が、腰の奥から込み上げてきた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-460f",
@@ -14958,8 +14163,8 @@
                 "zhOffset": 19373,
                 "jaOffset": 17935,
                 "originalDisplayText": {
-                  "zh-CN": "　比以往来的要早啊。",
-                  "ja-JP": "　いつになく早い到来。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4670",
@@ -14979,30 +14184,15 @@
                 "zhOffset": 19476,
                 "jaOffset": 18032,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「夕美……」",
-                  "ja-JP": "隆　道：「夕美……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4699",
               "textLineIndex": {
                 "ja-JP": 241,
                 "zh-CN": 241
-              },
-              "cues": [
-                {
-                  "cueId": "cue-17f1622fba5c015d",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-75fd9b1ad9c13e0b",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE027A01",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE027A01.png",
-                    "instructionIndex": 1633,
-                    "targetInstructionIndex": 3969
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4699",
@@ -15015,29 +14205,15 @@
                 "zhOffset": 19520,
                 "jaOffset": 18073,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「可以的……」",
-                  "ja-JP": "夕　美：「いいよ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-46e5",
               "textLineIndex": {
                 "ja-JP": 242,
                 "zh-CN": 242
-              },
-              "cues": [
-                {
-                  "cueId": "cue-f1c46b67c1dae7bf",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-5e042aa25d151e70",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5443",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5443.OGG",
-                    "instructionIndex": 1645
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-46e5",
@@ -15050,8 +14226,8 @@
                 "zhOffset": 19602,
                 "jaOffset": 18149,
                 "originalDisplayText": {
-                  "zh-CN": "　露出妖艳的微笑，夕美抱紧了我的腰。",
-                  "ja-JP": "　艶然とほほ笑み、夕美は俺の腰を抱き寄せた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-471c",
@@ -15071,8 +14247,8 @@
                 "zhOffset": 19662,
                 "jaOffset": 18204,
                 "originalDisplayText": {
-                  "zh-CN": "　虽然并不是全部，不过我清楚地感到自己已经深深地插入了夕美的口中。",
-                  "ja-JP": "　全部とはいかないが、夕美の口を奥まで犯したという感覚があった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4778",
@@ -15092,29 +14268,15 @@
                 "zhOffset": 19779,
                 "jaOffset": 18296,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯唔……嗯……」",
-                  "ja-JP": "夕　美：「んむぅ……ん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-47ea",
               "textLineIndex": {
                 "ja-JP": 245,
                 "zh-CN": 245
-              },
-              "cues": [
-                {
-                  "cueId": "cue-e575457b387a52cb",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-6c0c3ea5bd2c012d",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5444",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5444.OGG",
-                    "instructionIndex": 1664
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-47ea",
@@ -15127,30 +14289,15 @@
                 "zhOffset": 19897,
                 "jaOffset": 18410,
                 "originalDisplayText": {
-                  "zh-CN": "　我释放了出来。",
-                  "ja-JP": "　俺は精を放った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4829",
               "textLineIndex": {
                 "ja-JP": 246,
                 "zh-CN": 246
-              },
-              "cues": [
-                {
-                  "cueId": "cue-ddc636a145242516",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-75fd9b1ad9c13e0b",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE027A01",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE027A01.png",
-                    "instructionIndex": 1669,
-                    "targetInstructionIndex": 3979
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4829",
@@ -15163,29 +14310,15 @@
                 "zhOffset": 19964,
                 "jaOffset": 18473,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「……嗯咕……嗯……」",
-                  "ja-JP": "夕　美：「……んく……ん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-489d",
               "textLineIndex": {
                 "ja-JP": 247,
                 "zh-CN": 247
-              },
-              "cues": [
-                {
-                  "cueId": "cue-6fe7f222f1eb3758",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-2b45ddaefdcb380e",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5445",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5445.OGG",
-                    "instructionIndex": 1686
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-489d",
@@ -15198,30 +14331,15 @@
                 "zhOffset": 20086,
                 "jaOffset": 18589,
                 "originalDisplayText": {
-                  "zh-CN": "　紧贴住我我夕美耸动着喉头，将我的东西都咽了下去。",
-                  "ja-JP": "　くわえたままの夕美が、喉仏を嚥下させて、俺の排泄したものを飲み干した。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-48e4",
               "textLineIndex": {
                 "ja-JP": 248,
                 "zh-CN": 248
-              },
-              "cues": [
-                {
-                  "cueId": "cue-db30420cfad32edf",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-fbf222e2177603b5",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE027A25",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE027A25.png",
-                    "instructionIndex": 1691,
-                    "targetInstructionIndex": 3985
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-48e4",
@@ -15234,8 +14352,8 @@
                 "zhOffset": 20160,
                 "jaOffset": 18660,
                 "originalDisplayText": {
-                  "zh-CN": "　咕噜。",
-                  "ja-JP": "　ぬるり。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4901",
@@ -15255,8 +14373,8 @@
                 "zhOffset": 20192,
                 "jaOffset": 18689,
                 "originalDisplayText": {
-                  "zh-CN": "　将失去活力的分身拔出来时，前段引出一跳粘稠的白线。",
-                  "ja-JP": "　力を失った分身を抜くと、先端と夕美の口の間に白い液体が糸を引いた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4972",
@@ -15276,42 +14394,15 @@
                 "zhOffset": 20307,
                 "jaOffset": 18802,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「哈，哈……嗯……好怪的味道……」",
-                  "ja-JP": "夕　美：「はぁ、はぁ……ふふ……変な味……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-49d1",
               "textLineIndex": {
                 "ja-JP": 251,
                 "zh-CN": 251
-              },
-              "cues": [
-                {
-                  "cueId": "cue-abdfa16b48180cd3",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-7bc66eaec260c553",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5446",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5446.OGG",
-                    "instructionIndex": 1716
-                  }
-                },
-                {
-                  "cueId": "cue-73f764f7f80fdbcb",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-fbf222e2177603b5",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE027A25",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE027A25.png",
-                    "instructionIndex": 1710,
-                    "targetInstructionIndex": 3991
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-49d1",
@@ -15324,8 +14415,8 @@
                 "zhOffset": 20409,
                 "jaOffset": 18897,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美露出小恶魔般的笑容。",
-                  "ja-JP": "　小悪魔の笑みを浮かべる夕美。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-49ff",
@@ -15345,8 +14436,8 @@
                 "zhOffset": 20459,
                 "jaOffset": 18943,
                 "originalDisplayText": {
-                  "zh-CN": "　我的股间瞬间又恢复了硬度。",
-                  "ja-JP": "　俺の股間は、瞬間的に硬度を取り戻す。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4a4f",
@@ -15366,8 +14457,8 @@
                 "zhOffset": 20538,
                 "jaOffset": 19023,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「夕美……」",
-                  "ja-JP": "隆　道：「夕美……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4aa5",
@@ -15387,8 +14478,8 @@
                 "zhOffset": 20627,
                 "jaOffset": 19109,
                 "originalDisplayText": {
-                  "zh-CN": "　推倒她。",
-                  "ja-JP": "　押し倒す。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4b1d",
@@ -15408,42 +14499,15 @@
                 "zhOffset": 20749,
                 "jaOffset": 19229,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「不是吧……已经没关系了？」",
-                  "ja-JP": "夕　美：「うそ……もう？」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4b6b",
               "textLineIndex": {
                 "ja-JP": 256,
                 "zh-CN": 256
-              },
-              "cues": [
-                {
-                  "cueId": "cue-87dbc3cb81eff46b",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-3c7cbdb804437954",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5447",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5447.OGG",
-                    "instructionIndex": 1762
-                  }
-                },
-                {
-                  "cueId": "cue-799f069c6ac7f5ea",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-6361c614d9d5782e",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE028",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE028.png",
-                    "instructionIndex": 1749,
-                    "targetInstructionIndex": 3422
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4b6b",
@@ -15456,8 +14520,8 @@
                 "zhOffset": 20845,
                 "jaOffset": 19307,
                 "originalDisplayText": {
-                  "zh-CN": "　摆好体位，一口气插了进去。",
-                  "ja-JP": "　位置を定め、一気に腰を進めた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4bb5",
@@ -15477,29 +14541,15 @@
                 "zhOffset": 20924,
                 "jaOffset": 19381,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊嗯」",
-                  "ja-JP": "夕　美：「あぁん」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4bfe",
               "textLineIndex": {
                 "ja-JP": 258,
                 "zh-CN": 258
-              },
-              "cues": [
-                {
-                  "cueId": "cue-6b477cd1680db119",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-10ee5678c40b14e1",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5448",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5448.OGG",
-                    "instructionIndex": 1778
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4bfe",
@@ -15512,8 +14562,8 @@
                 "zhOffset": 21000,
                 "jaOffset": 19454,
                 "originalDisplayText": {
-                  "zh-CN": "　野兽般地挺动起了腰。",
-                  "ja-JP": "　獣のように腰を動かす。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4c40",
@@ -15533,29 +14583,15 @@
                 "zhOffset": 21073,
                 "jaOffset": 19520,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……啊……好舒服……」",
-                  "ja-JP": "夕　美：「あん……あ……いい……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4c96",
               "textLineIndex": {
                 "ja-JP": 260,
                 "zh-CN": 260
-              },
-              "cues": [
-                {
-                  "cueId": "cue-72dd9889b15b5918",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-7e9a257f936007e2",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5449",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5449.OGG",
-                    "instructionIndex": 1794
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4c96",
@@ -15568,8 +14604,8 @@
                 "zhOffset": 21167,
                 "jaOffset": 19606,
                 "originalDisplayText": {
-                  "zh-CN": "　一种莫名的激情促使我来回突进着。",
-                  "ja-JP": "　自分を突き動かすものは、得体の知れない激情だった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4cd1",
@@ -15589,8 +14625,8 @@
                 "zhOffset": 21225,
                 "jaOffset": 19665,
                 "originalDisplayText": {
-                  "zh-CN": "　不，或许我已经明白那是什么了。然而却不敢正视，只能自己加以掩盖。",
-                  "ja-JP": "　いや、本当は気づいていたのかも知れない。気づいていて、それを直視するのが怖くて、蓋をしてしまっているのかも知れない。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4d49",
@@ -15610,29 +14646,15 @@
                 "zhOffset": 21342,
                 "jaOffset": 19785,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「嗯啊……今天的藤堂君……啊……厉害……好厉害啊……啊啊。」",
-                  "ja-JP": "夕　美：「ふわぁ……今日の藤堂君……あっ………すごい……すごいよ……あぁぁ」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4dc1",
               "textLineIndex": {
                 "ja-JP": 263,
                 "zh-CN": 263
-              },
-              "cues": [
-                {
-                  "cueId": "cue-8290949ae6eb058e",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-00da4aa7f2760260",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5450",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5450.OGG",
-                    "instructionIndex": 1813
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4dc1",
@@ -15645,8 +14667,8 @@
                 "zhOffset": 21470,
                 "jaOffset": 19905,
                 "originalDisplayText": {
-                  "zh-CN": "　明明才刚结合不久，夕美就已经发出了悲鸣。",
-                  "ja-JP": "　まだ繋がって間もないというのに、夕美はせっぱ詰まった悲鳴をあげる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4e03",
@@ -15666,8 +14688,8 @@
                 "zhOffset": 21536,
                 "jaOffset": 19971,
                 "originalDisplayText": {
-                  "zh-CN": "　继续律动着。",
-                  "ja-JP": "　律動を続ける。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4e26",
@@ -15687,8 +14709,8 @@
                 "zhOffset": 21574,
                 "jaOffset": 20006,
                 "originalDisplayText": {
-                  "zh-CN": "　感觉仿佛能永远这样下去。",
-                  "ja-JP": "　いつまでも突いていられそうな気がした。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4e6f",
@@ -15708,29 +14730,15 @@
                 "zhOffset": 21651,
                 "jaOffset": 20079,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「……感觉……好奇怪啊……啊……哈啊啊……」",
-                  "ja-JP": "夕　美：「……気が……変になるぅ……うあ……はぁぁ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4ed9",
               "textLineIndex": {
                 "ja-JP": 267,
                 "zh-CN": 267
-              },
-              "cues": [
-                {
-                  "cueId": "cue-bc9b0f82d90ce10d",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-40240b9eb093698f",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5451",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5451.OGG",
-                    "instructionIndex": 1835
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-4ed9",
@@ -15743,8 +14751,8 @@
                 "zhOffset": 21763,
                 "jaOffset": 20185,
                 "originalDisplayText": {
-                  "zh-CN": "　一边沉浸在兽欲中，我一边问自己。",
-                  "ja-JP": "　そうして激しい行為にふけりながら、ふと思う。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4f0c",
@@ -15764,8 +14772,8 @@
                 "zhOffset": 21821,
                 "jaOffset": 20236,
                 "originalDisplayText": {
-                  "zh-CN": "　我真的爱鹿岛夕美吗？",
-                  "ja-JP": "　俺は、鹿島夕美を本当に愛しているのだろうか？"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4f43",
@@ -15785,8 +14793,8 @@
                 "zhOffset": 21867,
                 "jaOffset": 20291,
                 "originalDisplayText": {
-                  "zh-CN": "　这种行为，真的是因为爱才做的吗？",
-                  "ja-JP": "　この行為は、愛情に裏打ちされたものなのだろうか？"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-4f95",
@@ -15806,29 +14814,15 @@
                 "zhOffset": 21952,
                 "jaOffset": 20373,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「要麻掉了……不要……啊啊，饶了我吧……已，已经……啊啊……」",
-                  "ja-JP": "夕　美：「痺れるよ……いや……あぁぁぁ、助けて……も、もう……はあぁぁ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-500b",
               "textLineIndex": {
                 "ja-JP": 271,
                 "zh-CN": 271
-              },
-              "cues": [
-                {
-                  "cueId": "cue-8b8f39611ef65424",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-eec31ba9b288155a",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5452",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5452.OGG",
-                    "instructionIndex": 1857
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-500b",
@@ -15841,8 +14835,8 @@
                 "zhOffset": 22082,
                 "jaOffset": 20491,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美的秘所就像吸盘一样吸住了我。",
-                  "ja-JP": "　夕美の秘所が、吸盤のように吸いつき、蠢く。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5041",
@@ -15862,8 +14856,8 @@
                 "zhOffset": 22140,
                 "jaOffset": 20545,
                 "originalDisplayText": {
-                  "zh-CN": "　大脑中的愉悦感几乎要四溢而出。",
-                  "ja-JP": "　脳に突き抜けるような悦楽がある。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-506f",
@@ -15883,8 +14877,8 @@
                 "zhOffset": 22196,
                 "jaOffset": 20591,
                 "originalDisplayText": {
-                  "zh-CN": "　我感到第二次高潮的来临，开始了无技巧的直接抽插。",
-                  "ja-JP": "　俺は二度目の高ぶりを予感し、腰を直情的な動きに切り替える。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-50ce",
@@ -15904,29 +14898,15 @@
                 "zhOffset": 22297,
                 "jaOffset": 20686,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊，啊，啊，啊，啊，啊……」",
-                  "ja-JP": "夕　美：「あっ、あっ、あっ、あっ、あっ、あっ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5128",
               "textLineIndex": {
                 "ja-JP": 275,
                 "zh-CN": 275
-              },
-              "cues": [
-                {
-                  "cueId": "cue-c7610ac4c58c9f43",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-841f4a8d57359299",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5453",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5453.OGG",
-                    "instructionIndex": 1879
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-5128",
@@ -15939,8 +14919,8 @@
                 "zhOffset": 22395,
                 "jaOffset": 20776,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美配合着我断断续续的行为发出有节奏的呻吟。",
-                  "ja-JP": "　断続的な行為に、夕美はリズミカルにあえぐ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5160",
@@ -15960,8 +14940,8 @@
                 "zhOffset": 22465,
                 "jaOffset": 20832,
                 "originalDisplayText": {
-                  "zh-CN": "　几乎要窒息一般地响应着我。",
-                  "ja-JP": "　息も絶え絶えになり、こちらの動きの合間を縫って、苦しそうに空気を取り込む。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-51c5",
@@ -15981,29 +14961,15 @@
                 "zhOffset": 22544,
                 "jaOffset": 20933,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……要……要来了……」",
-                  "ja-JP": "夕　美：「あ……くる……く………………」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5222",
               "textLineIndex": {
                 "ja-JP": 278,
                 "zh-CN": 278
-              },
-              "cues": [
-                {
-                  "cueId": "cue-f550d874d99beb57",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-8884dba595539404",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5454",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5454.OGG",
-                    "instructionIndex": 1898
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-5222",
@@ -16016,8 +14982,8 @@
                 "zhOffset": 22638,
                 "jaOffset": 21026,
                 "originalDisplayText": {
-                  "zh-CN": "　要迎来高潮的夕美微微地颤抖着。",
-                  "ja-JP": "　限界を迎える夕美が、弱々しくわなないた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5271",
@@ -16037,29 +15003,15 @@
                 "zhOffset": 22721,
                 "jaOffset": 21105,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「啊……………………」",
-                  "ja-JP": "夕　美：「あ……………………」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-52c7",
               "textLineIndex": {
                 "ja-JP": 280,
                 "zh-CN": 280
-              },
-              "cues": [
-                {
-                  "cueId": "cue-2b38c2763265a113",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-71bb8eaf6cdfd543",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5455",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5455.OGG",
-                    "instructionIndex": 1914
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-52c7",
@@ -16072,8 +15024,8 @@
                 "zhOffset": 22811,
                 "jaOffset": 21191,
                 "originalDisplayText": {
-                  "zh-CN": "　夕美的身体弓了起来。",
-                  "ja-JP": "　夕美の身体が弓なりにしなる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-52f3",
@@ -16093,8 +15045,8 @@
                 "zhOffset": 22857,
                 "jaOffset": 21235,
                 "originalDisplayText": {
-                  "zh-CN": "　我就这样和她紧密结合着，把液体化的冲动全部释放了出来。",
-                  "ja-JP": "　俺は深く結合したまま、液状化した衝動を幾度も放った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5351",
@@ -16114,29 +15066,15 @@
                 "zhOffset": 22968,
                 "jaOffset": 21329,
                 "originalDisplayText": {
-                  "zh-CN": "夕　美：「……嗯啊啊啊啊啊！」",
-                  "ja-JP": "夕　美：「……はあぁぁぁぁぁぁぁぁっ！」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "end-001",
               "textLineIndex": {
                 "ja-JP": 283,
                 "zh-CN": 283
-              },
-              "cues": [
-                {
-                  "cueId": "cue-a743dd9eb2c05e28",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-76577fc7ab2c093e",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Yum5456",
-                    "playbackPath": "raw/kana/VOICE.unpacked/YUM5456.OGG",
-                    "instructionIndex": 1934
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "end-001",
@@ -16537,192 +15475,6 @@
       "mimeType": "audio/ogg"
     },
     {
-      "mediaId": "asset/a-8d3d3c2bb54f9975",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5426.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-8c04fb36ccee5076",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5427.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-2734dc279848712f",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5428.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-917a9b2e64ba2000",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5429.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-339dbdae51da939e",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5430.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-1c9e20b82938bd7d",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5431.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-ee631db4e2e037e4",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5432.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-2f024c96138f3923",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5433.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-574c598de53823ba",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5434.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-95408c9a30c3ba79",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5435.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-6963888c252610c0",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5436.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-523cc9806dd28def",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5437.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-ba72e88fa55b9636",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5438.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-61c0298972d86135",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5439.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-e2fbaa87c34569a9",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5440.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-fa2279937a9907aa",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5441.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-f35fe98601c1dd5f",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5442.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-5e042aa25d151e70",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5443.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-6c0c3ea5bd2c012d",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5444.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-2b45ddaefdcb380e",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5445.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-7bc66eaec260c553",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5446.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-3c7cbdb804437954",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5447.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-10ee5678c40b14e1",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5448.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-7e9a257f936007e2",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5449.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-00da4aa7f2760260",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5450.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-40240b9eb093698f",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5451.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-eec31ba9b288155a",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5452.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-841f4a8d57359299",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5453.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-8884dba595539404",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5454.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-71bb8eaf6cdfd543",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5455.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-76577fc7ab2c093e",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/YUM5456.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
       "mediaId": "asset/a-d9ee14ec700484ad",
       "role": "bgm",
       "url": "/corpus/archive/raw/kana/WMSC.unpacked/TK07.OGG",
@@ -16867,40 +15619,10 @@
       "mimeType": "image/png"
     },
     {
-      "mediaId": "asset/a-e439924e4a4c9d1c",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE026.png",
-      "mimeType": "image/png"
-    },
-    {
       "mediaId": "asset/a-c01e9fc720ab116f",
       "role": "bgm",
       "url": "/corpus/archive/raw/kana/WMSC.unpacked/TK12.OGG",
       "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-2ef1e943ed67de8f",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE027.png",
-      "mimeType": "image/png"
-    },
-    {
-      "mediaId": "asset/a-75fd9b1ad9c13e0b",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE027A01.png",
-      "mimeType": "image/png"
-    },
-    {
-      "mediaId": "asset/a-fbf222e2177603b5",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE027A25.png",
-      "mimeType": "image/png"
-    },
-    {
-      "mediaId": "asset/a-6361c614d9d5782e",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE028.png",
-      "mimeType": "image/png"
     }
   ]
 }

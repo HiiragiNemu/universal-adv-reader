@@ -39,6 +39,22 @@ import AboutModal from '@/components/AboutModal';
 import FloatingWindow from '@/components/FloatingWindow';
 import DraggableReaderWidget from '@/components/DraggableReaderWidget';
 import ReaderFontSettings from '@/components/ReaderFontSettings';
+import {
+  KanaR18KeySettingsSection,
+  KanaR18ReaderBanner,
+  KanaR18SceneLockCard,
+  useKanaR18LockState,
+} from '@/components/KanaR18LockCard';
+import {
+  applyKanaR18RawTextOverlay,
+  applyKanaR18RouteOverlay,
+  buildKanaR18DisplayPlan,
+  getActiveKanaR18StoryOverlay,
+  hasKanaR18Content,
+  isKanaR18LockedRow,
+  kanaR18ScenesForStory,
+  type KanaR18StoryOverlay,
+} from '@/lib/kana-r18-lock';
 import { useCurvedFontRange } from '@/lib/use-curved-font-range';
 import '@/app/reader/reader-stacked-alignment.css';
 import '@/app/reader/native-stacked-alignment.css';
@@ -489,8 +505,12 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     () => voicePlaybackController.getSnapshot().sequence?.rowIndex ?? -1, () => -1);
   const [legacyVoiceRoute, setLegacyVoiceRoute] =
     useState<LegacyVoiceRouteDocument | null>(null);
+  const [baseLegacyVoiceRoute, setBaseLegacyVoiceRoute] =
+    useState<LegacyVoiceRouteDocument | null>(null);
   const [legacyVoiceRouteError, setLegacyVoiceRouteError] = useState('');
   const [legacyVoiceRouteLoading, setLegacyVoiceRouteLoading] = useState(false);
+  const kanaR18State = useKanaR18LockState();
+  const [kanaR18Overlay, setKanaR18Overlay] = useState<KanaR18StoryOverlay | null>(null);
   const [nativeCorrespondenceState, setNativeCorrespondenceState] = useState<{
     route: LegacyVoiceRouteDocument | null; cnRaw: string; jpRaw: string;
     data: NativeCorrespondence | null; error: string; loading: boolean;
@@ -825,6 +845,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     const sourceIdentity = currentStory?.source_identity ?? '';
     setVoicePanelExpanded(true);
     setLegacyVoiceRoute(null);
+    setBaseLegacyVoiceRoute(null);
     setLegacyVoiceRouteError('');
     if (isLocal || !sourceIdentity || !currentLegacyVoiceRoutePath) {
       setLegacyVoiceRouteLoading(false);
@@ -870,7 +891,10 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
         return { ...parseLegacyVoiceRouteDocument(value, sourceIdentity), documentSha256: await hashNativeText(raw) };
       })
       .then(route => {
-        if (!controller.signal.aborted) setLegacyVoiceRoute(route);
+        if (!controller.signal.aborted) {
+          setBaseLegacyVoiceRoute(route);
+          setLegacyVoiceRoute(route);
+        }
       })
       .catch(error => {
         if (error instanceof DOMException && error.name === 'AbortError') return;
@@ -889,6 +913,43 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     currentStory?.source_identity,
     isLocal,
   ]);
+
+  useEffect(() => {
+    const sourceIdentity = currentStory?.source_identity ?? '';
+    if (isLocal || !sourceIdentity || !hasKanaR18Content(sourceIdentity) || !kanaR18State.unlocked) {
+      setKanaR18Overlay(null);
+      return;
+    }
+    let active = true;
+    void getActiveKanaR18StoryOverlay(sourceIdentity)
+      .then(overlay => {
+        if (active) setKanaR18Overlay(overlay);
+      })
+      .catch(error => {
+        console.error('加奈 R18 片段解密失败：', error);
+        if (active) setKanaR18Overlay(null);
+      });
+    return () => { active = false; };
+  }, [currentStory?.source_identity, isLocal, kanaR18State.unlocked]);
+
+  useEffect(() => {
+    const sourceIdentity = currentStory?.source_identity ?? '';
+    if (isLocal || !hasKanaR18Content(sourceIdentity) || !cnSource || !jpSource) return;
+    const activeOverlay = !isEditMode && kanaR18Overlay?.sourceIdentity === sourceIdentity
+      ? kanaR18Overlay
+      : null;
+    const nextCnRaw = applyKanaR18RawTextOverlay(cnSource.raw, 'cn', activeOverlay);
+    const nextJpRaw = applyKanaR18RawTextOverlay(jpSource.raw, 'jp', activeOverlay);
+    const parsedCn = parseLoadedSource(cnSource.name, nextCnRaw);
+    const parsedJp = parseLoadedSource(jpSource.name, nextJpRaw);
+    setCnLines(parsedCn.lines);
+    setJpLines(parsedJp.lines);
+    setCnEventLines(parsedCn.eventLines);
+    setJpEventLines(parsedJp.eventLines);
+    if (baseLegacyVoiceRoute && baseLegacyVoiceRoute.canonicalStoryId === sourceIdentity) {
+      setLegacyVoiceRoute(applyKanaR18RouteOverlay(baseLegacyVoiceRoute, activeOverlay));
+    }
+  }, [baseLegacyVoiceRoute, cnSource, currentStory?.source_identity, isEditMode, isLocal, jpSource, kanaR18Overlay]);
 
   useEffect(() => {
     const route = legacyVoiceRoute, cnRaw = cnSource?.raw ?? '', jpRaw = jpSource?.raw ?? '';
@@ -1072,12 +1133,36 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   const storyRowsPerPage = theme === 'frost'
     ? FROST_STORY_ROWS_PER_PAGE
     : CLASSIC_STORY_ROWS_PER_PAGE;
-  const pageCount = Math.max(1, Math.ceil(renderList.length / storyRowsPerPage));
-  const pageStart = visiblePage * storyRowsPerPage;
-  const visibleRenderList = renderList.slice(
-    pageStart,
-    pageStart + storyRowsPerPage,
+  const r18DisplayPlan = useMemo(
+    () => (isEditMode ? null : buildKanaR18DisplayPlan(renderList)),
+    [isEditMode, renderList],
   );
+  const displayItemCount = r18DisplayPlan ? r18DisplayPlan.items.length : renderList.length;
+  const pageCount = Math.max(1, Math.ceil(displayItemCount / storyRowsPerPage));
+  const pageStart = visiblePage * storyRowsPerPage;
+  const visibleDisplayItems = r18DisplayPlan
+    ? r18DisplayPlan.items.slice(pageStart, pageStart + storyRowsPerPage)
+    : renderList.slice(pageStart, pageStart + storyRowsPerPage).map((_, offset) => ({
+        kind: 'row' as const,
+        rowIndex: pageStart + offset,
+      }));
+  const kanaR18StoryScenes = useMemo(
+    () => (!isLocal && currentStory?.source_identity ? kanaR18ScenesForStory(currentStory.source_identity) : []),
+    [currentStory?.source_identity, isLocal],
+  );
+  const lockedR18Summary = useMemo(() => {
+    if (!r18DisplayPlan) return { sceneCount: 0, lineCount: 0, firstRowIndex: -1 };
+    let sceneCount = 0;
+    let lineCount = 0;
+    let firstRowIndex = -1;
+    for (const item of r18DisplayPlan.items) {
+      if (item.kind !== 'locked-scene') continue;
+      sceneCount += 1;
+      lineCount += item.rowIndices.length;
+      if (firstRowIndex < 0) firstRowIndex = item.firstRowIndex;
+    }
+    return { sceneCount, lineCount, firstRowIndex };
+  }, [r18DisplayPlan]);
 
   useEffect(() => {
     const readerDocument = readerDocumentRef.current;
@@ -1318,16 +1403,30 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
 
   useEffect(() => {
     if (!pendingRowScroll) return;
+    const isPageTurn = pageTurnDirection !== null
+      && !pendingRowScroll.highlight
+      && pendingRowScroll.rowIndex === visiblePage * storyRowsPerPage;
+    const targetSlot = isPageTurn
+      ? pendingRowScroll.rowIndex
+      : (r18DisplayPlan?.rowToItemIndex.get(pendingRowScroll.rowIndex) ?? pendingRowScroll.rowIndex);
     const targetPage = Math.floor(
-      pendingRowScroll.rowIndex / storyRowsPerPage,
+      targetSlot / storyRowsPerPage,
     );
-    if (targetPage !== visiblePage) return;
+    if (targetPage !== visiblePage) {
+      setVisiblePage(targetPage);
+      return;
+    }
+
+    const targetDisplayItem = r18DisplayPlan?.items[targetSlot];
+    const effectiveRowIndex = targetDisplayItem
+      ? (targetDisplayItem.kind === 'locked-scene' ? targetDisplayItem.firstRowIndex : targetDisplayItem.rowIndex)
+      : pendingRowScroll.rowIndex;
 
     // Choice jumps, source links and page turns do not necessarily set a chapter hash.
     // Use the same row-to-section map as the rendered native chapter headings.
     let nearestRow = -1, nearestAnchor = '';
     for (const [anchor, rowIndex] of nativeSectionAnchors.byAnchor) {
-      if (rowIndex <= pendingRowScroll.rowIndex && rowIndex > nearestRow) {
+      if (rowIndex <= effectiveRowIndex && rowIndex > nearestRow) {
         nearestRow = rowIndex; nearestAnchor = anchor;
       }
     }
@@ -1337,15 +1436,15 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       setReadingSection(previous => previous?.story === id && previous.anchor === anchor ? previous : { story: id, anchor });
     }
     const frame = window.requestAnimationFrame(() => {
-      const pendingRow = renderList[pendingRowScroll.rowIndex];
+      const pendingRow = renderList[effectiveRowIndex];
       const header = pendingRow?.cn?.isHeader
         ? pendingRow.cn
         : pendingRow?.jp?.isHeader
           ? pendingRow.jp
           : undefined;
       const target = document.getElementById(
-        nativeSectionAnchors.byRow.get(pendingRowScroll.rowIndex)?.[0]?.anchorId
-          || header?.headerId || `line-${pendingRowScroll.rowIndex}`,
+        nativeSectionAnchors.byRow.get(effectiveRowIndex)?.[0]?.anchorId
+          || header?.headerId || `line-${effectiveRowIndex}`,
       );
       if (!target) {
         setPendingRowScroll(null);
@@ -1362,7 +1461,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       setPendingRowScroll(null);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [id, pendingRowScroll, renderList, storyRowsPerPage, visiblePage, nativeSectionAnchors]);
+  }, [id, pageTurnDirection, pendingRowScroll, r18DisplayPlan, renderList, storyRowsPerPage, visiblePage, nativeSectionAnchors]);
 
   const normalizedQuery = useMemo(
     () => normalizeSearchText(deferredSearchQuery),
@@ -1373,6 +1472,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     if (!query) return [];
     const matches: number[] = [];
     renderList.forEach((row, index) => {
+      if (isKanaR18LockedRow(row)) return;
       const header = row.cn?.isHeader ? row.cn : row.jp?.isHeader ? row.jp : undefined;
       const choice = row.cn?.isChoice ? row.cn : row.jp?.isChoice ? row.jp : undefined;
       const searchable = [
@@ -2019,7 +2119,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     type="button"
                     title={`下载原始文件（${FORMAT_LABELS[cnSource.format]}）`}
                     onClick={() => triggerUtf8Download(
-                      cnSource.raw,
+                      applyKanaR18RawTextOverlay(cnSource.raw, 'cn', kanaR18Overlay),
                       sourceDownloadName(id, 'cn', cnSource),
                     )}
                     className="magi-reader-source-download flex items-center gap-1 rounded px-1.5 py-0.5 opacity-50 transition hover:text-green-600 hover:opacity-100"
@@ -2032,7 +2132,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     type="button"
                     title={`下载原始文件（${FORMAT_LABELS[jpSource.format]}）`}
                     onClick={() => triggerUtf8Download(
-                      jpSource.raw,
+                      applyKanaR18RawTextOverlay(jpSource.raw, 'jp', kanaR18Overlay),
                       sourceDownloadName(id, 'jp', jpSource),
                     )}
                     className="magi-reader-source-download flex items-center gap-1 rounded px-1.5 py-0.5 opacity-50 transition hover:text-blue-600 hover:opacity-100"
@@ -2272,9 +2372,9 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                   >
                     第 {visiblePage + 1} / {pageCount} 页 · 第 {pageStart + 1}–
                     {Math.min(
-                      pageStart + visibleRenderList.length,
-                      renderList.length,
-                    )} 行，共 {renderList.length} 行
+                      pageStart + visibleDisplayItems.length,
+                      displayItemCount,
+                    )} 项，共 {displayItemCount} 项
                   </span>
                 </div>
               </section>
@@ -2610,6 +2710,15 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                 ? <>原译文已校对；站长补译 <strong>{readingCoverage?.pendingReviewRows ?? currentStory.pending_review_rows}</strong> 段待校对，已在正文逐段标出。</>
                 : '原译文已校对。'}
             </aside>}
+            {!loadError && kanaR18StoryScenes.length > 0 && (
+              <KanaR18ReaderBanner
+                theme={theme}
+                sceneCount={kanaR18StoryScenes.length}
+                lockedLineCount={lockedR18Summary.lineCount}
+                onJumpToFirstLocked={lockedR18Summary.firstRowIndex >= 0 ? () => revealRow(lockedR18Summary.firstRowIndex, true) : undefined}
+                onLock={() => voicePlaybackController.stop()}
+              />
+            )}
             {currentStory?.supplement_source && <aside data-supplement-source="true" className="mb-4 rounded-lg border border-current/20 px-3 py-2 text-xs leading-relaxed">
               <strong>{currentStory.supplement_source.title}</strong> · {currentStory.supplement_source.credit}
               <p className="mt-1">{currentStory.supplement_source.note}</p>
@@ -2656,8 +2765,25 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
               </section>
             )}
 
-            {!loadError && visibleRenderList.map((row, offset) => {
-              const index = pageStart + offset;
+            {!loadError && visibleDisplayItems.map((displayItem) => {
+              if (displayItem.kind === 'locked-scene') {
+                return (
+                  <KanaR18SceneLockCard
+                    key={`locked-${displayItem.sceneId}-${displayItem.firstRowIndex}`}
+                    elementId={`line-${displayItem.firstRowIndex}`}
+                    sceneId={displayItem.sceneId}
+                    labelCn={displayItem.labelCn}
+                    labelJp={displayItem.labelJp}
+                    lineCount={displayItem.rowIndices.length}
+                    mode={mode}
+                    theme={theme}
+                    focused={pendingRowScroll !== null && displayItem.rowIndices.includes(pendingRowScroll.rowIndex)}
+                  />
+                );
+              }
+              const index = displayItem.rowIndex;
+              const row = renderList[index];
+              if (!row) return null;
               const nativeSections = nativeSectionAnchors.byRow.get(index) ?? [];
               const titleOnly = !isEditMode && nativeSections.some(section => isNativeSectionTitleRow(row, section))
                 && !activeVoiceSlots[index]?.cues.length;
@@ -2688,8 +2814,8 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                   editedLines={editedCnLines}
                   setEditedLines={setEditedCnLines}
                   embeddedNativeSpeaker={legacyVoiceRoute?.canonicalStoryId.startsWith('kana-okaeri/') ?? false}
-                  nativeReadOnlyReason={currentLegacyVoiceRoutePath ? nativeCounterparts.readonlyTranslationKeys.has(nativePresentationState.rows?.[index]?.nativeKeys[0] ?? '') ? 'translation-on-relocated-source' : nativeEditRowsByKey.get(nativePresentationState.rows?.[index]?.nativeKeys[0] ?? '')?.readOnlyReason : undefined}
-                  nativeSpeakerEditable={currentLegacyVoiceRoutePath ? nativeEditRowsByKey.get(nativePresentationState.rows?.[index]?.nativeKeys[0] ?? '')?.allowed.includes('speaker') ?? false : undefined}
+                  nativeReadOnlyReason={isKanaR18LockedRow(row) ? 'kana-r18-protected' : currentLegacyVoiceRoutePath ? nativeCounterparts.readonlyTranslationKeys.has(nativePresentationState.rows?.[index]?.nativeKeys[0] ?? '') ? 'translation-on-relocated-source' : nativeEditRowsByKey.get(nativePresentationState.rows?.[index]?.nativeKeys[0] ?? '')?.readOnlyReason : undefined}
+                  nativeSpeakerEditable={isKanaR18LockedRow(row) ? false : currentLegacyVoiceRoutePath ? nativeEditRowsByKey.get(nativePresentationState.rows?.[index]?.nativeKeys[0] ?? '')?.allowed.includes('speaker') ?? false : undefined}
                   query={deferredSearchQuery}
                   lineCounts={lineCounts[index]}
                   textStats={textStatistics.rows.get(index)}
@@ -2953,6 +3079,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     className="h-5 w-5 shrink-0 accent-fuchsia-600"
                   />
                 </label>
+                <KanaR18KeySettingsSection theme={theme} idPrefix="kana-r18-reader-settings" />
               </div>
         </FloatingWindow>
       </div>
@@ -3282,6 +3409,10 @@ function StoryRow({
           ) : nativeReadOnlyReason === 'translation-on-native-group-members' ? (
             <p data-reader-text-cell="cn-native-group-note" className="flex-1 py-2 text-sm opacity-70">
               译文位于同一句段的中文事件，请修改对应中文行。
+            </p>
+          ) : nativeReadOnlyReason === 'kana-r18-protected' ? (
+            <p data-reader-text-cell="cn-r18-protected-note" className="flex-1 py-2 text-sm opacity-70">
+              此行属于加奈 R18 密钥加密内容，在线编辑与公开投稿补丁中保持只读保护。
             </p>
           ) : (
             <>

@@ -6,6 +6,7 @@ import { classicStoryIds } from './generate-classic-story-ids.mjs';
 import { readRevisionRegistry, readPublicNativeRevision } from './read-native-reader-revision.mjs';
 import { nativeRevisionTextRows } from '../apps/classic-reader/lib/native-reader-revision.ts';
 import { parseStoryContent } from '../apps/classic-reader/lib/story-parser.ts';
+import { isKanaR18MarkerText } from './lib/kana-r18-policy.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = path.join(root, 'apps/classic-reader/public');
@@ -45,7 +46,7 @@ export async function buildGenericSearchIndex(inputPublic = publicRoot, outputPu
       const parsed = parseStoryContent(bytes.toString('utf8'), { mergeConsecutiveTextLines: false });
       for (const line of parsed.lines) {
         const text = line.choiceLabel || line.text;
-        if (line.isHeader || !text.trim()) continue;
+        if (line.isHeader || !text.trim() || isKanaR18MarkerText(text)) continue;
         entries.push({ id: story.id, l: language, c: [line.speaker, text].filter(Boolean).join('：') });
       }
     }

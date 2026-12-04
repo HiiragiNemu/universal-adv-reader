@@ -44,6 +44,7 @@ import { type Story } from '@/components/Sidebar';
 import AboutModal from '@/components/AboutModal';
 import LocalStoryPicker from '@/components/LocalStoryPicker';
 import MadeInMagiusLogo from '@/components/MadeInMagiusLogo';
+import { KanaR18HomeBanner } from '@/components/KanaR18LockCard';
 import SiteSettingsWindow from '@/components/SiteSettingsWindow';
 import { normalizeSearchText } from '@/lib/search';
 import { createSearchWorkerClient, type SearchWorkerClient } from '@/lib/search-worker-client';
@@ -3242,6 +3243,9 @@ function FrostHome() {
               )}
             </div>
 
+            {!normalizedQuery && selectedCategories.has('character_story') && (
+              <KanaR18HomeBanner theme={theme} />
+            )}
             <StableFolderColumns groups={displayedGroups} theme={theme} />
             {displayedGroups.length === 0 && !storyError && (
               <div className="text-center opacity-50 mt-10">没有找到相关剧情</div>

@@ -545,28 +545,14 @@
             "zhOffset": 1536,
             "jaOffset": 1442,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……嗯……」",
-              "ja-JP": "加　奈：「…………ん…………」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-5f8",
           "textLineIndex": {
             "ja-JP": 20
-          },
-          "cues": [
-            {
-              "cueId": "cue-1798e79795c5e96a",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-2755c18273e3c310",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6050",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6050.OGG",
-                "instructionIndex": 142
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-5f8",
@@ -579,8 +565,8 @@
             "zhOffset": 1618,
             "jaOffset": 1528,
             "originalDisplayText": {
-              "zh-CN": "　是加奈的声音吧。",
-              "ja-JP": "　加奈の声だろうか。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-638",
@@ -599,28 +585,14 @@
             "zhOffset": 1687,
             "jaOffset": 1592,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「…………啊嗯…………」",
-              "ja-JP": "加　奈：「……………………ぅん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-694",
           "textLineIndex": {
             "ja-JP": 22
-          },
-          "cues": [
-            {
-              "cueId": "cue-1308b36f9cb99f86",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-654a848ebf704e7f",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6051",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6051.OGG",
-                "instructionIndex": 158
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-694",
@@ -633,8 +605,8 @@
             "zhOffset": 1779,
             "jaOffset": 1684,
             "originalDisplayText": {
-              "zh-CN": "　在干什么呢。",
-              "ja-JP": "　何をしているんだろう。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-6d4",
@@ -653,28 +625,14 @@
             "zhOffset": 1844,
             "jaOffset": 1748,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……啊…………」",
-              "ja-JP": "加　奈：「……ふ………………」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-72a",
           "textLineIndex": {
             "ja-JP": 24
-          },
-          "cues": [
-            {
-              "cueId": "cue-f0c98069308ace65",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-6a5a149c36d5e44a",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6052",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6052.OGG",
-                "instructionIndex": 174
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-72a",
@@ -687,8 +645,8 @@
             "zhOffset": 1930,
             "jaOffset": 1834,
             "originalDisplayText": {
-              "zh-CN": "　…………",
-              "ja-JP": "　………………。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-76b",
@@ -707,28 +665,14 @@
             "zhOffset": 1991,
             "jaOffset": 1899,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「…………嗯……啊……」",
-              "ja-JP": "加　奈：「……………ん……く………」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-804",
           "textLineIndex": {
             "ja-JP": 26
-          },
-          "cues": [
-            {
-              "cueId": "cue-df4ab6d0becc0720",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-ab56c592f664c4c9",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6053",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6053.OGG",
-                "instructionIndex": 190
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-804",
@@ -741,29 +685,14 @@
             "zhOffset": 2145,
             "jaOffset": 2052,
             "originalDisplayText": {
-              "zh-CN": "　那家伙……在干什么！？",
-              "ja-JP": "　あいつ……何やってんだ！？"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-82d",
           "textLineIndex": {
             "ja-JP": 27
-          },
-          "cues": [
-            {
-              "cueId": "cue-c79c7591ad8741ea",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-72e2242eeb2a2d91",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KBG30D",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KBG30D.png",
-                "instructionIndex": 196,
-                "targetInstructionIndex": 1360
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-82d",
@@ -776,8 +705,8 @@
             "zhOffset": 2193,
             "jaOffset": 2093,
             "originalDisplayText": {
-              "zh-CN": "　那种声音……难道说！",
-              "ja-JP": "　あの声……まさか！"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-852",
@@ -796,8 +725,8 @@
             "zhOffset": 2239,
             "jaOffset": 2130,
             "originalDisplayText": {
-              "zh-CN": "　我轻轻地下了床。",
-              "ja-JP": "　俺はそっとベッドを降りた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-8a9",
@@ -816,8 +745,8 @@
             "zhOffset": 2326,
             "jaOffset": 2217,
             "originalDisplayText": {
-              "zh-CN": "　弹簧床轻轻地发出声响。",
-              "ja-JP": "　スプリングがきしんでわずかに音を立てた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-8dc",
@@ -836,8 +765,8 @@
             "zhOffset": 2374,
             "jaOffset": 2268,
             "originalDisplayText": {
-              "zh-CN": "　轻轻地，轻轻地……踮着脚尖穿过自己的房间。",
-              "ja-JP": "　そっと、そっと……抜き足差し足で自室を横切る。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-960",
@@ -856,29 +785,14 @@
             "zhOffset": 2513,
             "jaOffset": 2400,
             "originalDisplayText": {
-              "zh-CN": "　来到走廊。",
-              "ja-JP": "　廊下に。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-99a",
           "textLineIndex": {
             "ja-JP": 32
-          },
-          "cues": [
-            {
-              "cueId": "cue-e6fb8636304e61e4",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-dc9cf3ab554a56ab",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "BLACK",
-                "playbackPath": "derived/images/kana/GGD.unpacked/BLACK.png",
-                "instructionIndex": 231,
-                "targetInstructionIndex": 1201
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-99a",
@@ -891,8 +805,8 @@
             "zhOffset": 2576,
             "jaOffset": 2458,
             "originalDisplayText": {
-              "zh-CN": "　加奈的房间就在旁边。",
-              "ja-JP": "　加奈の部屋はすぐ隣にある。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-9c5",
@@ -911,8 +825,8 @@
             "zhOffset": 2622,
             "jaOffset": 2501,
             "originalDisplayText": {
-              "zh-CN": "　门开了一条缝，露出一丝灯光。",
-              "ja-JP": "　ドアがわずかに開いて、光が漏れていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-9f5",
@@ -931,8 +845,8 @@
             "zhOffset": 2676,
             "jaOffset": 2549,
             "originalDisplayText": {
-              "zh-CN": "　我小心不发出声响地从那条缝隙窥视里面。",
-              "ja-JP": "　俺は音を立てないよう細心の注意を払いながら、そっとその隙間をのぞいた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-a86",
@@ -951,8 +865,8 @@
             "zhOffset": 2815,
             "jaOffset": 2694,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「嗯……啊……啊……」",
-              "ja-JP": "加　奈：「ん……ふぅ……ぁ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-add",
@@ -960,18 +874,6 @@
             "ja-JP": 36
           },
           "cues": [
-            {
-              "cueId": "cue-22bf912b5ec2e389",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-5aa0549331a1de74",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6054",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6054.OGG",
-                "instructionIndex": 271
-              }
-            },
             {
               "cueId": "cue-edfaa12e6ff3e03e",
               "kind": "bgm",
@@ -983,19 +885,6 @@
                 "playbackPath": "raw/kana/WMSC.unpacked/TK15.OGG",
                 "instructionIndex": 258,
                 "targetInstructionIndex": 3603
-              }
-            },
-            {
-              "cueId": "cue-19bcf7b5e62e8350",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-f32e4f4d68824e45",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE032",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE032.png",
-                "instructionIndex": 260,
-                "targetInstructionIndex": 2540
               }
             }
           ]
@@ -1011,8 +900,8 @@
             "zhOffset": 2905,
             "jaOffset": 2781,
             "originalDisplayText": {
-              "zh-CN": "　白色的物体在床上蠕动着。",
-              "ja-JP": "　ベッドの上で、白いものが蠢いていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-b0d",
@@ -1031,8 +920,8 @@
             "zhOffset": 2955,
             "jaOffset": 2829,
             "originalDisplayText": {
-              "zh-CN": "　是加奈。",
-              "ja-JP": "　加奈だ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-b2c",
@@ -1051,8 +940,8 @@
             "zhOffset": 2989,
             "jaOffset": 2860,
             "originalDisplayText": {
-              "zh-CN": "　加奈在以平常觉东无法想象的淫荡动作扭动着。",
-              "ja-JP": "　だが、普段の加奈からは想像もつかないほど、淫靡で妖しい動きをしていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-b72",
@@ -1071,8 +960,8 @@
             "zhOffset": 3057,
             "jaOffset": 2930,
             "originalDisplayText": {
-              "zh-CN": "　全裸地躺在床上，右手指尖埋入大腿的根部。",
-              "ja-JP": "　ベッドの上に全裸で横たわり、右手の指先を脚の付け根に潜りこませている。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-bd7",
@@ -1091,28 +980,14 @@
             "zhOffset": 3150,
             "jaOffset": 3031,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……哈……哈……嗯，啊……」",
-              "ja-JP": "加　奈：「……はぁ……はぁ……ん、く……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-c35",
           "textLineIndex": {
             "ja-JP": 41
-          },
-          "cues": [
-            {
-              "cueId": "cue-2087c036daf2dbb5",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-f05b058c6530edf3",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6055",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6055.OGG",
-                "instructionIndex": 296
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-c35",
@@ -1125,8 +1000,8 @@
             "zhOffset": 3248,
             "jaOffset": 3125,
             "originalDisplayText": {
-              "zh-CN": "　有节奏地上下动着手指，有时还会做出旋转着插入深处的动作。",
-              "ja-JP": "　そしてリズミカルに指先を上下させ、時折、独特のひねりをつけて奥に差し込むような動作をする。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-ca6",
@@ -1145,28 +1020,14 @@
             "zhOffset": 3357,
             "jaOffset": 3238,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……嗯……嗯」",
-              "ja-JP": "加　奈：「……うふぅ……ん」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-cf8",
           "textLineIndex": {
             "ja-JP": 43
-          },
-          "cues": [
-            {
-              "cueId": "cue-8428c732be64776f",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-f1edf8ba2f78feae",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6056",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6056.OGG",
-                "instructionIndex": 312
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-cf8",
@@ -1179,8 +1040,8 @@
             "zhOffset": 3441,
             "jaOffset": 3320,
             "originalDisplayText": {
-              "zh-CN": "　咬住床单克制自己不要发出声音，后背一震一震地颤抖着。",
-              "ja-JP": "　口にはシーツをくわえて声を殺し、背筋をピクピクと波打たせた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-d39",
@@ -1199,8 +1060,8 @@
             "zhOffset": 3519,
             "jaOffset": 3385,
             "originalDisplayText": {
-              "zh-CN": "　自己玩弄着自己，肌肤染成一片红色。",
-              "ja-JP": "　自分で自分を虐め、白い肌を朱に染める。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-d6e",
@@ -1219,8 +1080,8 @@
             "zhOffset": 3579,
             "jaOffset": 3438,
             "originalDisplayText": {
-              "zh-CN": "　仿佛是手指无视主人的命令自己在动一样。然而，那是不可能的。",
-              "ja-JP": "　まるで、主の命令を無視した手が勝手に動き、加奈を弄んでいるかのように思えた。だが、そんなことがあるはずはない。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-de6",
@@ -1239,8 +1100,8 @@
             "zhOffset": 3690,
             "jaOffset": 3558,
             "originalDisplayText": {
-              "zh-CN": "　加奈……在自慰。",
-              "ja-JP": "　加奈は……自慰をしているのだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-e2f",
@@ -1259,28 +1120,14 @@
             "zhOffset": 3759,
             "jaOffset": 3631,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……嗯……嗯啊……嗯，啊……哥……哥……」",
-              "ja-JP": "加　奈：「……ん……んぁ…く、ん……おに……いちゃん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-e7c",
           "textLineIndex": {
             "ja-JP": 48
-          },
-          "cues": [
-            {
-              "cueId": "cue-7688e8cfd3ec61bd",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-ddf759ae7adb4bcd",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6057",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6057.OGG",
-                "instructionIndex": 342
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-e7c",
@@ -1293,8 +1140,8 @@
             "zhOffset": 3844,
             "jaOffset": 3708,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「……！？」",
-              "ja-JP": "隆　道：「……っ！？」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-ea4",
@@ -1313,28 +1160,14 @@
             "zhOffset": 3888,
             "jaOffset": 3748,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「啊嗯！」",
-              "ja-JP": "加　奈：「んんーっ！」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-eef",
           "textLineIndex": {
             "ja-JP": 50
-          },
-          "cues": [
-            {
-              "cueId": "cue-1ac807186a5eef2a",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-ac77ec63c5f33128",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6058",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6058.OGG",
-                "instructionIndex": 348
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-eef",
@@ -1347,8 +1180,8 @@
             "zhOffset": 3966,
             "jaOffset": 3823,
             "originalDisplayText": {
-              "zh-CN": "　加奈弓起的背在床上形成一座桥形。",
-              "ja-JP": "　背筋がベッドとの間に、弓なりにアーチを作った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-f2a",
@@ -1367,8 +1200,8 @@
             "zhOffset": 4024,
             "jaOffset": 3882,
             "originalDisplayText": {
-              "zh-CN": "　我后退了一步，大脑嗡嗡作响。",
-              "ja-JP": "　俺はよろりと一歩下がった。頭が鳴った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-f77",
@@ -1387,8 +1220,8 @@
             "zhOffset": 4105,
             "jaOffset": 3959,
             "originalDisplayText": {
-              "zh-CN": "——加奈刚才叫了谁？",
-              "ja-JP": "―――加奈は今、誰を呼んだ？"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-fc0",
@@ -1407,28 +1240,14 @@
             "zhOffset": 4176,
             "jaOffset": 4032,
             "originalDisplayText": {
-              "zh-CN": "加　奈：『哥……哥……』",
-              "ja-JP": "加　奈：『おに……いちゃん……』"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1027",
           "textLineIndex": {
             "ja-JP": 54
-          },
-          "cues": [
-            {
-              "cueId": "cue-2076221124d4c3f5",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-4232ad5cf9825bd7",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6059",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6059.OGG",
-                "instructionIndex": 375
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-1027",
@@ -1441,8 +1260,8 @@
             "zhOffset": 4278,
             "jaOffset": 4135,
             "originalDisplayText": {
-              "zh-CN": "　负载着体重的节奏传到了走廊上。",
-              "ja-JP": "　体重をかけた拍子に、廊下が鳴ってしまった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1077",
@@ -1461,28 +1280,14 @@
             "zhOffset": 4361,
             "jaOffset": 4215,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……」",
-              "ja-JP": "加　奈：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-10c0",
           "textLineIndex": {
             "ja-JP": 56
-          },
-          "cues": [
-            {
-              "cueId": "cue-f684e89ef2125249",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-80f6191d3f0caf1b",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6060",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6060.OGG",
-                "instructionIndex": 393
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-10c0",
@@ -1495,8 +1300,8 @@
             "zhOffset": 4437,
             "jaOffset": 4288,
             "originalDisplayText": {
-              "zh-CN": "　加奈的手一瞬间停止了。",
-              "ja-JP": "　加奈の手が、一瞬、止まる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-10ec",
@@ -1515,8 +1320,8 @@
             "zhOffset": 4485,
             "jaOffset": 4332,
             "originalDisplayText": {
-              "zh-CN": "　被她发现了？",
-              "ja-JP": "　気づかれたのだろうか？"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-112c",
@@ -1535,8 +1340,8 @@
             "zhOffset": 4550,
             "jaOffset": 4396,
             "originalDisplayText": {
-              "zh-CN": "　………………",
-              "ja-JP": "　……………………。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1171",
@@ -1555,8 +1360,8 @@
             "zhOffset": 4615,
             "jaOffset": 4465,
             "originalDisplayText": {
-              "zh-CN": "　屏住呼吸，一动不动。",
-              "ja-JP": "　息を殺して、動きと呼吸を止めた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-11bb",
@@ -1575,28 +1380,14 @@
             "zhOffset": 4688,
             "jaOffset": 4539,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「………………嗯嗯……啊……」",
-              "ja-JP": "加　奈：「………………んん……あふ……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1218",
           "textLineIndex": {
             "ja-JP": 61
-          },
-          "cues": [
-            {
-              "cueId": "cue-ebbfd4991f9c7e39",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-808f89331ea59bdc",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6061",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6061.OGG",
-                "instructionIndex": 428
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-1218",
@@ -1609,8 +1400,8 @@
             "zhOffset": 4786,
             "jaOffset": 4632,
             "originalDisplayText": {
-              "zh-CN": "　又继续了起来。可能她自己也没有察觉到，声音已经比刚才更大了。",
-              "ja-JP": "　行為を再開する。心なしか、さっきより声が大きい。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-126b",
@@ -1629,28 +1420,14 @@
             "zhOffset": 4899,
             "jaOffset": 4715,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「啊啊啊……嗯……哈啊……嗯嗯……」",
-              "ja-JP": "加　奈：「うぅぅ……ん……は、ぁん……ん、ん……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-12ce",
           "textLineIndex": {
             "ja-JP": 63
-          },
-          "cues": [
-            {
-              "cueId": "cue-a9a765ced81138f2",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-c34f6d41c8b588f5",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6062",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6062.OGG",
-                "instructionIndex": 444
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-12ce",
@@ -1663,8 +1440,8 @@
             "zhOffset": 5003,
             "jaOffset": 4814,
             "originalDisplayText": {
-              "zh-CN": "　我从没见过这样玩弄、摩擦着自己的秘所，发出淫荡喘息的加奈。",
-              "ja-JP": "　己の秘所をいじり、かすれるような喘ぎ声を発する加奈を、俺は知らない。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1340",
@@ -1683,8 +1460,8 @@
             "zhOffset": 5132,
             "jaOffset": 4928,
             "originalDisplayText": {
-              "zh-CN": "　走廊又发出了声音。",
-              "ja-JP": "　また廊下が鳴った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1365",
@@ -1703,8 +1480,8 @@
             "zhOffset": 5176,
             "jaOffset": 4965,
             "originalDisplayText": {
-              "zh-CN": "　我逃回了自己的房间。",
-              "ja-JP": "　俺は逃げるように自室に戻った。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-13c2",
@@ -1723,29 +1500,14 @@
             "zhOffset": 5270,
             "jaOffset": 5058,
             "originalDisplayText": {
-              "zh-CN": "　把头埋进床单中，努力阻隔住那仍旧从隔壁不断传来的加奈的声音。",
-              "ja-JP": "　そして頭からシーツをかぶり、まだ隣りから聞こえてくる加奈の声をシャットアウトしようと努めた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1445",
           "textLineIndex": {
             "ja-JP": 67
-          },
-          "cues": [
-            {
-              "cueId": "cue-ba99f563def1503c",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-72e2242eeb2a2d91",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KBG30D",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KBG30D.png",
-                "instructionIndex": 468,
-                "targetInstructionIndex": 1360
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-1445",
@@ -1758,8 +1520,8 @@
             "zhOffset": 5401,
             "jaOffset": 5189,
             "originalDisplayText": {
-              "zh-CN": "　敲门声。",
-              "ja-JP": "　ノックの音がした。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1483",
@@ -1778,8 +1540,8 @@
             "zhOffset": 5462,
             "jaOffset": 5251,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「……」",
-              "ja-JP": "隆　道：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-14c3",
@@ -1798,8 +1560,8 @@
             "zhOffset": 5529,
             "jaOffset": 5315,
             "originalDisplayText": {
-              "zh-CN": "　现在家里只有我和加奈两个人。",
-              "ja-JP": "　今、この家には、俺と加奈の二人しかいない。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1513",
@@ -1818,8 +1580,8 @@
             "zhOffset": 5610,
             "jaOffset": 5395,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「……」",
-              "ja-JP": "隆　道：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1565",
@@ -1838,8 +1600,8 @@
             "zhOffset": 5695,
             "jaOffset": 5477,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「……」",
-              "ja-JP": "隆　道：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-15b7",
@@ -1858,8 +1620,8 @@
             "zhOffset": 5780,
             "jaOffset": 5559,
             "originalDisplayText": {
-              "zh-CN": "　到底是什么事啊……加奈……",
-              "ja-JP": "　何の用事なんだ……加奈……。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1614",
@@ -1878,8 +1640,8 @@
             "zhOffset": 5877,
             "jaOffset": 5652,
             "originalDisplayText": {
-              "zh-CN": "　你……为什么……要做那种事。",
-              "ja-JP": "　どうして……あんなことを……するんだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1671",
@@ -1898,8 +1660,8 @@
             "zhOffset": 5976,
             "jaOffset": 5745,
             "originalDisplayText": {
-              "zh-CN": "　如果当初没去看就好了。不知道就好了。那样，我只要消去自己内心的愿望就好。",
-              "ja-JP": "　見なければよかった。知らなければ。そうすれば、俺は自分の願望を心の中で消し去ってみせたものを。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-16ca",
@@ -1918,8 +1680,8 @@
             "zhOffset": 6074,
             "jaOffset": 5834,
             "originalDisplayText": {
-              "zh-CN": "　为什么……你背叛了这一切啊，加奈。",
-              "ja-JP": "　どうして……裏切ったんだ、加奈。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1726",
@@ -1938,8 +1700,8 @@
             "zhOffset": 6179,
             "jaOffset": 5926,
             "originalDisplayText": {
-              "zh-CN": "　我知道加奈也和普通人一样有着对性的追求。",
-              "ja-JP": "　加奈が、人並に性に興味を持っていることは知っている。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1762",
@@ -1958,8 +1720,8 @@
             "zhOffset": 6245,
             "jaOffset": 5986,
             "originalDisplayText": {
-              "zh-CN": "　那种事我是能认可的。",
-              "ja-JP": "　そのことを俺は、認められる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-178b",
@@ -1978,8 +1740,8 @@
             "zhOffset": 6291,
             "jaOffset": 6027,
             "originalDisplayText": {
-              "zh-CN": "　甚至可以觉得高兴。",
-              "ja-JP": "　嬉しいとさえ思える。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-17b0",
@@ -1998,8 +1760,8 @@
             "zhOffset": 6335,
             "jaOffset": 6064,
             "originalDisplayText": {
-              "zh-CN": "　然而……却不是那样的。",
-              "ja-JP": "　しかし……それは間違いだった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-17dc",
@@ -2018,8 +1780,8 @@
             "zhOffset": 6383,
             "jaOffset": 6108,
             "originalDisplayText": {
-              "zh-CN": "　我在欺骗自己。",
-              "ja-JP": "　自分をだましていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1801",
@@ -2038,8 +1800,8 @@
             "zhOffset": 6423,
             "jaOffset": 6145,
             "originalDisplayText": {
-              "zh-CN": "　我欺骗了自己。",
-              "ja-JP": "　欺まんだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1820",
@@ -2058,8 +1820,8 @@
             "zhOffset": 6463,
             "jaOffset": 6176,
             "originalDisplayText": {
-              "zh-CN": "　我在向加奈本人索求着把她看做性对象的理由。",
-              "ja-JP": "　俺は……加奈を性的対象として見るための理由づけを……加奈本人に求めていたんだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-188e",
@@ -2078,8 +1840,8 @@
             "zhOffset": 6558,
             "jaOffset": 6286,
             "originalDisplayText": {
-              "zh-CN": "　只要加奈原意……就算是触碰禁忌我也毫不在意。",
-              "ja-JP": "　加奈が望めば……俺は禁忌を冒しても平気だ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-18c7",
@@ -2098,8 +1860,8 @@
             "zhOffset": 6628,
             "jaOffset": 6343,
             "originalDisplayText": {
-              "zh-CN": "　只要加奈希望……我就可以走上禁断的路。",
-              "ja-JP": "　加奈が望むなら……俺は禁断の道に踏み込んでも平気だ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1907",
@@ -2118,8 +1880,8 @@
             "zhOffset": 6692,
             "jaOffset": 6407,
             "originalDisplayText": {
-              "zh-CN": "　然而。",
-              "ja-JP": "　だって。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1924",
@@ -2138,8 +1900,8 @@
             "zhOffset": 6724,
             "jaOffset": 6436,
             "originalDisplayText": {
-              "zh-CN": "　加奈马上就要死了。",
-              "ja-JP": "　加奈はもうじき、死んでしまうのだから。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-196e",
@@ -2158,8 +1920,8 @@
             "zhOffset": 6795,
             "jaOffset": 6510,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「我真是个最差劲的卑鄙小人啊……」",
-              "ja-JP": "隆　道：「最低の卑怯者だ……俺……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-19c0",
@@ -2178,8 +1940,8 @@
             "zhOffset": 6888,
             "jaOffset": 6592,
             "originalDisplayText": {
-              "zh-CN": "　那作为我自欺欺人的原动力的愿望——",
-              "ja-JP": "　その欺まんの原動力となる願望は―――"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1a21",
@@ -2198,8 +1960,8 @@
             "zhOffset": 6993,
             "jaOffset": 6689,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「……」",
-              "ja-JP": "隆　道：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1a61",
@@ -2218,8 +1980,8 @@
             "zhOffset": 7060,
             "jaOffset": 6753,
             "originalDisplayText": {
-              "zh-CN": "　摇摇晃晃地站了起来。",
-              "ja-JP": "　のろのろと立ち上がる。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1a87",
@@ -2238,8 +2000,8 @@
             "zhOffset": 7106,
             "jaOffset": 6791,
             "originalDisplayText": {
-              "zh-CN": "　慢慢向门走去。",
-              "ja-JP": "　ゆっくりと扉に向かう。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1ac8",
@@ -2258,8 +2020,8 @@
             "zhOffset": 7173,
             "jaOffset": 6856,
             "originalDisplayText": {
-              "zh-CN": "　————回来吧，加奈。",
-              "ja-JP": "　―――戻ってくれ、加奈。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1b0e",
@@ -2278,8 +2040,8 @@
             "zhOffset": 7248,
             "jaOffset": 6926,
             "originalDisplayText": {
-              "zh-CN": "　边走边祈祷着。用最后的理性祈祷着。",
-              "ja-JP": "　歩きながら願う。最後の理性が願う。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1b5a",
@@ -2298,8 +2060,8 @@
             "zhOffset": 7335,
             "jaOffset": 7002,
             "originalDisplayText": {
-              "zh-CN": "　————现在回头，还来得及。",
-              "ja-JP": "　―――今ならまだ、引き返せるんだ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1ba5",
@@ -2318,8 +2080,8 @@
             "zhOffset": 7416,
             "jaOffset": 7077,
             "originalDisplayText": {
-              "zh-CN": "　来到门前。",
-              "ja-JP": "　ドアの前に立つ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1be4",
@@ -2338,8 +2100,8 @@
             "zhOffset": 7479,
             "jaOffset": 7140,
             "originalDisplayText": {
-              "zh-CN": "　————当门开启之时，你在那里的话……我……绝不会……",
-              "ja-JP": "　―――これを開けた時、そこにおまえがいたら……俺は……二度と……。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1c47",
@@ -2358,8 +2120,8 @@
             "zhOffset": 7586,
             "jaOffset": 7239,
             "originalDisplayText": {
-              "zh-CN": "　握住把手。",
-              "ja-JP": "　ノブを握り。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1c83",
@@ -2378,8 +2140,8 @@
             "zhOffset": 7649,
             "jaOffset": 7299,
             "originalDisplayText": {
-              "zh-CN": "　————无法再作为兄长了……",
-              "ja-JP": "　―――兄じゃいられなくなる……。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1ccd",
@@ -2398,8 +2160,8 @@
             "zhOffset": 7730,
             "jaOffset": 7373,
             "originalDisplayText": {
-              "zh-CN": "　转动。",
-              "ja-JP": "　回した。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1d18",
@@ -2418,8 +2180,8 @@
             "zhOffset": 7807,
             "jaOffset": 7448,
             "originalDisplayText": {
-              "zh-CN": "　走廊上一片黑暗。",
-              "ja-JP": "　廊下は暗闇だった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1d6b",
@@ -2438,8 +2200,8 @@
             "zhOffset": 7894,
             "jaOffset": 7531,
             "originalDisplayText": {
-              "zh-CN": "　那里——",
-              "ja-JP": "　そこに―――"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1dd8",
@@ -2458,8 +2220,8 @@
             "zhOffset": 8003,
             "jaOffset": 7640,
             "originalDisplayText": {
-              "zh-CN": "　站着全裸的加奈。",
-              "ja-JP": "　全裸の加奈が立っていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1e1d",
@@ -2479,19 +2241,6 @@
                 "instructionIndex": 722,
                 "targetInstructionIndex": 3583
               }
-            },
-            {
-              "cueId": "cue-fdb4b26ed5df6f89",
-              "kind": "image",
-              "timing": "scene",
-              "mediaId": "asset/a-e364330943ae64b5",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "KE041P2",
-                "playbackPath": "derived/images/kana/GGD.unpacked/KE041P2.png",
-                "instructionIndex": 724,
-                "targetInstructionIndex": 2635
-              }
             }
           ]
         },
@@ -2506,8 +2255,8 @@
             "zhOffset": 8072,
             "jaOffset": 7709,
             "originalDisplayText": {
-              "zh-CN": "隆　道：「加奈……」",
-              "ja-JP": "隆　道：「加奈……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1e61",
@@ -2526,8 +2275,8 @@
             "zhOffset": 8143,
             "jaOffset": 7777,
             "originalDisplayText": {
-              "zh-CN": "　我的理性被一片黑暗笼罩。",
-              "ja-JP": "　俺の理性は一気に、どす黒い何かによって塗りつぶされていった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1ebb",
@@ -2546,28 +2295,14 @@
             "zhOffset": 8220,
             "jaOffset": 7867,
             "originalDisplayText": {
-              "zh-CN": "加　奈：「……」",
-              "ja-JP": "加　奈：「……」"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1f04",
           "textLineIndex": {
             "ja-JP": 106
-          },
-          "cues": [
-            {
-              "cueId": "cue-56077774d62f08a6",
-              "kind": "voice",
-              "timing": "utterance",
-              "mediaId": "asset/a-c2172c4ce0543ff6",
-              "resolverId": "research-media-v1",
-              "raw": {
-                "sourceKey": "Kan6063",
-                "playbackPath": "raw/kana/VOICE.unpacked/KAN6063.OGG",
-                "instructionIndex": 759
-              }
-            }
-          ]
+          }
         },
         {
           "eventId": "ikura-1f04",
@@ -2580,8 +2315,8 @@
             "zhOffset": 8296,
             "jaOffset": 7940,
             "originalDisplayText": {
-              "zh-CN": "　遮住胸部和股间，加奈微微低着头站在那里。",
-              "ja-JP": "　胸元と股間を隠し、加奈は少し顔をそむけて立つ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1f41",
@@ -2600,8 +2335,8 @@
             "zhOffset": 8362,
             "jaOffset": 8001,
             "originalDisplayText": {
-              "zh-CN": "　仿佛米洛的维纳斯一般。然而，从挡住股间的手的内侧，却有透明的液体沿着大腿流下。",
-              "ja-JP": "　ミロのヴィーナスのような格好をしながら、それでも隠した股間の手の内側からは、透明な液が内腿をつたって垂れていた。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1faa",
@@ -2620,8 +2355,8 @@
             "zhOffset": 8466,
             "jaOffset": 8106,
             "originalDisplayText": {
-              "zh-CN": "　或许是余兴未消吧，加奈的身体有点微微的发烧。",
-              "ja-JP": "　興奮しているのか、全身がうっすらと上気しているのがわかった。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-1fea",
@@ -2640,8 +2375,8 @@
             "zhOffset": 8536,
             "jaOffset": 8170,
             "originalDisplayText": {
-              "zh-CN": "　黑暗中的雪白肌肤此刻无比显眼。",
-              "ja-JP": "　暗闇で加奈の白い肌は、この上なく目立つ。"
+              "zh-CN": "[R18-LOCKED]",
+              "ja-JP": "[R18-LOCKED]"
             }
           },
           "nextEventId": "ikura-2020",
@@ -4391,29 +4126,15 @@
                 "zhOffset": 1536,
                 "jaOffset": 1442,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……嗯……」",
-                  "ja-JP": "加　奈：「…………ん…………」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-5f8",
               "textLineIndex": {
                 "ja-JP": 20,
                 "zh-CN": 20
-              },
-              "cues": [
-                {
-                  "cueId": "cue-1798e79795c5e96a",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-2755c18273e3c310",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6050",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6050.OGG",
-                    "instructionIndex": 142
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-5f8",
@@ -4426,8 +4147,8 @@
                 "zhOffset": 1618,
                 "jaOffset": 1528,
                 "originalDisplayText": {
-                  "zh-CN": "　是加奈的声音吧。",
-                  "ja-JP": "　加奈の声だろうか。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-638",
@@ -4447,29 +4168,15 @@
                 "zhOffset": 1687,
                 "jaOffset": 1592,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「…………啊嗯…………」",
-                  "ja-JP": "加　奈：「……………………ぅん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-694",
               "textLineIndex": {
                 "ja-JP": 22,
                 "zh-CN": 22
-              },
-              "cues": [
-                {
-                  "cueId": "cue-1308b36f9cb99f86",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-654a848ebf704e7f",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6051",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6051.OGG",
-                    "instructionIndex": 158
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-694",
@@ -4482,8 +4189,8 @@
                 "zhOffset": 1779,
                 "jaOffset": 1684,
                 "originalDisplayText": {
-                  "zh-CN": "　在干什么呢。",
-                  "ja-JP": "　何をしているんだろう。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-6d4",
@@ -4503,29 +4210,15 @@
                 "zhOffset": 1844,
                 "jaOffset": 1748,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……啊…………」",
-                  "ja-JP": "加　奈：「……ふ………………」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-72a",
               "textLineIndex": {
                 "ja-JP": 24,
                 "zh-CN": 24
-              },
-              "cues": [
-                {
-                  "cueId": "cue-f0c98069308ace65",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-6a5a149c36d5e44a",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6052",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6052.OGG",
-                    "instructionIndex": 174
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-72a",
@@ -4538,8 +4231,8 @@
                 "zhOffset": 1930,
                 "jaOffset": 1834,
                 "originalDisplayText": {
-                  "zh-CN": "　…………",
-                  "ja-JP": "　………………。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-76b",
@@ -4559,29 +4252,15 @@
                 "zhOffset": 1991,
                 "jaOffset": 1899,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「…………嗯……啊……」",
-                  "ja-JP": "加　奈：「……………ん……く………」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-804",
               "textLineIndex": {
                 "ja-JP": 26,
                 "zh-CN": 26
-              },
-              "cues": [
-                {
-                  "cueId": "cue-df4ab6d0becc0720",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-ab56c592f664c4c9",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6053",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6053.OGG",
-                    "instructionIndex": 190
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-804",
@@ -4594,30 +4273,15 @@
                 "zhOffset": 2145,
                 "jaOffset": 2052,
                 "originalDisplayText": {
-                  "zh-CN": "　那家伙……在干什么！？",
-                  "ja-JP": "　あいつ……何やってんだ！？"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-82d",
               "textLineIndex": {
                 "ja-JP": 27,
                 "zh-CN": 27
-              },
-              "cues": [
-                {
-                  "cueId": "cue-c79c7591ad8741ea",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-72e2242eeb2a2d91",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KBG30D",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KBG30D.png",
-                    "instructionIndex": 196,
-                    "targetInstructionIndex": 1360
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-82d",
@@ -4630,8 +4294,8 @@
                 "zhOffset": 2193,
                 "jaOffset": 2093,
                 "originalDisplayText": {
-                  "zh-CN": "　那种声音……难道说！",
-                  "ja-JP": "　あの声……まさか！"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-852",
@@ -4651,8 +4315,8 @@
                 "zhOffset": 2239,
                 "jaOffset": 2130,
                 "originalDisplayText": {
-                  "zh-CN": "　我轻轻地下了床。",
-                  "ja-JP": "　俺はそっとベッドを降りた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-8a9",
@@ -4672,8 +4336,8 @@
                 "zhOffset": 2326,
                 "jaOffset": 2217,
                 "originalDisplayText": {
-                  "zh-CN": "　弹簧床轻轻地发出声响。",
-                  "ja-JP": "　スプリングがきしんでわずかに音を立てた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-8dc",
@@ -4693,8 +4357,8 @@
                 "zhOffset": 2374,
                 "jaOffset": 2268,
                 "originalDisplayText": {
-                  "zh-CN": "　轻轻地，轻轻地……踮着脚尖穿过自己的房间。",
-                  "ja-JP": "　そっと、そっと……抜き足差し足で自室を横切る。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-960",
@@ -4714,30 +4378,15 @@
                 "zhOffset": 2513,
                 "jaOffset": 2400,
                 "originalDisplayText": {
-                  "zh-CN": "　来到走廊。",
-                  "ja-JP": "　廊下に。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-99a",
               "textLineIndex": {
                 "ja-JP": 32,
                 "zh-CN": 32
-              },
-              "cues": [
-                {
-                  "cueId": "cue-e6fb8636304e61e4",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-dc9cf3ab554a56ab",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "BLACK",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/BLACK.png",
-                    "instructionIndex": 231,
-                    "targetInstructionIndex": 1201
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-99a",
@@ -4750,8 +4399,8 @@
                 "zhOffset": 2576,
                 "jaOffset": 2458,
                 "originalDisplayText": {
-                  "zh-CN": "　加奈的房间就在旁边。",
-                  "ja-JP": "　加奈の部屋はすぐ隣にある。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-9c5",
@@ -4771,8 +4420,8 @@
                 "zhOffset": 2622,
                 "jaOffset": 2501,
                 "originalDisplayText": {
-                  "zh-CN": "　门开了一条缝，露出一丝灯光。",
-                  "ja-JP": "　ドアがわずかに開いて、光が漏れていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-9f5",
@@ -4792,8 +4441,8 @@
                 "zhOffset": 2676,
                 "jaOffset": 2549,
                 "originalDisplayText": {
-                  "zh-CN": "　我小心不发出声响地从那条缝隙窥视里面。",
-                  "ja-JP": "　俺は音を立てないよう細心の注意を払いながら、そっとその隙間をのぞいた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-a86",
@@ -4813,8 +4462,8 @@
                 "zhOffset": 2815,
                 "jaOffset": 2694,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「嗯……啊……啊……」",
-                  "ja-JP": "加　奈：「ん……ふぅ……ぁ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-add",
@@ -4823,18 +4472,6 @@
                 "zh-CN": 36
               },
               "cues": [
-                {
-                  "cueId": "cue-22bf912b5ec2e389",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-5aa0549331a1de74",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6054",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6054.OGG",
-                    "instructionIndex": 271
-                  }
-                },
                 {
                   "cueId": "cue-edfaa12e6ff3e03e",
                   "kind": "bgm",
@@ -4846,19 +4483,6 @@
                     "playbackPath": "raw/kana/WMSC.unpacked/TK15.OGG",
                     "instructionIndex": 258,
                     "targetInstructionIndex": 3603
-                  }
-                },
-                {
-                  "cueId": "cue-19bcf7b5e62e8350",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-f32e4f4d68824e45",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE032",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE032.png",
-                    "instructionIndex": 260,
-                    "targetInstructionIndex": 2540
                   }
                 }
               ]
@@ -4874,8 +4498,8 @@
                 "zhOffset": 2905,
                 "jaOffset": 2781,
                 "originalDisplayText": {
-                  "zh-CN": "　白色的物体在床上蠕动着。",
-                  "ja-JP": "　ベッドの上で、白いものが蠢いていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-b0d",
@@ -4895,8 +4519,8 @@
                 "zhOffset": 2955,
                 "jaOffset": 2829,
                 "originalDisplayText": {
-                  "zh-CN": "　是加奈。",
-                  "ja-JP": "　加奈だ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-b2c",
@@ -4916,8 +4540,8 @@
                 "zhOffset": 2989,
                 "jaOffset": 2860,
                 "originalDisplayText": {
-                  "zh-CN": "　加奈在以平常觉东无法想象的淫荡动作扭动着。",
-                  "ja-JP": "　だが、普段の加奈からは想像もつかないほど、淫靡で妖しい動きをしていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-b72",
@@ -4937,8 +4561,8 @@
                 "zhOffset": 3057,
                 "jaOffset": 2930,
                 "originalDisplayText": {
-                  "zh-CN": "　全裸地躺在床上，右手指尖埋入大腿的根部。",
-                  "ja-JP": "　ベッドの上に全裸で横たわり、右手の指先を脚の付け根に潜りこませている。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-bd7",
@@ -4958,29 +4582,15 @@
                 "zhOffset": 3150,
                 "jaOffset": 3031,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……哈……哈……嗯，啊……」",
-                  "ja-JP": "加　奈：「……はぁ……はぁ……ん、く……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-c35",
               "textLineIndex": {
                 "ja-JP": 41,
                 "zh-CN": 41
-              },
-              "cues": [
-                {
-                  "cueId": "cue-2087c036daf2dbb5",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-f05b058c6530edf3",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6055",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6055.OGG",
-                    "instructionIndex": 296
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-c35",
@@ -4993,8 +4603,8 @@
                 "zhOffset": 3248,
                 "jaOffset": 3125,
                 "originalDisplayText": {
-                  "zh-CN": "　有节奏地上下动着手指，有时还会做出旋转着插入深处的动作。",
-                  "ja-JP": "　そしてリズミカルに指先を上下させ、時折、独特のひねりをつけて奥に差し込むような動作をする。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-ca6",
@@ -5014,29 +4624,15 @@
                 "zhOffset": 3357,
                 "jaOffset": 3238,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……嗯……嗯」",
-                  "ja-JP": "加　奈：「……うふぅ……ん」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-cf8",
               "textLineIndex": {
                 "ja-JP": 43,
                 "zh-CN": 43
-              },
-              "cues": [
-                {
-                  "cueId": "cue-8428c732be64776f",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-f1edf8ba2f78feae",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6056",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6056.OGG",
-                    "instructionIndex": 312
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-cf8",
@@ -5049,8 +4645,8 @@
                 "zhOffset": 3441,
                 "jaOffset": 3320,
                 "originalDisplayText": {
-                  "zh-CN": "　咬住床单克制自己不要发出声音，后背一震一震地颤抖着。",
-                  "ja-JP": "　口にはシーツをくわえて声を殺し、背筋をピクピクと波打たせた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-d39",
@@ -5070,8 +4666,8 @@
                 "zhOffset": 3519,
                 "jaOffset": 3385,
                 "originalDisplayText": {
-                  "zh-CN": "　自己玩弄着自己，肌肤染成一片红色。",
-                  "ja-JP": "　自分で自分を虐め、白い肌を朱に染める。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-d6e",
@@ -5091,8 +4687,8 @@
                 "zhOffset": 3579,
                 "jaOffset": 3438,
                 "originalDisplayText": {
-                  "zh-CN": "　仿佛是手指无视主人的命令自己在动一样。然而，那是不可能的。",
-                  "ja-JP": "　まるで、主の命令を無視した手が勝手に動き、加奈を弄んでいるかのように思えた。だが、そんなことがあるはずはない。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-de6",
@@ -5112,8 +4708,8 @@
                 "zhOffset": 3690,
                 "jaOffset": 3558,
                 "originalDisplayText": {
-                  "zh-CN": "　加奈……在自慰。",
-                  "ja-JP": "　加奈は……自慰をしているのだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-e2f",
@@ -5133,29 +4729,15 @@
                 "zhOffset": 3759,
                 "jaOffset": 3631,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……嗯……嗯啊……嗯，啊……哥……哥……」",
-                  "ja-JP": "加　奈：「……ん……んぁ…く、ん……おに……いちゃん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-e7c",
               "textLineIndex": {
                 "ja-JP": 48,
                 "zh-CN": 48
-              },
-              "cues": [
-                {
-                  "cueId": "cue-7688e8cfd3ec61bd",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-ddf759ae7adb4bcd",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6057",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6057.OGG",
-                    "instructionIndex": 342
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-e7c",
@@ -5168,8 +4750,8 @@
                 "zhOffset": 3844,
                 "jaOffset": 3708,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「……！？」",
-                  "ja-JP": "隆　道：「……っ！？」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-ea4",
@@ -5189,29 +4771,15 @@
                 "zhOffset": 3888,
                 "jaOffset": 3748,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「啊嗯！」",
-                  "ja-JP": "加　奈：「んんーっ！」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-eef",
               "textLineIndex": {
                 "ja-JP": 50,
                 "zh-CN": 50
-              },
-              "cues": [
-                {
-                  "cueId": "cue-1ac807186a5eef2a",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-ac77ec63c5f33128",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6058",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6058.OGG",
-                    "instructionIndex": 348
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-eef",
@@ -5224,8 +4792,8 @@
                 "zhOffset": 3966,
                 "jaOffset": 3823,
                 "originalDisplayText": {
-                  "zh-CN": "　加奈弓起的背在床上形成一座桥形。",
-                  "ja-JP": "　背筋がベッドとの間に、弓なりにアーチを作った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-f2a",
@@ -5245,8 +4813,8 @@
                 "zhOffset": 4024,
                 "jaOffset": 3882,
                 "originalDisplayText": {
-                  "zh-CN": "　我后退了一步，大脑嗡嗡作响。",
-                  "ja-JP": "　俺はよろりと一歩下がった。頭が鳴った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-f77",
@@ -5266,8 +4834,8 @@
                 "zhOffset": 4105,
                 "jaOffset": 3959,
                 "originalDisplayText": {
-                  "zh-CN": "——加奈刚才叫了谁？",
-                  "ja-JP": "―――加奈は今、誰を呼んだ？"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-fc0",
@@ -5287,29 +4855,15 @@
                 "zhOffset": 4176,
                 "jaOffset": 4032,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：『哥……哥……』",
-                  "ja-JP": "加　奈：『おに……いちゃん……』"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1027",
               "textLineIndex": {
                 "ja-JP": 54,
                 "zh-CN": 54
-              },
-              "cues": [
-                {
-                  "cueId": "cue-2076221124d4c3f5",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-4232ad5cf9825bd7",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6059",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6059.OGG",
-                    "instructionIndex": 375
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-1027",
@@ -5322,8 +4876,8 @@
                 "zhOffset": 4278,
                 "jaOffset": 4135,
                 "originalDisplayText": {
-                  "zh-CN": "　负载着体重的节奏传到了走廊上。",
-                  "ja-JP": "　体重をかけた拍子に、廊下が鳴ってしまった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1077",
@@ -5343,29 +4897,15 @@
                 "zhOffset": 4361,
                 "jaOffset": 4215,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……」",
-                  "ja-JP": "加　奈：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-10c0",
               "textLineIndex": {
                 "ja-JP": 56,
                 "zh-CN": 56
-              },
-              "cues": [
-                {
-                  "cueId": "cue-f684e89ef2125249",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-80f6191d3f0caf1b",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6060",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6060.OGG",
-                    "instructionIndex": 393
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-10c0",
@@ -5378,8 +4918,8 @@
                 "zhOffset": 4437,
                 "jaOffset": 4288,
                 "originalDisplayText": {
-                  "zh-CN": "　加奈的手一瞬间停止了。",
-                  "ja-JP": "　加奈の手が、一瞬、止まる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-10ec",
@@ -5399,8 +4939,8 @@
                 "zhOffset": 4485,
                 "jaOffset": 4332,
                 "originalDisplayText": {
-                  "zh-CN": "　被她发现了？",
-                  "ja-JP": "　気づかれたのだろうか？"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-112c",
@@ -5420,8 +4960,8 @@
                 "zhOffset": 4550,
                 "jaOffset": 4396,
                 "originalDisplayText": {
-                  "zh-CN": "　………………",
-                  "ja-JP": "　……………………。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1171",
@@ -5441,8 +4981,8 @@
                 "zhOffset": 4615,
                 "jaOffset": 4465,
                 "originalDisplayText": {
-                  "zh-CN": "　屏住呼吸，一动不动。",
-                  "ja-JP": "　息を殺して、動きと呼吸を止めた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-11bb",
@@ -5462,29 +5002,15 @@
                 "zhOffset": 4688,
                 "jaOffset": 4539,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「………………嗯嗯……啊……」",
-                  "ja-JP": "加　奈：「………………んん……あふ……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1218",
               "textLineIndex": {
                 "ja-JP": 61,
                 "zh-CN": 61
-              },
-              "cues": [
-                {
-                  "cueId": "cue-ebbfd4991f9c7e39",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-808f89331ea59bdc",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6061",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6061.OGG",
-                    "instructionIndex": 428
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-1218",
@@ -5497,8 +5023,8 @@
                 "zhOffset": 4786,
                 "jaOffset": 4632,
                 "originalDisplayText": {
-                  "zh-CN": "　又继续了起来。可能她自己也没有察觉到，声音已经比刚才更大了。",
-                  "ja-JP": "　行為を再開する。心なしか、さっきより声が大きい。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-126b",
@@ -5518,29 +5044,15 @@
                 "zhOffset": 4899,
                 "jaOffset": 4715,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「啊啊啊……嗯……哈啊……嗯嗯……」",
-                  "ja-JP": "加　奈：「うぅぅ……ん……は、ぁん……ん、ん……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-12ce",
               "textLineIndex": {
                 "ja-JP": 63,
                 "zh-CN": 63
-              },
-              "cues": [
-                {
-                  "cueId": "cue-a9a765ced81138f2",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-c34f6d41c8b588f5",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6062",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6062.OGG",
-                    "instructionIndex": 444
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-12ce",
@@ -5553,8 +5065,8 @@
                 "zhOffset": 5003,
                 "jaOffset": 4814,
                 "originalDisplayText": {
-                  "zh-CN": "　我从没见过这样玩弄、摩擦着自己的秘所，发出淫荡喘息的加奈。",
-                  "ja-JP": "　己の秘所をいじり、かすれるような喘ぎ声を発する加奈を、俺は知らない。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1340",
@@ -5574,8 +5086,8 @@
                 "zhOffset": 5132,
                 "jaOffset": 4928,
                 "originalDisplayText": {
-                  "zh-CN": "　走廊又发出了声音。",
-                  "ja-JP": "　また廊下が鳴った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1365",
@@ -5595,8 +5107,8 @@
                 "zhOffset": 5176,
                 "jaOffset": 4965,
                 "originalDisplayText": {
-                  "zh-CN": "　我逃回了自己的房间。",
-                  "ja-JP": "　俺は逃げるように自室に戻った。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-13c2",
@@ -5616,30 +5128,15 @@
                 "zhOffset": 5270,
                 "jaOffset": 5058,
                 "originalDisplayText": {
-                  "zh-CN": "　把头埋进床单中，努力阻隔住那仍旧从隔壁不断传来的加奈的声音。",
-                  "ja-JP": "　そして頭からシーツをかぶり、まだ隣りから聞こえてくる加奈の声をシャットアウトしようと努めた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1445",
               "textLineIndex": {
                 "ja-JP": 67,
                 "zh-CN": 67
-              },
-              "cues": [
-                {
-                  "cueId": "cue-ba99f563def1503c",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-72e2242eeb2a2d91",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KBG30D",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KBG30D.png",
-                    "instructionIndex": 468,
-                    "targetInstructionIndex": 1360
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-1445",
@@ -5652,8 +5149,8 @@
                 "zhOffset": 5401,
                 "jaOffset": 5189,
                 "originalDisplayText": {
-                  "zh-CN": "　敲门声。",
-                  "ja-JP": "　ノックの音がした。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1483",
@@ -5673,8 +5170,8 @@
                 "zhOffset": 5462,
                 "jaOffset": 5251,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「……」",
-                  "ja-JP": "隆　道：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-14c3",
@@ -5694,8 +5191,8 @@
                 "zhOffset": 5529,
                 "jaOffset": 5315,
                 "originalDisplayText": {
-                  "zh-CN": "　现在家里只有我和加奈两个人。",
-                  "ja-JP": "　今、この家には、俺と加奈の二人しかいない。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1513",
@@ -5715,8 +5212,8 @@
                 "zhOffset": 5610,
                 "jaOffset": 5395,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「……」",
-                  "ja-JP": "隆　道：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1565",
@@ -5736,8 +5233,8 @@
                 "zhOffset": 5695,
                 "jaOffset": 5477,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「……」",
-                  "ja-JP": "隆　道：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-15b7",
@@ -5757,8 +5254,8 @@
                 "zhOffset": 5780,
                 "jaOffset": 5559,
                 "originalDisplayText": {
-                  "zh-CN": "　到底是什么事啊……加奈……",
-                  "ja-JP": "　何の用事なんだ……加奈……。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1614",
@@ -5778,8 +5275,8 @@
                 "zhOffset": 5877,
                 "jaOffset": 5652,
                 "originalDisplayText": {
-                  "zh-CN": "　你……为什么……要做那种事。",
-                  "ja-JP": "　どうして……あんなことを……するんだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1671",
@@ -5799,8 +5296,8 @@
                 "zhOffset": 5976,
                 "jaOffset": 5745,
                 "originalDisplayText": {
-                  "zh-CN": "　如果当初没去看就好了。不知道就好了。那样，我只要消去自己内心的愿望就好。",
-                  "ja-JP": "　見なければよかった。知らなければ。そうすれば、俺は自分の願望を心の中で消し去ってみせたものを。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-16ca",
@@ -5820,8 +5317,8 @@
                 "zhOffset": 6074,
                 "jaOffset": 5834,
                 "originalDisplayText": {
-                  "zh-CN": "　为什么……你背叛了这一切啊，加奈。",
-                  "ja-JP": "　どうして……裏切ったんだ、加奈。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1726",
@@ -5841,8 +5338,8 @@
                 "zhOffset": 6179,
                 "jaOffset": 5926,
                 "originalDisplayText": {
-                  "zh-CN": "　我知道加奈也和普通人一样有着对性的追求。",
-                  "ja-JP": "　加奈が、人並に性に興味を持っていることは知っている。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1762",
@@ -5862,8 +5359,8 @@
                 "zhOffset": 6245,
                 "jaOffset": 5986,
                 "originalDisplayText": {
-                  "zh-CN": "　那种事我是能认可的。",
-                  "ja-JP": "　そのことを俺は、認められる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-178b",
@@ -5883,8 +5380,8 @@
                 "zhOffset": 6291,
                 "jaOffset": 6027,
                 "originalDisplayText": {
-                  "zh-CN": "　甚至可以觉得高兴。",
-                  "ja-JP": "　嬉しいとさえ思える。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-17b0",
@@ -5904,8 +5401,8 @@
                 "zhOffset": 6335,
                 "jaOffset": 6064,
                 "originalDisplayText": {
-                  "zh-CN": "　然而……却不是那样的。",
-                  "ja-JP": "　しかし……それは間違いだった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-17dc",
@@ -5925,8 +5422,8 @@
                 "zhOffset": 6383,
                 "jaOffset": 6108,
                 "originalDisplayText": {
-                  "zh-CN": "　我在欺骗自己。",
-                  "ja-JP": "　自分をだましていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1801",
@@ -5946,8 +5443,8 @@
                 "zhOffset": 6423,
                 "jaOffset": 6145,
                 "originalDisplayText": {
-                  "zh-CN": "　我欺骗了自己。",
-                  "ja-JP": "　欺まんだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1820",
@@ -5967,8 +5464,8 @@
                 "zhOffset": 6463,
                 "jaOffset": 6176,
                 "originalDisplayText": {
-                  "zh-CN": "　我在向加奈本人索求着把她看做性对象的理由。",
-                  "ja-JP": "　俺は……加奈を性的対象として見るための理由づけを……加奈本人に求めていたんだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-188e",
@@ -5988,8 +5485,8 @@
                 "zhOffset": 6558,
                 "jaOffset": 6286,
                 "originalDisplayText": {
-                  "zh-CN": "　只要加奈原意……就算是触碰禁忌我也毫不在意。",
-                  "ja-JP": "　加奈が望めば……俺は禁忌を冒しても平気だ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-18c7",
@@ -6009,8 +5506,8 @@
                 "zhOffset": 6628,
                 "jaOffset": 6343,
                 "originalDisplayText": {
-                  "zh-CN": "　只要加奈希望……我就可以走上禁断的路。",
-                  "ja-JP": "　加奈が望むなら……俺は禁断の道に踏み込んでも平気だ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1907",
@@ -6030,8 +5527,8 @@
                 "zhOffset": 6692,
                 "jaOffset": 6407,
                 "originalDisplayText": {
-                  "zh-CN": "　然而。",
-                  "ja-JP": "　だって。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1924",
@@ -6051,8 +5548,8 @@
                 "zhOffset": 6724,
                 "jaOffset": 6436,
                 "originalDisplayText": {
-                  "zh-CN": "　加奈马上就要死了。",
-                  "ja-JP": "　加奈はもうじき、死んでしまうのだから。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-196e",
@@ -6072,8 +5569,8 @@
                 "zhOffset": 6795,
                 "jaOffset": 6510,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「我真是个最差劲的卑鄙小人啊……」",
-                  "ja-JP": "隆　道：「最低の卑怯者だ……俺……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-19c0",
@@ -6093,8 +5590,8 @@
                 "zhOffset": 6888,
                 "jaOffset": 6592,
                 "originalDisplayText": {
-                  "zh-CN": "　那作为我自欺欺人的原动力的愿望——",
-                  "ja-JP": "　その欺まんの原動力となる願望は―――"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1a21",
@@ -6114,8 +5611,8 @@
                 "zhOffset": 6993,
                 "jaOffset": 6689,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「……」",
-                  "ja-JP": "隆　道：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1a61",
@@ -6135,8 +5632,8 @@
                 "zhOffset": 7060,
                 "jaOffset": 6753,
                 "originalDisplayText": {
-                  "zh-CN": "　摇摇晃晃地站了起来。",
-                  "ja-JP": "　のろのろと立ち上がる。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1a87",
@@ -6156,8 +5653,8 @@
                 "zhOffset": 7106,
                 "jaOffset": 6791,
                 "originalDisplayText": {
-                  "zh-CN": "　慢慢向门走去。",
-                  "ja-JP": "　ゆっくりと扉に向かう。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1ac8",
@@ -6177,8 +5674,8 @@
                 "zhOffset": 7173,
                 "jaOffset": 6856,
                 "originalDisplayText": {
-                  "zh-CN": "　————回来吧，加奈。",
-                  "ja-JP": "　―――戻ってくれ、加奈。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1b0e",
@@ -6198,8 +5695,8 @@
                 "zhOffset": 7248,
                 "jaOffset": 6926,
                 "originalDisplayText": {
-                  "zh-CN": "　边走边祈祷着。用最后的理性祈祷着。",
-                  "ja-JP": "　歩きながら願う。最後の理性が願う。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1b5a",
@@ -6219,8 +5716,8 @@
                 "zhOffset": 7335,
                 "jaOffset": 7002,
                 "originalDisplayText": {
-                  "zh-CN": "　————现在回头，还来得及。",
-                  "ja-JP": "　―――今ならまだ、引き返せるんだ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1ba5",
@@ -6240,8 +5737,8 @@
                 "zhOffset": 7416,
                 "jaOffset": 7077,
                 "originalDisplayText": {
-                  "zh-CN": "　来到门前。",
-                  "ja-JP": "　ドアの前に立つ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1be4",
@@ -6261,8 +5758,8 @@
                 "zhOffset": 7479,
                 "jaOffset": 7140,
                 "originalDisplayText": {
-                  "zh-CN": "　————当门开启之时，你在那里的话……我……绝不会……",
-                  "ja-JP": "　―――これを開けた時、そこにおまえがいたら……俺は……二度と……。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1c47",
@@ -6282,8 +5779,8 @@
                 "zhOffset": 7586,
                 "jaOffset": 7239,
                 "originalDisplayText": {
-                  "zh-CN": "　握住把手。",
-                  "ja-JP": "　ノブを握り。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1c83",
@@ -6303,8 +5800,8 @@
                 "zhOffset": 7649,
                 "jaOffset": 7299,
                 "originalDisplayText": {
-                  "zh-CN": "　————无法再作为兄长了……",
-                  "ja-JP": "　―――兄じゃいられなくなる……。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1ccd",
@@ -6324,8 +5821,8 @@
                 "zhOffset": 7730,
                 "jaOffset": 7373,
                 "originalDisplayText": {
-                  "zh-CN": "　转动。",
-                  "ja-JP": "　回した。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1d18",
@@ -6345,8 +5842,8 @@
                 "zhOffset": 7807,
                 "jaOffset": 7448,
                 "originalDisplayText": {
-                  "zh-CN": "　走廊上一片黑暗。",
-                  "ja-JP": "　廊下は暗闇だった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1d6b",
@@ -6366,8 +5863,8 @@
                 "zhOffset": 7894,
                 "jaOffset": 7531,
                 "originalDisplayText": {
-                  "zh-CN": "　那里——",
-                  "ja-JP": "　そこに―――"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1dd8",
@@ -6387,8 +5884,8 @@
                 "zhOffset": 8003,
                 "jaOffset": 7640,
                 "originalDisplayText": {
-                  "zh-CN": "　站着全裸的加奈。",
-                  "ja-JP": "　全裸の加奈が立っていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1e1d",
@@ -6409,19 +5906,6 @@
                     "instructionIndex": 722,
                     "targetInstructionIndex": 3583
                   }
-                },
-                {
-                  "cueId": "cue-fdb4b26ed5df6f89",
-                  "kind": "image",
-                  "timing": "scene",
-                  "mediaId": "asset/a-e364330943ae64b5",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "KE041P2",
-                    "playbackPath": "derived/images/kana/GGD.unpacked/KE041P2.png",
-                    "instructionIndex": 724,
-                    "targetInstructionIndex": 2635
-                  }
                 }
               ]
             },
@@ -6436,8 +5920,8 @@
                 "zhOffset": 8072,
                 "jaOffset": 7709,
                 "originalDisplayText": {
-                  "zh-CN": "隆　道：「加奈……」",
-                  "ja-JP": "隆　道：「加奈……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1e61",
@@ -6457,8 +5941,8 @@
                 "zhOffset": 8143,
                 "jaOffset": 7777,
                 "originalDisplayText": {
-                  "zh-CN": "　我的理性被一片黑暗笼罩。",
-                  "ja-JP": "　俺の理性は一気に、どす黒い何かによって塗りつぶされていった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1ebb",
@@ -6478,29 +5962,15 @@
                 "zhOffset": 8220,
                 "jaOffset": 7867,
                 "originalDisplayText": {
-                  "zh-CN": "加　奈：「……」",
-                  "ja-JP": "加　奈：「……」"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1f04",
               "textLineIndex": {
                 "ja-JP": 106,
                 "zh-CN": 106
-              },
-              "cues": [
-                {
-                  "cueId": "cue-56077774d62f08a6",
-                  "kind": "voice",
-                  "timing": "utterance",
-                  "mediaId": "asset/a-c2172c4ce0543ff6",
-                  "resolverId": "research-media-v1",
-                  "raw": {
-                    "sourceKey": "Kan6063",
-                    "playbackPath": "raw/kana/VOICE.unpacked/KAN6063.OGG",
-                    "instructionIndex": 759
-                  }
-                }
-              ]
+              }
             },
             {
               "eventId": "ikura-1f04",
@@ -6513,8 +5983,8 @@
                 "zhOffset": 8296,
                 "jaOffset": 7940,
                 "originalDisplayText": {
-                  "zh-CN": "　遮住胸部和股间，加奈微微低着头站在那里。",
-                  "ja-JP": "　胸元と股間を隠し、加奈は少し顔をそむけて立つ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1f41",
@@ -6534,8 +6004,8 @@
                 "zhOffset": 8362,
                 "jaOffset": 8001,
                 "originalDisplayText": {
-                  "zh-CN": "　仿佛米洛的维纳斯一般。然而，从挡住股间的手的内侧，却有透明的液体沿着大腿流下。",
-                  "ja-JP": "　ミロのヴィーナスのような格好をしながら、それでも隠した股間の手の内側からは、透明な液が内腿をつたって垂れていた。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1faa",
@@ -6555,8 +6025,8 @@
                 "zhOffset": 8466,
                 "jaOffset": 8106,
                 "originalDisplayText": {
-                  "zh-CN": "　或许是余兴未消吧，加奈的身体有点微微的发烧。",
-                  "ja-JP": "　興奮しているのか、全身がうっすらと上気しているのがわかった。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-1fea",
@@ -6576,8 +6046,8 @@
                 "zhOffset": 8536,
                 "jaOffset": 8170,
                 "originalDisplayText": {
-                  "zh-CN": "　黑暗中的雪白肌肤此刻无比显眼。",
-                  "ja-JP": "　暗闇で加奈の白い肌は、この上なく目立つ。"
+                  "zh-CN": "[R18-LOCKED]",
+                  "ja-JP": "[R18-LOCKED]"
                 }
               },
               "nextEventId": "ikura-2020",
@@ -7858,90 +7328,6 @@
   ],
   "media": [
     {
-      "mediaId": "asset/a-2755c18273e3c310",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6050.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-654a848ebf704e7f",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6051.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-6a5a149c36d5e44a",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6052.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-ab56c592f664c4c9",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6053.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-5aa0549331a1de74",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6054.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-f05b058c6530edf3",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6055.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-f1edf8ba2f78feae",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6056.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-ddf759ae7adb4bcd",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6057.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-ac77ec63c5f33128",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6058.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-4232ad5cf9825bd7",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6059.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-80f6191d3f0caf1b",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6060.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-808f89331ea59bdc",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6061.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-c34f6d41c8b588f5",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6062.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-c2172c4ce0543ff6",
-      "role": "voice",
-      "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6063.OGG",
-      "mimeType": "audio/ogg"
-    },
-    {
       "mediaId": "asset/a-e0b6381efc4c3a47",
       "role": "voice",
       "url": "/corpus/archive/raw/kana/VOICE.unpacked/KAN6064.OGG",
@@ -8044,22 +7430,10 @@
       "mimeType": "audio/ogg"
     },
     {
-      "mediaId": "asset/a-f32e4f4d68824e45",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE032.png",
-      "mimeType": "image/png"
-    },
-    {
       "mediaId": "asset/a-c52e2fd49810a73a",
       "role": "bgm",
       "url": "/corpus/archive/raw/kana/WMSC.unpacked/TK11.OGG",
       "mimeType": "audio/ogg"
-    },
-    {
-      "mediaId": "asset/a-e364330943ae64b5",
-      "role": "image",
-      "url": "/corpus/archive/derived/images/kana/GGD.unpacked/KE041P2.png",
-      "mimeType": "image/png"
     },
     {
       "mediaId": "asset/a-8401fd76c9db2193",

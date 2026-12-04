@@ -4,6 +4,7 @@ import { BookOpen, Leaf, Moon, ScanLine, Sun } from 'lucide-react';
 
 import { isNightTheme, type Theme } from '@/app/providers';
 import FloatingWindow from '@/components/FloatingWindow';
+import { KanaR18KeySettingsSection } from '@/components/KanaR18LockCard';
 import ReaderFontSettings from '@/components/ReaderFontSettings';
 
 const THEME_OPTIONS = [
@@ -126,6 +127,7 @@ export default function SiteSettingsWindow({
       )}
 
       <ReaderFontSettings theme={theme} isExedra={isExedra} />
+      <KanaR18KeySettingsSection theme={theme} idPrefix="kana-r18-site-settings" />
     </FloatingWindow>
   );
 }
