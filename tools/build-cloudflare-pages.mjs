@@ -1,3 +1,4 @@
+import { publicMediaURL } from './cloudflare/media-routing.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -87,8 +88,7 @@ await fs.writeFile(path.join(stage, 'public/deployment-config.json'), JSON.strin
 const media = JSON.parse(await fs.readFile(path.join(work, 'media-manifest.json'), 'utf8'));
 const mediaDeploymentFile = path.join(work, 'media-deployment.json');
 const deployed = await exists(mediaDeploymentFile) ? JSON.parse(await fs.readFile(mediaDeploymentFile, 'utf8')) : {};
-const largeBase = process.env.ADV_LARGE_MEDIA_URL || deployed.largeMediaUrl;
-if (!largeBase || !/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(largeBase)) throw Error('Deploy the dedicated large-media Worker before the public frontend build');
+const largeBase = publicMediaURL(deployed.largeMediaUrl);
 const redirects = ['/api/proofreading/config /deployment-config.json 200', '/api/proofreading/machine-status /generic-progress.json 200'];
 for (const row of media.media.filter(r => r.delivery === 'r2')) redirects.push(`${row.url} ${largeBase}/${row.key} 302`);
 const mediaPrefixes = new Map();

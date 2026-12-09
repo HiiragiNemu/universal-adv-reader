@@ -48,7 +48,4 @@ for (const shard of ['a', 'b']) {
 const manifest = { schema: 'adv-cloudflare-media/v1', generatedAt: new Date().toISOString(), indexSha256: audit.indexSha256, counts, roots, objectBytes: [...objects.values()].reduce((sum, r) => sum + r.bytes, 0), objects: [...objects.values()], media };
 await fs.mkdir(work, { recursive: true });
 await fs.writeFile(path.join(work, 'media-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-await fs.mkdir(path.join(work, 'large-media'), { recursive: true });
-await fs.copyFile(path.join(root, 'tools/cloudflare/large-media-worker.mjs'), path.join(work, 'large-media/worker.mjs'));
-await fs.writeFile(path.join(work, 'large-media/wrangler.jsonc'), JSON.stringify({ name: 'universal-adv-large-media', main: 'worker.mjs', compatibility_date: '2026-10-14', account_id: '9810127b0434fc919d963595b0418768', workers_dev: true, r2_buckets: [{ binding: 'MEDIA', bucket_name: 'universal-adv-media' }] }, null, 2) + '\n');
 console.log(JSON.stringify({ counts, roots, oversizedUrlCount: media.filter(r => r.delivery === 'r2').length, uniqueObjects: objects.size, objectBytes: manifest.objectBytes }, null, 2));

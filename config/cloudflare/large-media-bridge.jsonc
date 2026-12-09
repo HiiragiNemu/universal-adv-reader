@@ -1,0 +1,8 @@
+{
+  "name": "universal-adv-large-media",
+  "main": "../../tools/cloudflare/large-media-bridge.mjs",
+  "compatibility_date": "2026-10-14",
+  "account_id": "9810127b0434fc919d963595b0418768",
+  "workers_dev": true,
+  "preview_urls": true
+}

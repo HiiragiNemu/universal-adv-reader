@@ -46,7 +46,7 @@ Cloudflare 项目构建设置：
 
 `config/cloudflare` 保存可复现的公开媒体映射和已发布界面资产的完整 SHA-256。构建只接受精确字节，缺少资产或源不符时失败，不借用本机研究目录、不降级成缺字字体。媒体仍由现有静态分片及 R2 提供，不因普通代码／正文更新而重复上传。
 
-保留的 `npm run publish:cloudflare` 是迁移前维护／应急直传链，执行本机和公网真实浏览器验收；它不是 Git 云构建的前置步骤。Cloudflare 云端的测试与构建通过不等于 iOS 真机或人工全文验收。完整操作、媒体更新和回退边界见 [Cloudflare 部署说明](docs/cloudflare-deployment.md)。
+大音频只读预检用 `node tools/cloudflare/adv-private-media.mjs`，看到目标账号尾号 2d6e14、relay v2 后才考虑增量。旧媒体发布参数已停用。保留的 `npm run publish:cloudflare` 是网页维护／应急直传链，执行本机和公网真实浏览器验收；它不是 Git 云构建的前置步骤。Cloudflare 云端的测试与构建通过不等于 iOS 真机或人工全文验收。完整操作、媒体更新和回退边界见 [Cloudflare 部署说明](docs/cloudflare-deployment.md)。
 
 ### 本地功能与公网功能
 

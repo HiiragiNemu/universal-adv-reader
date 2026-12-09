@@ -1,0 +1,14 @@
+{
+  "name": "universal-adv-large-media",
+  "main": "../../tools/cloudflare/large-media-worker.mjs",
+  "compatibility_date": "2026-10-14",
+  "account_id": "c18e3de45336d2d7ed852c00202d6e14",
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "universal-adv-media"
+    }
+  ]
+}

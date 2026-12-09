@@ -1,3 +1,4 @@
+import { publicationMode } from './cloudflare/media-routing.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import net from 'node:net';
@@ -5,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { assertPublishedRepository } from './cloudflare/repository-state.mjs';
+const mode = publicationMode('release');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = path.join(root, 'apps/classic-reader');
 const env = { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false', NEXT_TELEMETRY_DISABLED: '1', ADV_BROWSER_PROXY: process.env.ADV_BROWSER_PROXY || process.env.HTTPS_PROXY || process.env.HTTP_PROXY || '' };
@@ -20,9 +22,9 @@ try {
 await releaseLock.writeFile(JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }) + '\n');
 console.log('Repository release preflight:', JSON.stringify(assertPublishedRepository(root)));
 await run('tools/verify-cloudflare-local.mjs');
-if (process.argv.includes('--media')) {
+if (mode === '--sync-media') {
   await run('tools/prepare-cloudflare-media.mjs');
-  await run('tools/deploy-cloudflare.mjs', ['--media', '--media-only']);
+  await run('tools/deploy-cloudflare.mjs', ['--sync-media-only']);
 }
 await run('tools/build-cloudflare-pages.mjs');
 const port = Number(process.env.ADV_VERIFY_PORT || 4181);

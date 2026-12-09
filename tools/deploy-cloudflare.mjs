@@ -1,3 +1,5 @@
+import { publicationMode } from './cloudflare/media-routing.mjs';
+import { syncLarge, stable } from './cloudflare/adv-private-media.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -8,6 +10,7 @@ import { publicInputHashes } from './cloudflare/static-projection.mjs';
 import { readPublishedJson, sameRelease, buildInputHashes, assertFileMapUnchanged, assertOutputUnchanged } from './cloudflare/release-integrity.mjs';
 import { assertPublishedRepository, assertReleaseRepository } from './cloudflare/repository-state.mjs';
 
+const mode = publicationMode('deploy');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const work = path.join(root, 'work/cloudflare');
 const app = path.join(root, 'apps/classic-reader');
@@ -46,7 +49,7 @@ const mediaFile = path.join(work, 'media-manifest.json');
 const media = await readJson(mediaFile);
 const deploymentFile = path.join(work, 'media-deployment.json');
 let deployment;
-try { deployment = await readJson(deploymentFile); } catch { deployment = { schema: 'adv-media-deployment/v1', largeMediaUrl: process.env.ADV_LARGE_MEDIA_URL || '', objects: {}, shards: {} }; }
+try { deployment = await readJson(deploymentFile); } catch { deployment = { schema: 'adv-media-deployment/v1', largeMediaUrl: stable, objects: {}, shards: {} }; }
 const saveDeployment = () => fs.writeFile(deploymentFile, JSON.stringify(deployment, null, 2) + '\n');
 const ensurePages = async name => {
   const output = await run(['pages', 'project', 'list', '--json'], 'pages-projects-read');
@@ -57,30 +60,13 @@ const ensurePages = async name => {
 const lock = await fs.open(lockFile, 'wx').catch(error => { throw Error(error.code === 'EEXIST' ? 'Another ADV deploy holds work/cloudflare/deploy.lock. Do not run concurrent deployments.' : 'Cannot acquire deploy lock: ' + error.message); });
 try {
   await lock.writeFile(JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }));
-  if (process.argv.includes('--media')) {
+  if (mode === '--sync-media-only') {
     console.log('Media repository preflight:', JSON.stringify(assertPublishedRepository(root)));
-    const result = await run(['deploy', '--config', path.join(work, 'large-media/wrangler.jsonc')], 'large-worker-deploy');
-    const url = result.match(/https:\/\/universal-adv-large-media\.[a-z0-9.-]+\.workers\.dev/);
-    if (!url) throw Error('Dedicated large-media Worker URL not returned');
-    deployment.largeMediaUrl = url[0]; await saveDeployment();
     const corpus = await fs.realpath(process.env.ADV_CORPUS_REPOSITORY || path.join(root, '../narcissu-kana-research'));
-    for (let i = 0; i < media.objects.length; i += 3) {
-      await Promise.all(media.objects.slice(i, i + 3).map(async object => {
-        const source = path.resolve(corpus, object.relativePath);
-        if (!source.startsWith(corpus + path.sep)) throw Error('Object source escapes corpus');
-        const bytes = await fs.readFile(source);
-        if (createHash('sha256').update(bytes).digest('hex') !== object.sha256) throw Error('Oversized media source changed');
-        let uploaded = false;
-        try {
-          const head = await fetch(deployment.largeMediaUrl + '/' + object.key, { method: 'HEAD', dispatcher, signal: AbortSignal.timeout(30000) });
-          uploaded = head.status === 200 && Number(head.headers.get('content-length')) === object.bytes && head.headers.get('etag') === '"' + object.sha256 + '"';
-          await head.body?.cancel();
-        } catch { /* A first upload has no remote object. */ }
-        if (!uploaded) await run(['r2', 'object', 'put', 'universal-adv-media/' + object.key, '--remote', '--file', source, '--content-type', 'audio/wav', '--cache-control', 'public, max-age=31536000, immutable'], 'r2-' + object.sha256.slice(0, 12));
-        deployment.objects[object.key] = { sha256: object.sha256, bytes: object.bytes };
-      }));
-      await saveDeployment();
-    }
+    await syncLarge(media.objects, corpus, { dryRun: false });
+    deployment.largeMediaUrl = stable;
+    for (const { key, sha256, bytes } of media.objects) deployment.objects[key] = { sha256, bytes };
+    await saveDeployment();
     for (const shard of ['a', 'b']) {
       const name = 'universal-adv-media-' + shard;
       await ensurePages(name);
@@ -94,7 +80,7 @@ try {
     }
     console.log('Media publication verified.');
   }
-  if (!process.argv.includes('--media-only')) {
+  if (mode !== '--sync-media-only') {
     const receipt = await readJson(path.join(work, 'build-receipt.json'));
     if (path.resolve(receipt.output) !== path.join(root, 'work/cloudflare-app/out')) throw Error('Unexpected build output directory');
     assertFileMapUnchanged(receipt.inputFiles, await buildInputHashes(root), 'Application/config/support/media inputs');
@@ -108,7 +94,7 @@ try {
     const pendingFile = path.join(work, 'site-upload.json');
     let pending = null;
     try { pending = await readJson(pendingFile); } catch { /* First upload. */ }
-    const verifyOnly = process.argv.includes('--verify-only');
+    const verifyOnly = mode === '--verify-only';
     if (verifyOnly && (!pending || !sameRelease(pending.release, receipt))) throw Error('No matching recorded upload to verify; use normal publish');
     console.log('Upload repository preflight:', JSON.stringify(assertReleaseRepository(root, receipt)));
     if (!verifyOnly && (!pending || !sameRelease(pending.release, receipt))) {

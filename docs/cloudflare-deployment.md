@@ -12,6 +12,14 @@
 
 Cloudflare 云构建报告属于代码／数据检查；真实浏览器的语音、编辑和五主题矩阵仍使用仓库的浏览器检查器对对应公开版本执行，不把云构建日志冒充浏览器／iOS 真机验收。
 
+## 超限 WAV 跨账号维护（2026-12-09）
+
+主站、历史 Pages 和普通 A/B 分片地址不变。旧账号（尾号 418768）的稳定 Worker 只转发只读哈希路径；目标账号（尾号 2d6e14）的同名 Worker 通过 MEDIA 读取同名私有桶。桶不开 r2.dev、无直绑域名。两个 Worker 必须分别使用 `config/cloudflare/large-media-bridge.jsonc`、`config/cloudflare/large-media-origin.jsonc`；常规增量不重发 Worker。不要运行迁移前的上传工具或单独回滚旧 Worker：旧桶已空，旧调试版 cda98a47 直接读旧桶。
+
+- 若原始素材发生变化，先用 `npm run prepare:cloudflare-media` 重新生成 work/cloudflare/media-manifest.json；已有清单可直接预检。单独检查容量：`node tools/cloudflare/adv-private-media.mjs`；明确需要上传时加 `--sync`。只给目标桶补缺失 WAV，不删旧键，不发布网页。使用 Wrangler 登录或仅进程内 ADV_MEDIA_API_TOKEN，需要目标 R2 读写、Worker 配置和账户分析读取。新增对象会从新、旧两个 Worker 完整读回；已有对象比对清单、对象元数据及两端 HEAD。
+- 按全账号分页清单与分析元数据估算，低于 100 MB 告警，不设置 20 MB 保留线。预计新增后超过 10 GB 则在写入前停止，人工核实费用或先释放空间；存在未完成分片或不明用量也需复核。此为本机预检，非账户费用封顶，分析有延迟，避免与其他写入并发。
+- 新增公开路径时仍要更新发布映射。Git 候选只读取受控映射，不写桶；现有地址无需更新。正规整站发布仍要求干净 main 与远端一致。在迁移差异进入远端前，新检出须先应用差异，勿运行旧上传器。
+
 ## 独立项目及权限
 
 实现目录是 `D:\PROGETTO\universal-adv-reader`。Cloudflare 资源只使用 `universal-adv-reader`（主站）、`universal-adv-media-a`／`universal-adv-media-b`（常规静态资源）、`universal-adv-large-media`（超限原始音频 Worker）及 `universal-adv-media`（其专用 R2 桶）。不复用或修改魔纪 Reader、AIO、L2D、3Dviewer 的服务或口令。
@@ -27,7 +35,7 @@ npm run publish:cloudflare
 
 主链依次运行根测试、应用测试、TypeScript、生产依赖漏洞审计、静态构建、独立本机浏览器验收、直接上传、完整页面 HEAD 检查、媒体原始字节与超限文件 Range 抽样、缓存和权限检查，以及公网浏览器回归。任一阶段失败即报错，不把部署成功等同于所有验收通过。
 
-媒体新增或变化时运行 `npm run publish:cloudflare -- --media`。这会重新审计引用，构建媒体清单并上传发生变化的资源；已有相同哈希的 R2 对象和相同根哈希的静态分片不重复部署。首次迁移到另一台机器需要资源仓输入，并执行带 `--media` 的准备流程。
+只有确需同时发布媒体、分片和整站时，才运行 `npm run publish:cloudflare -- --sync-media`。仅补大音频使用上方独立工具，不必重发整站。这会重新审计引用，构建媒体清单并上传发生变化的资源；已有相同哈希的 R2 对象和相同根哈希的静态分片不重复部署。首次换机需要资源仓、迁移后的工具及受控映射。旧参数、混用验证与发布、冲突账号或非稳定媒体域名都会报错；不要把旧账号环境变量带入媒体同步。旧生成路径 work/cloudflare/large-media/wrangler.jsonc 在当前维护机是防止旧生成器回写的目录，不是发布配置。
 
 当前本机网络需要代理时，仅在当前 PowerShell 窗口设置：
 
