@@ -5,6 +5,7 @@ import ScanlineSurface from './ScanlineSurface';
 import type { ScreenEffects } from '@/lib/screen-effects';
 import '@/app/night-display-surface.css';
 import { NightTubeFilter } from '@/components/TubeOpticalFilters';
+import { separateViewportBloom } from '@/lib/ios-optics';
 import { mountViewportFilter } from '@/lib/viewport-filter';
 import type { RegistrationProfile } from '@/lib/scene-registration';
 
@@ -19,8 +20,13 @@ export default function NightDisplaySurface({ effects, map, scale, profile, cold
     if (!root) return;
     const source = marker.current?.querySelector('filter');
     if (!source) return;
-    return mountViewportFilter(root, source, '--magi-active-tube-filter').dispose;
-  }, [id, map, scale, profile]);
+    const property = '--magi-active-tube-filter';
+    const viewport = mountViewportFilter(root, source, property);
+    if (cold && effects.curvature) {
+      separateViewportBloom(root, viewport.filter, property, navigator.userAgent);
+    }
+    return viewport.dispose;
+  }, [id, map, scale, profile, cold, effects.curvature]);
   return <>
     <svg ref={marker} className="magi-night-lens" aria-hidden="true" width="0" height="0">
       <defs>{map && <NightTubeFilter id={id} map={map} scale={scale} profile={profile} />}</defs>

@@ -28,3 +28,39 @@ export function splitOpticalFilter(original: SVGFilterElement, prefix: string) {
   });
   return { signal, light };
 }
+
+/** On the measured Chromium path, feed all three light radii the completed
+ * viewport once, rather than evaluating the lens graph inside each branch.
+ * Only replace the mounted clone: its existing resize/dispose owner remains
+ * responsible for both bounded filters, and the following glass stays intact. */
+export function separateViewportBloom(
+  root: HTMLElement, filter: SVGFilterElement, property: string, userAgent: string,
+) {
+  if (root.id !== 'magi-reader-display' || !/Windows NT /.test(userAgent)
+      || !/(?:Chrome|Chromium)\/\d+/.test(userAgent) || /Mobile|Windows Phone/.test(userAgent)) return;
+  const doc = root.ownerDocument;
+  const id = filter.id;
+  const chain = `url("#${id}-signal") url("#${id}-light")`;
+  if (!filter.isConnected || !doc.defaultView?.CSS?.supports('filter', chain)
+      || doc.getElementById(id + '-signal') || doc.getElementById(id + '-light')) return;
+
+  const nodes = Array.from(filter.children);
+  const start = nodes.findIndex(node => node.getAttribute('result') === 'emissionKey');
+  if (start < 1 || nodes[start - 1].getAttribute('result') !== 'tubeSignal') return;
+  // A future reference back across the boundary must keep the original graph.
+  const available = new Set(['tubeSignal']);
+  for (const primitive of nodes.slice(start)) {
+    for (const node of [primitive, ...Array.from(primitive.querySelectorAll('[in],[in2]'))]) {
+      for (const attribute of ['in', 'in2']) {
+        const input = node.getAttribute(attribute);
+        if (input !== null && !available.has(input)) return;
+      }
+    }
+    const output = primitive.getAttribute('result');
+    if (output) available.add(output);
+  }
+  const passes = splitOpticalFilter(filter, id);
+  if (!passes) return;
+  filter.replaceWith(passes.signal, passes.light);
+  root.style.setProperty(property, chain);
+}

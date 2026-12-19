@@ -75,7 +75,8 @@ test('cross-chapter deep links switch to the correct locale and reveal the actua
   assert.equal(anchors.resolveNativeSourceAnchor('source-cn-mjo-ef',maps),undefined);
   assert.equal(anchors.resolveNativeSourceAnchor('source-jp-../outside',maps),undefined);
   const calls=[];
-  const make = (mode,visibleRows) => modules.fragments('app/reader/[id]/page.tsx',['revealAnchor'],{
+  const make = (mode,visibleRows) => modules.fragments('app/reader/[id]/page.tsx',['revealLinkedRow','revealAnchor'],{
+    useEffectEvent: handler => handler,
     ...anchors,mode,window:{location:{hash:'#source-jp-mjo-c5'}},
     nativeEventRows:anchors.indexNativeEventRows(visibleRows),nativeSourceEventRows:maps,
     nativeSectionAnchors:{byAnchor:new Map()},renderList:visibleRows,

@@ -13807,9 +13807,9 @@ html body .magi-reader-root.magi-reader-theme-frost .magi-reader-branch-header {
   }
 }
 
-/* The phone drawer uses a wide disclosure target, not a square that forces
+/* Phone and coarse-pointer drawers use a wide disclosure target, not a square that forces
    every one-line chapter title to be 44px tall. The grid can grow with text. */
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) {
   .magi-reader-root:is(.magi-reader-theme-light, .magi-reader-theme-paper, .magi-reader-theme-green) .magi-reader-sidebar .magi-reader-story-row {
     min-height: 1.875rem;
     > :is(.magi-reader-story-expand-button, .magi-reader-story-leaf-marker) {

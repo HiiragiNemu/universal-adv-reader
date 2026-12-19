@@ -83,3 +83,15 @@ export function createRulerLineCache(measure = measureRulerLine) {
     },
   };
 }
+
+// Only the readout and range metadata of an existing ADV player can tick
+// without changing the typesetting. ResizeObserver still covers size changes.
+export function isTransportClockUpdate(record: MutationRecord): boolean {
+  if (record.type === 'characterData') {
+    return !!record.target.parentElement?.matches('.adv-voice-transport > .adv-voice-time');
+  }
+  if (record.type !== 'attributes') return false;
+  const key = record.attributeName;
+  if (key !== 'value' && key !== 'aria-valuetext' && key !== 'title' && key !== 'name' && key !== 'type') return false;
+  return (record.target as Element).matches('.adv-voice-transport > input[type="range"]');
+}

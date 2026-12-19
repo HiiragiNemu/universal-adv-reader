@@ -126,7 +126,6 @@ function ScrollRail({ rail }: { rail: Rail }) {
   const [active, setActive] = useState(false);
   const drag = useRef<{ pointer: number; y: number; top: number } | null>(null);
   const control = useRef<SVGGElement>(null);
-  const hitThumb = useRef<SVGPathElement>(null);
   const paintedThumb = useRef<SVGPathElement>(null);
   const thumb = scrollThumb(target.clientHeight, target.scrollHeight, height, target.scrollTop);
   const point = (y: number) => opticalPoint(rail.x, rail.y + y, root.width, root.height, scale);
@@ -138,14 +137,13 @@ function ScrollRail({ rail }: { rail: Rail }) {
     const updateThumb = () => {
       frame = 0;
       const next = scrollThumb(target.clientHeight, target.scrollHeight, height, target.scrollTop);
-      const points = Array.from({ length: 25 }, (_, i) => {
-        const p = opticalPoint(rail.x, rail.y + next.start + next.length * i / 24, root.width, root.height, scale);
-        return `${i ? 'L' : 'M'}${p.x},${p.y}`;
-      }).join(' ');
-      hitThumb.current?.setAttribute('d', points);
-      paintedThumb.current?.setAttribute('d', `M${rail.x},${rail.y + next.start} v${next.length}`);
-      control.current?.setAttribute('aria-valuemax', String(Math.round(next.maximum)));
-      control.current?.setAttribute('aria-valuenow', String(Math.round(target.scrollTop)));
+      // The full curved track already owns hit testing. Only move the painted
+      // thumb; comparing attributes also avoids duplicate ResizeObserver writes.
+      const d = `M${rail.x},${rail.y + next.start} v${next.length}`;
+      const max = String(Math.round(next.maximum)), now = String(Math.round(target.scrollTop));
+      if (paintedThumb.current?.getAttribute('d') !== d) paintedThumb.current?.setAttribute('d', d);
+      if (control.current?.getAttribute('aria-valuemax') !== max) control.current?.setAttribute('aria-valuemax', max);
+      if (control.current?.getAttribute('aria-valuenow') !== now) control.current?.setAttribute('aria-valuenow', now);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(updateThumb); };
     const resize = new ResizeObserver(schedule);
@@ -154,7 +152,7 @@ function ScrollRail({ rail }: { rail: Rail }) {
     target.addEventListener('scroll', schedule, { passive: true });
     updateThumb();
     return () => { cancelAnimationFrame(frame); resize.disconnect(); target.removeEventListener('scroll', schedule); };
-  }, [rail, target, root, height, scale]);
+  }, [rail, target, height]);
   const sourceY = (clientY: number) => {
     let low = 0, high = height;
     for (let i = 0; i < 20; i++) { const mid = (low + high) / 2;
@@ -193,7 +191,6 @@ function ScrollRail({ rail }: { rail: Rail }) {
       onFocus={() => setActive(true)} onBlur={() => setActive(false)}
       onPointerEnter={() => setActive(true)} onPointerLeave={() => setActive(false)}>
       <path className="magi-optical-scroll-hit" d={path(0, height)} />
-      <path ref={hitThumb} className="magi-optical-scroll-thumb-hit" d={path(thumb.start, thumb.length)} />
     </g>
   </svg>{createPortal(<svg className="magi-optical-scroll-paint" aria-hidden="true"
     data-scroll-paint-for={rail.id} data-sidebar-paint={target.matches('[data-sidebar-scroll-container]') || undefined}

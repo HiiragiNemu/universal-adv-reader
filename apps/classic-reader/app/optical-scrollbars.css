@@ -47,7 +47,6 @@
   html[data-night-phosphor='amber'] #magi-home-display.magi-home-dark-root:not(.magi-home-frost-root) {
     --magi-optical-scroll-color: var(--home-scroll-thumb);
   }
-  .magi-optical-scroll-thumb-hit { stroke: transparent; stroke-width: 20; pointer-events: none; }
   .magi-optical-scroll-hit { stroke: transparent; stroke-width: 20; pointer-events: stroke; cursor: default; }
   .magi-optical-scroll-track { stroke: currentColor; stroke-width: 6; opacity: .12; pointer-events: none; }
   .magi-optical-scroll-thumb { stroke: currentColor; stroke-width: 6; opacity: .84; pointer-events: none; }

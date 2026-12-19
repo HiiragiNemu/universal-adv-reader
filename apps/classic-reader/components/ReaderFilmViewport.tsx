@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useState, type RefObject } from 'react';
-import { createRulerLineCache, measureRulerLine, type CharacterTick } from '@/lib/reader-character-ruler';
+import { memo, useCallback, useEffect, useState, type RefObject } from 'react';
+import { createRulerLineCache, isTransportClockUpdate, measureRulerLine, type CharacterTick } from '@/lib/reader-character-ruler';
 import { createPortal } from 'react-dom';
 import rulerStyles from '@/lib/ruler-surface-css';
 import '@/app/reader/reader-rulers.css';
@@ -12,6 +12,22 @@ export type FilmRulerMark = {
 };
 type Rail = { language: 'cn' | 'jp'; left: number; width: number; lineLeft: number;
   row: number; line: number; count: number; endpoint: number; ticks: CharacterTick[] };
+
+// The horizontal scales stay still while the line ticks move.
+const RulerColumns = memo(function RulerColumns(rail: Rail & { stacked: boolean }) {
+  return <>
+    {(rail.stacked ? [rail.language === 'cn' ? 'top' : 'bottom'] : ['top', 'bottom']).map(edge =>
+      <span key={edge} className={`magi-reader-view-columns magi-reader-view-columns--${edge}`}
+        data-ruler-language={rail.language} data-ruler-source-row={rail.row} data-active-count={rail.count}
+        data-endpoint={rail.endpoint} style={{ left: rail.left, width: rail.width }}>
+        <small className="magi-reader-ruler-language">{rail.language.toUpperCase()}</small>
+        {rail.ticks.map(tick => <i key={tick.count} data-major={tick.major} data-column={tick.count}
+          data-active={tick.active} style={{ left: tick.x }}>
+          {(tick.active || (tick.major && Math.abs(tick.x - rail.endpoint) > 18)) && <b>{tick.count}</b>}
+        </i>)}
+      </span>)}
+  </>;
+});
 
 // Scroll updates only this overlay, not the chapter's dialogue/voice controls.
 export default function ReaderFilmViewport({ readerRef, marks, theme, direction, sequence }: {
@@ -75,10 +91,21 @@ export default function ReaderFilmViewport({ readerRef, marks, theme, direction,
       const pair = doc.querySelector<HTMLElement>('.magi-bilingual-pair');
       const bilingual = pair?.querySelector(':scope > [lang="zh-Hans"]') && pair?.querySelector(':scope > [lang="ja"]');
       const stacked = Boolean(bilingual && getComputedStyle(pair!).flexDirection === 'column');
-      if (rails[0]) rails[0].lineLeft = Math.max(4, paper.left - view.left + 4);
-      if (stacked && rails[1]) rails[1].lineLeft = Math.min(view.width - 35, paper.right - view.left - 35);
+      for (const rail of rails) {
+        if (rail.language === 'cn' || !bilingual) rail.lineLeft = Math.max(4, paper.left - view.left + 4);
+        else if (stacked) rail.lineLeft = Math.min(view.width - 35, paper.right - view.left - 35);
+      }
       const next = { left: view.left, top: view.top, width: view.width, height: view.height, docTop, stacked, rails };
-      setState(old => JSON.stringify(old) === JSON.stringify(next) ? old : next);
+      // Cached measurements reuse the same immutable tick arrays. A scroll
+      // usually changes docTop alone; never stringify both sets of glyphs.
+      setState(old => old.docTop === docTop && old.left === next.left && old.top === next.top &&
+        old.width === next.width && old.height === next.height && old.stacked === stacked &&
+        old.rails.length === rails.length && rails.every((rail, i) => {
+          const prev = old.rails[i];
+          return prev.language === rail.language && prev.row === rail.row && prev.line === rail.line &&
+            prev.left === rail.left && prev.width === rail.width && prev.lineLeft === rail.lineLeft &&
+            prev.count === rail.count && prev.endpoint === rail.endpoint && prev.ticks === rail.ticks;
+        }) ? old : next);
     };
     const schedule = () => { if (!disposed) { cancelAnimationFrame(request); request = requestAnimationFrame(measure); } };
     const invalidate = () => { lineCache?.clear(); schedule(); };
@@ -91,11 +118,13 @@ export default function ReaderFilmViewport({ readerRef, marks, theme, direction,
     const leave = () => { hover = null; schedule(); };
     const observer = new ResizeObserver(invalidate);
     observer.observe(doc); observer.observe(main);
-    const mutation = lineCache ? new MutationObserver(invalidate) : null;
-    mutation?.observe(doc, { childList: true, characterData: true, attributes: true, subtree: true });
+    const mutation = new MutationObserver(records => {
+      if (!records.every(isTransportClockUpdate)) invalidate();
+    });
+    mutation.observe(doc, { childList: true, characterData: true, attributes: true, subtree: true });
     // Font switches live above the document. They may change glyph advances
     // without resizing this particular line or changing its printed-line mark.
-    mutation?.observe(document.documentElement, { attributes: true,
+    mutation.observe(document.documentElement, { attributes: true,
       attributeFilter: ['data-screen-pixel-font', 'data-night-pixel-font', 'data-native-font-chinese', 'data-native-font-japanese'] });
     main.addEventListener('scroll', scroll, { passive: true });
     doc.addEventListener('pointermove', pointer, { passive: true });
@@ -106,7 +135,7 @@ export default function ReaderFilmViewport({ readerRef, marks, theme, direction,
     document.fonts.addEventListener('loadingdone', invalidate);
     document.fonts.ready.then(invalidate); schedule();
     return () => {
-      disposed = true; cancelAnimationFrame(request); observer.disconnect(); mutation?.disconnect(); lineCache?.clear();
+      disposed = true; cancelAnimationFrame(request); observer.disconnect(); mutation.disconnect(); lineCache?.clear();
       main.removeEventListener('scroll', scroll); doc.removeEventListener('pointermove', pointer);
       doc.removeEventListener('pointerdown', pointer); doc.removeEventListener('pointerleave', leave);
       window.removeEventListener('resize', invalidate); document.removeEventListener('selectionchange', schedule);
@@ -118,22 +147,13 @@ export default function ReaderFilmViewport({ readerRef, marks, theme, direction,
     data-transport-sequence={direction ? sequence : undefined} data-transport-direction={direction || undefined}
     style={{ left: state.left, top: state.top, width: state.width, height: state.height }}>
     {surface && createPortal(<><style>{rulerStyles}</style>{state.rails.map(rail => <span key={rail.language}>
-      {(state.stacked ? [rail.language === 'cn' ? 'top' : 'bottom'] : ['top', 'bottom']).map(edge =>
-        <span key={edge} className={`magi-reader-view-columns magi-reader-view-columns--${edge}`}
-          data-ruler-language={rail.language} data-ruler-source-row={rail.row} data-active-count={rail.count}
-          data-endpoint={rail.endpoint} style={{ left: rail.left, width: rail.width }}>
-          <small className="magi-reader-ruler-language">{rail.language.toUpperCase()}</small>
-          {rail.ticks.map(tick => <i key={tick.count} data-major={tick.major} data-column={tick.count}
-            data-active={tick.active} style={{ left: tick.x }}>
-            {(tick.active || (tick.major && Math.abs(tick.x - rail.endpoint) > 18)) && <b>{tick.count}</b>}
-          </i>)}
-        </span>)}
+      <RulerColumns {...rail} stacked={state.stacked} />
       <span className="magi-reader-view-lines" data-ruler-language={rail.language} style={{ left: rail.lineLeft }}>
         <small className="magi-reader-ruler-language">{rail.language.toUpperCase()}</small>
         {marks.filter(mark => mark.language === rail.language && mark.offsetPx + state.docTop >= 30
           && mark.offsetPx + state.docTop < state.height - 30).map(mark =>
           <i key={mark.displayIndex} data-major={mark.major} data-line={mark.displayIndex}
-            data-active={mark.displayIndex === rail.line} style={{ top: mark.offsetPx + state.docTop }}>
+            data-active={mark.displayIndex === rail.line} style={{ top: 0, transform: `translateY(${mark.offsetPx + state.docTop}px)` }}>
             {(mark.major || mark.displayIndex === rail.line) && <b>{mark.displayIndex}</b>}
           </i>)}
       </span>

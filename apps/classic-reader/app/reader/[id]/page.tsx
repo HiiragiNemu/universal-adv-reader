@@ -8,12 +8,14 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from 'react';
 import Link from 'next/link';
+import { captureReadingPosition, pageForReadingRow, restoreReadingPosition } from '@/lib/reader-theme-position';
 import LoadingScreen from '@/components/LoadingScreen';
 import IOSViewportHost from '@/components/IOSViewportHost';
 import IOSHeaderSurface from '@/components/IOSHeaderSurface';
@@ -420,7 +422,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   const isLocal = searchParams.get('local') === '1';
   const queryCnPath = searchParams.get('cn');
   const queryJpPath = searchParams.get('jp');
-  const { theme, setTheme } = useGlobal();
+  const { theme, setTheme: setGlobalTheme } = useGlobal();
 
   const [cnLines, setCnLines] = useState<StoryLine[]>([]);
   const [jpLines, setJpLines] = useState<StoryLine[]>([]);
@@ -497,6 +499,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   const [pendingRowScroll, setPendingRowScroll] = useState<{
     rowIndex: number;
     highlight: boolean;
+    viewportTop?: number;
   } | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [utilityPanelOpen, setUtilityPanelOpen] = useState(true);
@@ -1141,6 +1144,17 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   const displayItemCount = r18DisplayPlan ? r18DisplayPlan.items.length : renderList.length;
   const pageCount = Math.max(1, Math.ceil(displayItemCount / storyRowsPerPage));
   const pageStart = visiblePage * storyRowsPerPage;
+  const setTheme = (next: typeof theme) => {
+    if ((theme === 'frost') !== (next === 'frost')) {
+      const position = captureReadingPosition(readerDocumentRef.current);
+      if (position && (position.rowIndex > 0 || position.top <= 0)) {
+        const size = next === 'frost' ? FROST_STORY_ROWS_PER_PAGE : CLASSIC_STORY_ROWS_PER_PAGE;
+        setVisiblePage(pageForReadingRow(position.rowIndex, size, r18DisplayPlan?.rowToItemIndex));
+        setPendingRowScroll({ rowIndex: position.rowIndex, viewportTop: Math.min(0, position.top), highlight: false });
+      }
+    }
+    setGlobalTheme(next);
+  };
   const visibleDisplayItems = r18DisplayPlan
     ? r18DisplayPlan.items.slice(pageStart, pageStart + storyRowsPerPage)
     : renderList.slice(pageStart, pageStart + storyRowsPerPage).map((_, offset) => ({
@@ -1225,6 +1239,8 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     setPendingRowScroll({ rowIndex, highlight });
   }, [storyRowsPerPage]);
 
+  // The URL did not change just because switching to frost changed the page size.
+  const revealLinkedRow = useEffectEvent((index: number, highlight = false) => revealRow(index, highlight));
   useEffect(() => {
     const revealAnchor = () => {
       let anchor: string;
@@ -1234,18 +1250,18 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       const sourceIdentity = sourceTarget ?? resolveNativeSourceAnchor(anchor, nativeSourceEventRows);
       if (sourceIdentity) {
         if (mode !== sourceIdentity.mode) { setMode(sourceIdentity.mode); return; }
-        if (sourceTarget) revealRow(sourceTarget.rowIndex, true);
+        if (sourceTarget) revealLinkedRow(sourceTarget.rowIndex, true);
         return;
       }
       const nativeRow = nativeSectionAnchors.byAnchor.get(anchor);
       const rowIndex = nativeRow ?? renderList.findIndex(row =>
         (row.cn?.isHeader && row.cn.headerId === anchor) || (row.jp?.isHeader && row.jp.headerId === anchor));
-      if (rowIndex >= 0) revealRow(rowIndex);
+      if (rowIndex >= 0) revealLinkedRow(rowIndex);
     };
     revealAnchor();
     window.addEventListener('hashchange', revealAnchor);
     return () => window.removeEventListener('hashchange', revealAnchor);
-  }, [id, mode, nativeEventRows, nativeSourceEventRows, nativeSectionAnchors, renderList, revealRow]);
+  }, [id, mode, nativeEventRows, nativeSourceEventRows, nativeSectionAnchors, renderList]);
 
   useEffect(() => {
     void initializeReaderFonts();
@@ -1404,7 +1420,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
 
   useEffect(() => {
     if (!pendingRowScroll) return;
-    const isPageTurn = pageTurnDirection !== null
+    const isPageTurn = pendingRowScroll.viewportTop === undefined && pageTurnDirection !== null
       && !pendingRowScroll.highlight
       && pendingRowScroll.rowIndex === visiblePage * storyRowsPerPage;
     const targetSlot = isPageTurn
@@ -1437,6 +1453,15 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       setReadingSection(previous => previous?.story === id && previous.anchor === anchor ? previous : { story: id, anchor });
     }
     const frame = window.requestAnimationFrame(() => {
+      if (pendingRowScroll.viewportTop !== undefined) {
+        // Anchor to the actual line, not a preceding chapter heading.
+        const row = readerDocumentRef.current?.querySelector<HTMLElement>(
+          `[data-reader-row-index="${effectiveRowIndex}"], [data-kana-r18-locked][id="line-${effectiveRowIndex}"]`,
+        );
+        if (row) restoreReadingPosition(row, pendingRowScroll.viewportTop);
+        setPendingRowScroll(null);
+        return;
+      }
       const pendingRow = renderList[effectiveRowIndex];
       const header = pendingRow?.cn?.isHeader
         ? pendingRow.cn

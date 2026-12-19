@@ -9,7 +9,7 @@ test('ruler uses actual responsive layout and retains original CN top / JP botto
   assert.match(component,/getComputedStyle\(pair!\)\.flexDirection === 'column'/);
   assert.match(component,/const stacked = Boolean\(bilingual &&/);
   assert.doesNotMatch(component,/rails\[1\]\.left < rails\[0\]\.left/);
-  assert.match(component,/state\.stacked \? \[rail\.language === 'cn' \? 'top' : 'bottom'\]/);
+  assert.match(component,/rail\.stacked \? \[rail\.language === 'cn' \? 'top' : 'bottom'\]/);
   assert.doesNotMatch(component,/data-ruler-track/);
   assert.match(component,/data-native-font-chinese.*data-native-font-japanese/);
 });
