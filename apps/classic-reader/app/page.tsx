@@ -46,6 +46,7 @@ import LocalStoryPicker from '@/components/LocalStoryPicker';
 import MadeInMagiusLogo from '@/components/MadeInMagiusLogo';
 import { KanaR18HomeBanner } from '@/components/KanaR18LockCard';
 import SiteSettingsWindow from '@/components/SiteSettingsWindow';
+import { storySearchHash } from '@/lib/story-search-link';
 import { normalizeSearchText } from '@/lib/search';
 import { createSearchWorkerClient, type SearchWorkerClient } from '@/lib/search-worker-client';
 import { GENERIC_CATEGORIES, isGenericCategory, genericCategory, genericSearchTitle } from '@/lib/generic-search-catalog';
@@ -91,6 +92,7 @@ type StoryGroup = {
   items: Story[];
   totalCn: number;
   matchSnippets?: Record<string, string>;
+  searchHash?: string;
 };
 
 type CategoryConfig = {
@@ -629,7 +631,7 @@ function FolderCard({ group, theme }: { group: StoryGroup; theme: string }) {
                         </button>
                       )}
                       <Link
-                        href={storyHref}
+                        href={snippet && group.searchHash ? storyHref + group.searchHash : storyHref}
                         title={`${label} · ${story.id}`}
                         data-source-identity={story.source_identity}
                         prefetch={false}
@@ -2490,6 +2492,7 @@ function FrostHome() {
           items: [],
           totalCn: 0,
           matchSnippets: {},
+          searchHash: storySearchHash(searchTerm),
         };
       }
       groups[key].items.push(story);
@@ -2512,7 +2515,7 @@ function FrostHome() {
       ),
       displayedGroups: sortedGroups,
     };
-  }, [enrichedStories, lastCategory, normalizedQuery, searchMode, searchJp, textMatches, onlyNeedsReview, selectedCategories, sourceConnections]);
+  }, [enrichedStories, lastCategory, normalizedQuery, searchTerm, searchMode, searchJp, textMatches, onlyNeedsReview, selectedCategories, sourceConnections]);
 
   const selectCategory = (category: string) => {
     setSelectedCategories(new Set([category]));

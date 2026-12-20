@@ -186,11 +186,75 @@ export function nativeCounterpartForRow(
   return relation && keys.every(key => context.byKey.get(key) === relation) ? relation : undefined;
 }
 
+// The 3rd Chinese edition ends 06 with the same scene that opens 07 in
+// Japanese. These are native event groups from 07's translationReview.sources,
+// not row numbers. Both the 2:1 opening and 2:2 thought have a single landing
+// per language. The chapter notice still points to the start of the scene.
+const irisGroups = [
+  ['mjo-51e0,mjo-5201', 'mjo-c5'], ['mjo-522a', 'mjo-11d'], ['mjo-5292', 'mjo-1a3'],
+  ['mjo-52cf', 'mjo-1ea'], ['mjo-5330', 'mjo-264'], ['mjo-53af', 'mjo-304'],
+  ['mjo-53df', 'mjo-336'], ['mjo-5406', 'mjo-369'], ['mjo-5461', 'mjo-3f1'],
+  ['mjo-54b2', 'mjo-455'], ['mjo-5503', 'mjo-4d3'], ['mjo-553a', 'mjo-512'],
+  ['mjo-559b', 'mjo-590'], ['mjo-55de', 'mjo-5dd'], ['mjo-562f', 'mjo-659'],
+  ['mjo-567a', 'mjo-6a4'], ['mjo-56d3', 'mjo-716'], ['mjo-571a', 'mjo-78a'],
+  ['mjo-5767', 'mjo-7d7'], ['mjo-57fd', 'mjo-898'], ['mjo-5839', 'mjo-8de'],
+  ['mjo-5892', 'mjo-93b'], ['mjo-58d4', 'mjo-989'], ['mjo-592f', 'mjo-9ec'],
+  ['mjo-5971', 'mjo-a38'], ['mjo-59a0', 'mjo-a75'], ['mjo-5a01', 'mjo-ae7'],
+  ['mjo-5a7a', 'mjo-b7b'], ['mjo-5b01,mjo-5b22', 'mjo-c2b,mjo-c4c'], ['mjo-5b4d', 'mjo-c7f'],
+  ['mjo-5b84', 'mjo-cc8'], ['mjo-5bcd', 'mjo-d2a'], ['mjo-5c02', 'mjo-d6f'],
+  ['mjo-5c53', 'mjo-deb'], ['mjo-5c92', 'mjo-e30'], ['mjo-5d0f', 'mjo-ead'],
+  ['mjo-5d72', 'mjo-f16'], ['mjo-5da2', 'mjo-f46'], ['mjo-5dc3', 'mjo-f67'],
+  ['mjo-5e26', 'mjo-fd6'], ['mjo-5e6e', 'mjo-102c'], ['mjo-5ea0', 'mjo-1060'],
+  ['mjo-5ef6', 'mjo-10c6'], ['mjo-5f5d', 'mjo-1138'],
+] as const;
+
+type LocationStory = Pick<StoryIndexEntry, 'id' | 'source_identity' | 'cross_chapter_relations'>;
+
+export function indexIrisLocations(story: LocationStory | undefined, catalogue: readonly LocationStory[]) {
+  const cn = 'legacy-narcissu-3rd-nar3_06', jp = 'legacy-narcissu-3rd-nar3_07';
+  if (!story || (story.id !== cn && story.id !== jp)) return;
+  const forward = story.id === cn;
+  const index = new Map<string, NativeChapterRelation>();
+  const other = catalogue.find(s => s.id === (forward ? jp : cn));
+  const checked = (s: LocationStory | undefined, chinese: boolean) => {
+    const relation = s?.cross_chapter_relations?.[0];
+    if (!relation || s?.cross_chapter_relations?.length !== 1 ||
+        s.source_identity !== (chinese ? 'narcissu-3rd/nar3_06' : 'narcissu-3rd/nar3_07') ||
+        relation.id !== (chinese ? 'iris-border-scene-cn' : 'iris-border-scene-jp') ||
+        relation.source_locale !== (chinese ? 'zh-CN' : 'ja-JP') ||
+        relation.target_locale !== (chinese ? 'ja-JP' : 'zh-CN') ||
+        relation.target_story_id !== (chinese ? jp : cn) ||
+        relation.target_event_id !== (chinese ? 'mjo-c5' : 'mjo-51e0') ||
+        relation.source_event_ids.join(',') !== irisGroups.map(pair => pair[chinese ? 0 : 1]).join(',')) return;
+    return relation;
+  };
+  const scene = checked(story, forward);
+  // A changed/missing counterpart can still use the coarse chapter notice,
+  // but must not silently advertise the start of the scene as this sentence.
+  if (!scene || !checked(other, !forward)) return index;
+  for (const pair of irisGroups) {
+    const ids = pair[forward ? 0 : 1].split(',');
+    const target = pair[forward ? 1 : 0].split(',')[0];
+    const location = { ...scene, source_event_ids: ids, target_event_id: target };
+    for (const id of ids) index.set(id, location);
+  }
+  return index;
+}
+
 /** Locate a known counterpart without copying it into another source chapter. */
 export function crossChapterRelationForRow(
   story: Pick<StoryIndexEntry, 'cross_chapter_relations'> | undefined,
   row: Partial<NativeAlignedRow>,
+  locations?: ReadonlyMap<string, NativeChapterRelation>,
 ): NativeChapterRelation | undefined {
+  if (locations) {
+    if (!!row.cn === !!row.jp) return;
+    const ids = (row.cn ? row.cnSlot : row.jpSlot)?.eventIds ?? [];
+    const location = locations.get(ids[0]);
+    if (!location || location.source_locale !== (row.cn ? 'zh-CN' : 'ja-JP') ||
+        ids.length !== new Set(ids).size || !ids.every(id => locations.get(id) === location)) return;
+    return location;
+  }
   return story?.cross_chapter_relations?.find(relation => {
     const sourceIsCn = relation.source_locale === 'zh-CN';
     if (sourceIsCn ? !row.cn || row.jp : !row.jp || row.cn) return false;

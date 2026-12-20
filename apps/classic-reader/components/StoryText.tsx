@@ -7,6 +7,7 @@ import { splitHighlightSegments } from '@/lib/search';
 type StoryTextProps = {
   text: string;
   query?: string;
+  speaker?: string;
   theme?: string;
   showLineBreaks?: boolean;
 };
@@ -174,8 +175,9 @@ const renderPlainText = (
   query: string,
   keyPrefix: string,
   markerBudget?: LineBreakMarkerBudget,
+  speaker?: string,
 ): ReactNode =>
-  splitHighlightSegments(text, query).map((segment, index) =>
+  splitHighlightSegments(text, query, speaker).map((segment, index) =>
     segment.highlight
       ? (
           <mark
@@ -207,6 +209,7 @@ const renderRichText = (
   theme: string,
   markerBudget?: LineBreakMarkerBudget,
   recursionDepth = 0,
+  speaker?: string,
 ): ReactNode => {
   if (recursionDepth >= MAX_RICH_TEXT_RECURSION) {
     return renderPlainText(
@@ -217,7 +220,7 @@ const renderRichText = (
     );
   }
   const match = findFirstRichMatch(text);
-  if (!match) return renderPlainText(text, query, keyPrefix, markerBudget);
+  if (!match) return renderPlainText(text, query, keyPrefix, markerBudget, speaker);
 
   const before = text.slice(0, match.index);
   const after = text.slice(match.index + match.full.length);
@@ -298,11 +301,12 @@ const renderRichText = (
 export default function StoryText({
   text,
   query = '',
+  speaker,
   theme = 'light',
   showLineBreaks = false,
 }: StoryTextProps) {
   const markerBudget = showLineBreaks
     ? { remaining: MAX_VISIBLE_LINE_BREAK_MARKERS }
     : undefined;
-  return <>{renderRichText(text, query, 'story', theme, markerBudget)}</>;
+  return <>{renderRichText(text, query, 'story', theme, markerBudget, 0, speaker)}</>;
 }

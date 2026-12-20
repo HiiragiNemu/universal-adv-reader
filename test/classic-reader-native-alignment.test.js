@@ -21,9 +21,9 @@ function pageState(f, edit = false, edited = [], mode = 'split') {
   const a = alignment();
   const display = lines => parser.parseStoryContent(lines.map(parser.serializeStoryLine).join('\n'), { mergeConsecutiveTextLines: true }).lines;
   return modules.fragments('app/reader/[id]/page.tsx', [
-    'activeLegacyVoiceSlot', 'nativeAlignmentState', 'nativeCounterpartState', 'nativePresentationState', 'cnVoiceSlots', 'jpVoiceSlots', 'renderList', 'activeVoiceSlots',
+    'activeLegacyVoiceSlot', 'nativeAlignmentState', 'nativeCounterpartState', 'mergedNativeRows', 'nativePresentationState', 'cnVoiceSlots', 'jpVoiceSlots', 'renderList', 'activeVoiceSlots',
   ], {
-    ...routing, ...a, ...modules.load('lib/native-section-anchors.ts'),
+    ...routing, ...a, ...modules.load('lib/native-section-anchors.ts'), ...modules.load('lib/native-prose.ts'),
     currentStory: stories.find(story => story.source_identity === f.route.canonicalStoryId),
     currentNativeEditSource: null, nativeEditState: { error: '' }, ...modules.load('lib/native-reader-revision.ts'), useMemo: fn => fn(), legacyVoiceRoute: f.route, cnEventLines: f.cn, jpEventLines: f.jp,
     isEditMode: edit, editedCnLines: edited, mode, alignStoryLines: parser.alignStoryLines,

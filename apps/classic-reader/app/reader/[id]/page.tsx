@@ -15,7 +15,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import Link from 'next/link';
-import { captureReadingPosition, pageForReadingRow, restoreReadingPosition } from '@/lib/reader-theme-position';
+import { captureModePosition, captureReadingPosition, pageForReadingRow, restoreReadingPosition } from '@/lib/reader-theme-position';
 import LoadingScreen from '@/components/LoadingScreen';
 import IOSViewportHost from '@/components/IOSViewportHost';
 import IOSHeaderSurface from '@/components/IOSHeaderSurface';
@@ -64,6 +64,7 @@ import '@/app/reader/native-stacked-alignment.css';
 import TurnstileWidget from '@/components/TurnstileWidget';
 import Sidebar, { type Story } from '@/components/Sidebar';
 import StoryText, { LineBreakMarkerText } from '@/components/StoryText';
+import { ReaderDockClearance } from '@/components/ReaderDockClearance';
 import { VoicePlayButton } from '@/components/voice/VoicePlayButton';
 import { VoiceSequenceControls } from '@/components/voice/VoiceSequenceControls';
 import {
@@ -72,7 +73,8 @@ import {
 } from '@/app/config/dictionary';
 import { isNightTheme, useGlobal } from '@/app/providers';
 import { readLocalStoryPayload, readScenarioFile } from '@/lib/local-story';
-import { normalizeSearchText } from '@/lib/search';
+import { readStorySearchHash, searchScrollTarget } from '@/lib/story-search-link';
+import { normalizeSearchText, startsInSpeaker } from '@/lib/search';
 import {
   normalizeProofreadingText,
   sha256Text,
@@ -83,6 +85,7 @@ import { loadNativeCorrespondence, hashNativeText, buildParallelNativeAlignment,
   unpairedNativeCorrespondence, type NativeCorrespondence } from '@/lib/legacy-vn-correspondence';
 import {translationReviewForRow,type TranslationReviewRow} from '@/lib/translation-review';
 import {nativeCoverage} from '@/lib/generic-progress';
+import { inlineSpeakerForReading } from '@/lib/native-inline-speaker';
 import { buildSharedNativeAlignment, mergeNativeAlignedRows, mergeNativeVoiceSlots, mergeNativeVoiceCues,
   seedNativeEditableLines, applyNativeEditedLines, importNativeEditableLines, type NativeAlignedRow } from '@/lib/legacy-vn-alignment';
 import {
@@ -107,8 +110,11 @@ import {
 import { resolveOfficialSectionTitle } from '@/lib/official-tw-titles';
 import { initializeReaderFonts } from '@/lib/reader-fonts';
 import { nativeFontProfile } from '@/lib/native-game-fonts';
+import { projectNativeProse } from '@/lib/native-prose';
+import { isSupplementalText, supplementalComparison, supplementalReadingLines } from '@/lib/supplemental-text';
+import { indexStoryPaths } from '@/lib/native-story-paths';
 import { indexNativeEventRows, indexNativeSectionAnchors, isNativeSectionTitleRow,
-  resolveNativeSourceAnchor, crossChapterRelationForRow, nativeChapterRelationHref, resolveSameStoryNativeCounterparts, nativeCounterpartForRow, type NativeSectionDescriptor } from '@/lib/native-section-anchors';
+  resolveNativeSourceAnchor, indexIrisLocations, crossChapterRelationForRow, nativeChapterRelationHref, resolveSameStoryNativeCounterparts, nativeCounterpartForRow, type NativeSectionDescriptor } from '@/lib/native-section-anchors';
 import {
   isReaderRulerEnabled,
   READER_FONT_SIZE_MAX,
@@ -434,7 +440,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   const [loadError, setLoadError] = useState('');
   const [parseWarnings, setParseWarnings] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [mode, setMode] = useState<ReaderMode>('cn');
+  const [selectedMode, setMode] = useState<ReaderMode | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
   const [showSettings, setShowSettings] = useState(false);
@@ -500,6 +506,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     rowIndex: number;
     highlight: boolean;
     viewportTop?: number;
+    searchHit?: boolean;
   } | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [utilityPanelOpen, setUtilityPanelOpen] = useState(true);
@@ -528,6 +535,8 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   }, []);
 
   const changeBilingualLayout = (layout: BilingualLayout) => {
+    if (layout === bilingualLayout) return;
+    if (mode === 'split') retainModePosition('split');
     setBilingualLayout(layout);
     window.localStorage.setItem(BILINGUAL_LAYOUT_STORAGE_KEY, layout);
   };
@@ -607,6 +616,10 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     () => findStoryByRouteId(allStories, id),
     [allStories, id],
   );
+  const supplemental = isSupplementalText(id, isLocal, currentStory?.source_format);
+  const comparison = useMemo(() => supplemental && !isEditMode && !loadError
+    ? supplementalComparison(currentStory, allStories) : undefined,
+    [supplemental, isEditMode, loadError, currentStory, allStories]);
   const currentLegacyVoiceRoutePath = currentStory?.source_identity && currentStory.source_format !== 'supplemental-text/v1'
     ? legacyVoiceRoutePath(currentStory.source_identity)
     : null;
@@ -794,7 +807,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
         // Exedra uses exact JSON text-event alignment. Display the same event
         // sequence used by editing/JSON downloads instead of merging adjacent
         // speakers independently in each language.
-        const nextCnLines = isExedraStory || currentStory?.source_format === 'supplemental-text/v1'
+        const nextCnLines = isExedraStory || supplemental
           ? nextCnEventLines
           : parsedCn?.lines ?? [];
         const nextJpLines = isExedraStory
@@ -812,13 +825,8 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
         setJpSource(parsedJp?.source ?? null);
         setParseWarnings([...(parsedCn?.warnings ?? []), ...(parsedJp?.warnings ?? [])]);
         setStoryTitle(localTitle || parsedCn?.title || parsedJp?.title || '');
-        setMode(
-          (nextCnLines.length > 0 || currentStory?.has_cn) && nextJpLines.length > 0
-            ? 'split'
-            : nextCnLines.length > 0
-              ? 'cn'
-              : 'jp',
-        );
+        // The direct URL may resolve before the revision registry or story index.
+        setMode(null);
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return;
         if (!active) return;
@@ -843,6 +851,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     sourcePathJp,
     sourceReady,
     isExedraStory,
+    supplemental,
   ]);
 
   useEffect(() => {
@@ -990,8 +999,10 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   nativeEditSourceRef.current = currentNativeEditSource;
   const nativeEditRowsByKey = useMemo(() => new Map(currentNativeEditSource?.document.rows.map(row => [row.key, row]) ?? []), [currentNativeEditSource]);
 
-  const displayedCnLines =
-    isEditMode && editedCnLines.length > 0 ? editedCnLines : cnLines;
+  const displayedCnLines = useMemo(() => {
+    if (isEditMode) return editedCnLines.length > 0 ? editedCnLines : cnLines;
+    return supplemental ? supplementalReadingLines(id, cnLines) : cnLines;
+  }, [cnLines, editedCnLines, id, isEditMode, supplemental]);
   const displayedJpLines =
     isEditMode && jpEventLines.length > 0 ? jpEventLines : jpLines;
   const legacyVoiceSlotState = useMemo(() => {
@@ -1032,19 +1043,33 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     catch(error) { return { context: resolveSameStoryNativeCounterparts(undefined,[]), error:error instanceof Error ? error.message : '原译文对应关系无效' }; }
   },[currentStory,nativeAlignmentState.rows]);
   const nativeCounterparts = nativeCounterpartState.context;
+  const crossChapterLocations = useMemo(() => indexIrisLocations(currentStory, allStories), [currentStory, allStories]);
   const effectiveNativeEditSource = useMemo(() => currentNativeEditSource
     ? withNativeCounterpartPolicy(currentNativeEditSource,nativeCounterparts) : null,[currentNativeEditSource,nativeCounterparts]);
+  const currentTranslationReview = currentNativeEditSource?.revision?.translationReview;
+  const mergedNativeRows = useMemo(() => nativeAlignmentState.rows && !nativeCounterpartState.error
+    ? projectNativeProse(legacyVoiceRoute, mergeNativeAlignedRows(nativeAlignmentState.rows)) : null,
+    [legacyVoiceRoute, nativeAlignmentState.rows, nativeCounterpartState.error]);
+  const readingCoverage = useMemo(() => mergedNativeRows
+    ? nativeCoverage(mergedNativeRows, currentTranslationReview, currentStory) : null,
+    [mergedNativeRows, currentTranslationReview, currentStory]);
+  const hasChineseDisplay =
+    cnLines.length > 0 || (readingCoverage?.hasChinese ?? false) || (isEditMode && editedCnLines.length > 0);
+  const hasJapaneseDisplay = jpLines.length > 0;
+  // Some stories have no raw CN file; only the checked revision supplies Chinese.
+  // Follow actual availability until a reader action or a source deep link selects a mode.
+  const mode: ReaderMode = selectedMode ?? (hasJapaneseDisplay ? (hasChineseDisplay ? 'split' : 'jp') : 'cn');
   const nativePresentationState = useMemo(() => {
     if (nativeAlignmentState.rows === null) return { rows: null, error: nativeAlignmentState.error };
     try {
       if(nativeCounterpartState.error)throw Error(nativeCounterpartState.error);
       const rows = isEditMode ? (editedCnLines.length > 0
         ? applyNativeEditedLines(nativeAlignmentState.rows, editedCnLines) : nativeAlignmentState.rows)
-        : mergeNativeAlignedRows(nativeAlignmentState.rows);
+        : mergedNativeRows ?? [];
       return { rows: mode === 'split' || isEditMode ? rows : rows.filter(row => mode === 'cn' ? row.cn : row.jp), error: nativeAlignmentState.error };
     }
     catch (error) { return { rows: [], error: error instanceof Error ? error.message : '编辑事件对应失败' }; }
-  }, [nativeAlignmentState, nativeCounterpartState.error, isEditMode, editedCnLines, mode]);
+  }, [nativeAlignmentState, nativeCounterpartState.error, mergedNativeRows, isEditMode, editedCnLines, mode]);
   const cnVoiceSlots = nativePresentationState.rows !== null
     ? nativePresentationState.rows.map(row => row.cnSlot) : isEditMode
     ? legacyVoiceSlotState.cn.eventSlots
@@ -1058,6 +1083,8 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     [nativePresentationState.rows, displayedCnLines, displayedJpLines],
   );
   const nativeEventRows = useMemo(() => indexNativeEventRows(renderList), [renderList]);
+  const storyPaths = useMemo(() => isEditMode ? undefined : indexStoryPaths(legacyVoiceRoute, nativeEventRows),
+    [isEditMode, legacyVoiceRoute, nativeEventRows]);
   const nativeSourceEventRows = useMemo(() => indexNativeEventRows(nativeAlignmentState.rows ?? []), [nativeAlignmentState.rows]);
   const nativeSectionAnchors = useMemo(
     () => indexNativeSectionAnchors(currentStory, nativePresentationState.rows ?? [],
@@ -1232,11 +1259,11 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     setPendingRowScroll(null);
   }, [id]);
 
-  const revealRow = useCallback((rowIndex: number, highlight = false) => {
+  const revealRow = useCallback((rowIndex: number, highlight = false, searchHit = false) => {
     if (rowIndex < 0) return;
     voicePlaybackController.stop();
     setVisiblePage(Math.floor(rowIndex / storyRowsPerPage));
-    setPendingRowScroll({ rowIndex, highlight });
+    setPendingRowScroll({ rowIndex, highlight, searchHit });
   }, [storyRowsPerPage]);
 
   // The URL did not change just because switching to frost changed the page size.
@@ -1420,6 +1447,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
 
   useEffect(() => {
     if (!pendingRowScroll) return;
+    if (pendingRowScroll.searchHit && deferredSearchQuery !== searchQuery) return;
     const isPageTurn = pendingRowScroll.viewportTop === undefined && pageTurnDirection !== null
       && !pendingRowScroll.highlight
       && pendingRowScroll.rowIndex === visiblePage * storyRowsPerPage;
@@ -1476,7 +1504,10 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
         setPendingRowScroll(null);
         return;
       }
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const destination = pendingRowScroll.searchHit
+        ? searchScrollTarget(document.getElementById('line-' + effectiveRowIndex) ?? target)
+        : target;
+      destination.scrollIntoView({ behavior: pendingRowScroll.searchHit ? 'instant' : 'smooth', block: 'center' });
       if (pendingRowScroll.highlight) {
         target.classList.add('ring-4', 'ring-amber-400');
         window.setTimeout(
@@ -1487,7 +1518,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       setPendingRowScroll(null);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [id, pageTurnDirection, pendingRowScroll, r18DisplayPlan, renderList, storyRowsPerPage, visiblePage, nativeSectionAnchors]);
+  }, [id, deferredSearchQuery, searchQuery, pageTurnDirection, pendingRowScroll, r18DisplayPlan, renderList, storyRowsPerPage, visiblePage, nativeSectionAnchors]);
 
   const normalizedQuery = useMemo(
     () => normalizeSearchText(deferredSearchQuery),
@@ -1501,16 +1532,16 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       if (isKanaR18LockedRow(row)) return;
       const header = row.cn?.isHeader ? row.cn : row.jp?.isHeader ? row.jp : undefined;
       const choice = row.cn?.isChoice ? row.cn : row.jp?.isChoice ? row.jp : undefined;
+      // A single index entry contains one language's byline and body.
+      // Keep that join, but never invent a match across two languages.
       const searchable = [
-        row.cn?.speaker,
-        row.cn?.text,
-        row.jp?.speaker,
-        row.jp?.text,
+        row.cn && row.cn.speaker + '：' + row.cn.text,
+        row.jp && row.jp.speaker + '：' + row.jp.text,
         header?.headerSection ? `第${header.headerSection}节 节${header.headerSection}` : '',
         header?.headerBranch ? `分支${header.headerBranch} 路线${header.headerBranch}` : '',
         choice?.choiceLabel ? `${choice.choiceLabel} 选项 分支` : '',
-      ].filter(Boolean).join(' ');
-      if (normalizeSearchText(searchable).includes(query)) matches.push(index);
+      ];
+      if (searchable.some(part => part && normalizeSearchText(part).includes(query))) matches.push(index);
     });
     return matches;
   }, [renderList]);
@@ -1518,6 +1549,30 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
     () => findMatchedIndices(normalizedQuery),
     [findMatchedIndices, normalizedQuery],
   );
+
+  // Home snippets carry only the search term. Resolve it against the final
+  // display projection, never against a raw event index or a protected row.
+  const openedSearch = useRef('');
+  useEffect(() => {
+    const openResult = () => {
+      const term = readStorySearchHash(window.location.hash);
+      if (!term) { openedSearch.current = ''; return; }
+      if (isLocal || isEditMode || loading || !storyIndexReady || !currentStory ||
+          (currentLegacyVoiceRoutePath && !currentNativeEditSource) || !renderList.length) return;
+      const key = id + window.location.hash;
+      if (openedSearch.current === key) return;
+      const matches = findMatchedIndices(normalizeSearchText(term));
+      if (!matches.length) return;
+      openedSearch.current = key;
+      setSearchQuery(term);
+      setCurrentMatchIndex(0);
+      revealRow(matches[0], false, true);
+    };
+    openResult();
+    window.addEventListener('hashchange', openResult);
+    return () => window.removeEventListener('hashchange', openResult);
+  }, [id, isLocal, isEditMode, loading, storyIndexReady, currentStory, currentLegacyVoiceRoutePath,
+    currentNativeEditSource, renderList.length, findMatchedIndices, revealRow]);
 
   const jumpToNextMatch = useCallback(() => {
     const immediateQuery = normalizeSearchText(searchQuery);
@@ -1530,7 +1585,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
       ? 0
       : (currentMatchIndex + 1) % currentMatches.length;
     setCurrentMatchIndex(next);
-    revealRow(currentMatches[next]);
+    revealRow(currentMatches[next], false, true);
   }, [
     currentMatchIndex,
     findMatchedIndices,
@@ -2014,14 +2069,15 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
   const jumpToChoice = (rowIndex: number, choice: StoryLine) => {
     if (!choice.choiceTargetId) return;
     if (currentLegacyVoiceRoutePath) {
-      const locale = renderList[rowIndex]?.jp === choice ? 'jp' : 'cn';
+      const row: Partial<NativeAlignedRow> | undefined = renderList[rowIndex];
+      // A revision can translate an option that exists only in the JP script.
+      // Its target is still a JP event, even when the displayed label is Chinese.
+      const translated = row?.cn === choice && row.cnIndices?.length === 0;
+      if (translated && (!row.jp?.isChoice || row.jp.choiceTargetId !== choice.choiceTargetId)) return;
+      const locale = row?.jp === choice || translated ? 'jp' : 'cn';
       const targetIndex = nativeEventRows[locale].get(choice.choiceTargetId);
       if (targetIndex !== undefined) {
         revealRow(targetIndex, true);
-        return;
-      }
-      if (choice.choiceTargetId === 'end-001') {
-        revealRow(renderList.length - 1, true);
         return;
       }
       // A same-looking offset in the other compiled language is not a target.
@@ -2058,16 +2114,19 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
 
   if (loading) return <LoadingScreen />;
 
-  const currentTranslationReview=currentNativeEditSource?.revision?.translationReview;
-  const readingCoverage=nativeAlignmentState.rows && !nativeCounterpartState.error ? nativeCoverage(mergeNativeAlignedRows(nativeAlignmentState.rows),currentTranslationReview,currentStory) : null;
-  const hasChineseDisplay =
-    cnLines.length > 0 || (readingCoverage?.hasChinese ?? false) || (isEditMode && editedCnLines.length > 0);
-  const hasJapaneseDisplay = jpLines.length > 0;
   const modeAvailability: Record<ReaderMode, boolean> = {
     cn: hasChineseDisplay,
     split: hasChineseDisplay && hasJapaneseDisplay,
     jp: hasJapaneseDisplay,
   };
+  function retainModePosition(nextMode: ReaderMode, preferred?: number) {
+    if (isEditMode || !nativePresentationState.rows || !mergedNativeRows) return;
+    const position = captureModePosition(readerDocumentRef.current, nativePresentationState.rows,
+      mergedNativeRows, nextMode, preferred);
+    if (position) setPendingRowScroll({ rowIndex: position.rowIndex, viewportTop: position.top, highlight: false });
+    // Do not display metrics belonging to the previous language or geometry.
+    setLineCounts({});
+  }
   const generalVoiceHasNoTrustedJapaneseColumn =
     currentStory?.category === 'general_voice' &&
     hasChineseDisplay &&
@@ -2198,7 +2257,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
           </div>
 
           <div className="magi-reader-header-actions ml-auto flex shrink-0 items-center gap-1">
-            <button
+            {!supplemental && <button
               type="button"
               data-voice-panel-toggle="true"
               aria-expanded={voicePanelExpanded}
@@ -2228,7 +2287,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     ? '!'
                     : `${legacyVoiceSummary.resolvedLines}/${legacyVoiceSummary.totalLines}`}
               </span>
-            </button>
+            </button>}
             <button
               type="button"
               aria-pressed={isEditMode}
@@ -2242,7 +2301,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
               }`}
             >
               <Leaf size={14} />
-              <span className="hidden sm:inline">{pendingEditStoryId === id ? '准备编辑…' : isEditMode ? '返回阅读' : '协助汉化'}</span>
+              <span className="sr-only sm:not-sr-only">{pendingEditStoryId === id ? '准备编辑…' : isEditMode ? '返回阅读' : '协助汉化'}</span>
             </button>
             <div className={`flex rounded p-0.5 text-[10px] font-bold ${isNightTheme(theme) ? 'bg-white/10' : 'bg-black/5'}`}>
               {(['cn', 'split', 'jp'] as const).map(nextMode => (
@@ -2266,7 +2325,18 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                   }
                   aria-pressed={mode === nextMode}
                   onClick={() => {
-                    if (modeAvailability[nextMode]) setMode(nextMode);
+                    if (!modeAvailability[nextMode] || mode === nextMode) return;
+                    // A source deep link selects the initial language, not a permanent
+                    // lock. Consume it only on an explicit language change; preserve
+                    // search links, section anchors, query parameters and history.
+                    let anchor = '';
+                    try { anchor = decodeURIComponent(window.location.hash.slice(1)); } catch { /* malformed hash */ }
+                    const source = resolveNativeSourceAnchor(anchor, nativeEventRows);
+                    retainModePosition(nextMode, source?.rowIndex);
+                    if (source || resolveNativeSourceAnchor(anchor, nativeSourceEventRows)) {
+                      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+                    }
+                    setMode(nextMode);
                   }}
                   className={`rounded px-2 py-1 ${
                     mode === nextMode
@@ -2364,7 +2434,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     >
                       🔗 我的工具与动态
                     </button>
-                    {!isLocal && !isEditMode && !loadError && (
+                    {!isLocal && !supplemental && !isEditMode && !loadError && (
                       <div className="magi-reader-utility-voice-actions">
                         <VoiceSequenceControls
                           onStart={startLegacyVoiceSequence}
@@ -2461,6 +2531,7 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
           >
             {!loadError && <MaterialFrameLabel theme={theme} story={id} page={visiblePage} pages={pageCount}
               direction={pageTurnDirection} sequence={pageTurnSequence} />}
+            {!loadError && utilityPanelOpen && <ReaderDockClearance />}
             {!loadError && <div className="magi-reader-document-statistics">
               <SourceStatistics stats={textStatistics.total} label="全文" />
               <span className="magi-reader-source-statistics" data-page-measured-lines="true">本页实排 LINES CN {measuredPageLines.cn} / JP {measuredPageLines.jp}</span>
@@ -2657,8 +2728,6 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     )}
                 </div>
 
-                </>)}
-
                 <div className="magi-proofreading-fields mt-3">
                   <label className="magi-proofreading-label">
                     昵称（可选）
@@ -2683,6 +2752,8 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
                     />
                   </label>
                 </div>
+
+                </>)}
 
                 <div className="magi-proofreading-submit-panel mt-3">
                   {currentLegacyVoiceRoutePath ? (
@@ -2761,6 +2832,12 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
             {currentStory?.supplement_source && <aside data-supplement-source="true" className="mb-4 rounded-lg border border-current/20 px-3 py-2 text-xs leading-relaxed">
               <strong>{currentStory.supplement_source.title}</strong> · {currentStory.supplement_source.credit}
               <p className="mt-1">{currentStory.supplement_source.note}</p>
+              {comparison && <p className="my-1" data-edition-comparison>
+                {comparison.note}{' '}
+                <a className="inline-block py-1 font-semibold underline underline-offset-2" href={comparison.href}>
+                  {comparison.label} →
+                </a>
+              </p>}
               <p>来源：{currentStory.supplement_source.filename}，第 {currentStory.supplement_source.start_line}–{currentStory.supplement_source.end_line} 行。</p>
               <a className="underline" href={currentStory.supplement_source.original_path} download={currentStory.supplement_source.filename}>原始文本</a>
             </aside>}
@@ -2816,15 +2893,22 @@ export default function ReaderPage({ params }: { params: Promise<{ id: string }>
               const row = renderList[index];
               if (!row) return null;
               const nativeSections = nativeSectionAnchors.byRow.get(index) ?? [];
+              const pathLabel = storyPaths?.get(index);
               const titleOnly = !isEditMode && nativeSections.some(section => isNativeSectionTitleRow(row, section))
                 && !activeVoiceSlots[index]?.cues.length;
               return (
                 <Fragment key={index}>
                 {nativeSections.map(section => <NativeChapterHeading key={section.anchorId} section={section} mode={mode} />)}
+                {pathLabel && <div data-native-story-path={pathLabel} role="heading" aria-level={3}
+                  className="my-5 flex items-center justify-center gap-3 text-center text-sm font-semibold tracking-wide">
+                  <span className="h-px flex-1 bg-current opacity-30" aria-hidden="true" />
+                  {pathLabel}
+                  <span className="h-px flex-1 bg-current opacity-30" aria-hidden="true" />
+                </div>}
                 {!titleOnly && <StoryRow
                   sourceStoryId={currentStory?.source_identity}
                   readerStoryId={currentStory?.id}
-                  counterpartRelation={nativeCounterpartForRow(nativeCounterparts,row) ?? crossChapterRelationForRow(currentStory, row)}
+                  counterpartRelation={nativeCounterpartForRow(nativeCounterparts,row) ?? crossChapterRelationForRow(currentStory, row, crossChapterLocations)}
                   translationReview={'nativeKeys' in row ? translationReviewForRow(row as NativeAlignedRow,currentTranslationReview) : undefined}
                   row={row}
                   nativeScriptHeader={Boolean(currentStory?.native_sections && currentStory.native_sections.length > 1)}
@@ -3316,6 +3400,15 @@ function StoryRow({
               }}
             />
           </label>
+        ) : choice.choiceTargetId === 'end-001' && 'nativeKeys' in row ? (
+          <span data-native-choice-end className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-current/40 px-5 py-2.5 text-sm font-bold">
+            <span lang={choice === row.jp ? 'ja' : 'zh-Hans'}
+              data-reader-text-content={choice === row.jp ? 'jp' : 'cn'}
+              className={choice === row.jp ? 'reader-font-jp-title' : 'reader-font-cn-title'}>
+              {choice.choiceLabel || choice.text}
+            </span>
+            <span className="text-[11px] font-normal opacity-75">本脚本终点</span>
+          </span>
         ) : (
           <button
             type="button"
@@ -3344,25 +3437,24 @@ function StoryRow({
     return prefix && normalized(prefix[1]) === normalized(line.speaker)
       ? line.text.slice(prefix[0].length - 1) : line.text;
   };
-  const cnSpeakerMatches =
-    Boolean(normalizedQuery) &&
-    normalizeSearchText(
-      translatedSpeaker(row.cn?.speaker || ''),
-    ).includes(normalizedQuery);
-  const jpSpeakerMatches =
-    Boolean(normalizedQuery) &&
-    normalizeSearchText(row.jp?.speaker || '').includes(normalizedQuery);
   const reviewedRow = row as Partial<NativeAlignedRow>;
+  const cnDisplay = !isEditMode && nativeSpeakerEditable === false
+    ? inlineSpeakerForReading(sourceStoryId, reviewedRow) : row.cn;
+  const cnName = normalizedQuery && cnDisplay ? translatedSpeaker(cnDisplay.speaker) : '';
+  const jpName = normalizedQuery && row.jp ? row.jp.speaker : '';
+  const cnSpeakerMatches = Boolean(cnName && cnDisplay && startsInSpeaker(cnName, displayedText(cnDisplay), normalizedQuery));
+  const jpSpeakerMatches = Boolean(jpName && row.jp && startsInSpeaker(jpName, displayedText(row.jp), normalizedQuery));
   const renderBodyText = (language: 'cn' | 'jp') => {
-    const line = row[language];
+    const line = language === 'cn' ? cnDisplay : row.jp;
     if (!line) return null;
     const paragraphs = reviewedRow.reviewedParagraphs?.[language];
-    if (!paragraphs) return <StoryText text={displayedText(line)} query={query} theme={theme} showLineBreaks={showLineBreaks} />;
+    const speaker = language === 'cn' ? (cnSpeakerMatches ? cnName : '') : (jpSpeakerMatches ? jpName : '');
+    if (!paragraphs) return <StoryText text={displayedText(line)} speaker={speaker} query={query} theme={theme} showLineBreaks={showLineBreaks} />;
     return paragraphs.map((paragraph, paragraphIndex) => <span key={paragraphIndex}
       data-native-paragraph={paragraphIndex} className={`block ${paragraphIndex ? 'mt-3' : ''}`}>
       {paragraphIndex > 0 && paragraph.speaker && paragraph.speaker !== line.speaker && !/^(旁白|ナレーション)$/u.test(paragraph.speaker)
         && <span className="mr-2 text-xs font-semibold">{language === 'cn' ? translatedSpeaker(paragraph.speaker) : paragraph.speaker}</span>}
-      <StoryText text={displayedText(paragraph)} query={query} theme={theme} showLineBreaks={showLineBreaks} />
+      <StoryText text={displayedText(language === 'cn' && cnDisplay !== row.cn ? line : paragraph)} speaker={paragraphIndex === 0 ? speaker : ''} query={query} theme={theme} showLineBreaks={showLineBreaks} />
     </span>);
   };
   const legacyVoiceCues = voiceSlot?.cues ?? [];
@@ -3400,13 +3492,15 @@ function StoryRow({
         data-native-event-keys={'nativeKeys' in row ? JSON.stringify(row.nativeKeys) : undefined}
         data-native-pairing={'pairing' in row ? String(row.pairing ?? 'same-variant') : undefined}
       data-voice-layout={hasVoice ? (mode === 'split' ? bilingualLayout : 'single') : undefined}
+      // Padding is reserved by the text-row class before this measurement
+      // arrives. Adding it after a page jump would displace the target.
       data-lines-cn={lineCounts?.cn}
       data-native-review={reviewedRow.reviewedPassage ? 'source-correspondence' : undefined}
       data-correspondence-layout={sourceStoryId === 'narcissu-3rd/nard01' && mode === 'split' && (reviewedRow.reviewedPassage || reviewedRow.pendingReviewPassage) ? bilingualLayout : undefined}
       data-translation-review={translationReview?.state}
       title={translationReview?.state==='pending' ? `${translationReview.credit}补译 · 待校对` : undefined}
       data-lines-jp={lineCounts?.jp}
-      className={`group relative flex transition-colors ${sourceStoryId === 'narcissu-3rd/nard01' && (reviewedRow.reviewedPassage || reviewedRow.pendingReviewPassage) ? 'flex-wrap' : ''} ${bilingualStoryPairClass(
+      className={`magi-reader-text-row group relative flex transition-colors ${sourceStoryId === 'narcissu-3rd/nard01' && (reviewedRow.reviewedPassage || reviewedRow.pendingReviewPassage) ? 'flex-wrap' : ''} ${bilingualStoryPairClass(
         mode,
         bilingualLayout,
       )} ${
@@ -3450,7 +3544,7 @@ function StoryRow({
               <input
                 aria-label={`第 ${index + 1} 行角色名`}
                 readOnly={nativeSpeakerEditable === false}
-                title={nativeSpeakerEditable === false ? '原作没有独立的可写姓名字段；含姓名的 IKURA 正文可直接编辑' : undefined}
+                title={nativeSpeakerEditable === false ? '原作没有独立的可写姓名字段；行内姓名保留在正文中' : undefined}
                 className="magi-translation-speaker-input reader-font-cn-title w-20 flex-shrink-0 px-1 py-1 text-right font-bold leading-tight outline-none md:w-24"
                 value={
                   editedLines[editIndex]?.speaker
@@ -3525,7 +3619,7 @@ function StoryRow({
             </>
           ) : row.cn ? (
             <>
-              <SpeakerLabel line={row.cn} highlighted={cnSpeakerMatches} language="cn" native={nativeSpeakerEditable !== undefined} />
+              <SpeakerLabel line={cnDisplay ?? row.cn} highlighted={cnSpeakerMatches} language="cn" native={nativeSpeakerEditable !== undefined} />
               <div data-reader-text-cell="cn" className={`min-w-0 flex-1 break-words whitespace-pre-wrap pt-0.5 ${lineTextAlignClass(row.cn)} ${lineKindClass(row.cn)}`}>
                 {translationReview?.state==='pending' && <span data-author-translation="pending" className="magi-author-translation-badge mb-1 block text-[10px] font-semibold opacity-75">{translationReview.credit}补译 · 待校对</span>}
                 <span data-reader-text-content="cn">

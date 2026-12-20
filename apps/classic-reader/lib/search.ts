@@ -19,12 +19,18 @@ const indexSearchCharacters = (value: string): IndexedCharacter[] => {
     if (codePoint === undefined) break;
 
     const character = String.fromCodePoint(codePoint);
-    const end = offset + character.length;
-    const normalizedCharacter = character.normalize('NFKC').toLocaleLowerCase();
+    let end = offset + character.length;
+    // The full-text worker normalizes whole strings. Keep the kana and its
+    // voicing mark together while mapping the result back to the original.
+    if (/[\u3099\u309a\uff9e\uff9f]/u.test(value.charAt(end))) end++;
+    const normalizedCharacter = value.slice(offset, end).normalize('NFKC').toLocaleLowerCase();
 
     for (const normalized of normalizedCharacter) {
       if (SEARCH_CHARACTER_RE.test(normalized)) {
-        indexed.push({ normalized, start: offset, end });
+        // indexOf reports UTF-16 offsets; both halves point to the source glyph.
+        const unit = { normalized: normalized === '瀨' ? '濑' : normalized, start: offset, end };
+        indexed.push(unit);
+        if (normalized.length === 2) indexed.push({ ...unit, normalized: '' });
       }
     }
 
@@ -35,7 +41,7 @@ const indexSearchCharacters = (value: string): IndexedCharacter[] => {
 };
 
 export const normalizeSearchText = (value: string): string =>
-  indexSearchCharacters(value).map(character => character.normalized).join('');
+  value.normalize('NFKC').toLocaleLowerCase().replaceAll('瀨', '濑').replace(/[^\p{L}\p{N}]+/gu, '');
 
 export const findNormalizedRanges = (
   value: string,
@@ -67,13 +73,27 @@ export const findNormalizedRanges = (
   return ranges;
 };
 
+// Search indexes store one speaker + body. Reader renders that string
+// in two elements. Keep normalized offsets separate from original offsets.
+export function startsInSpeaker(speaker: string, text: string, normalizedQuery: string): boolean {
+  if (!normalizedQuery || !speaker) return false;
+  const name = normalizeSearchText(speaker);
+  const index = (name + normalizeSearchText(text)).indexOf(normalizedQuery);
+  return index >= 0 && index < name.length;
+}
+
 export const splitHighlightSegments = (
   value: string,
   query: string,
+  speaker = '',
 ): HighlightSegment[] => {
   if (!query) return [{ text: value, highlight: false }];
 
-  const ranges = findNormalizedRanges(value, query);
+  const prefix = speaker ? speaker + '：' : '';
+  const all = findNormalizedRanges(prefix + value, query);
+  const ranges = !prefix ? all : all
+    .filter(range => range.end > prefix.length)
+    .map(range => ({ start: Math.max(0, range.start - prefix.length), end: range.end - prefix.length }));
   if (ranges.length === 0) return [{ text: value, highlight: false }];
 
   const segments: HighlightSegment[] = [];

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { captureReadingPosition, pageForReadingRow, restoreReadingPosition } from './reader-theme-position.ts';
+import { captureModePosition, captureReadingPosition, pageForReadingRow, restoreReadingPosition } from './reader-theme-position.ts';
 
 function fixture(rows: number[][]) {
   let delta: ScrollToOptions | undefined;
@@ -50,4 +50,17 @@ test('a folded scene stays one viewport slot across the 200 / 120 page boundary'
   delete row.dataset.readerRowIndex;
   row.id = 'line-212';
   assert.deepEqual(captureReadingPosition(doc), {rowIndex: 212, top: -20});
+});
+
+test('mode switches preserve visible native identities across a filtered page boundary', () => {
+  const all = Array.from({length:203}, (_,i) => ({cn:i === 0 ? undefined : {}, jp:i === 201 ? undefined : {}}));
+  const cn = all.filter(x => x.cn);
+  const {doc} = fixture([[198,60,55],[199,355,100],[200,480,100],[201,825,85]]);
+  assert.deepEqual(captureModePosition(doc,cn,all,'split',199),{rowIndex:200,top:275});
+  assert.deepEqual(captureModePosition(doc,cn,all,'jp',200),{rowIndex:200,top:275});
+  assert.deepEqual(captureModePosition(doc,cn,all,'cn',201),{rowIndex:199,top:275});
+  assert.deepEqual(captureModePosition(doc,cn,all,'jp',198),{rowIndex:199,top:-20});
+  assert.equal(captureModePosition(doc,cn,structuredClone(all),'split'),null);
+  assert.equal(captureModePosition(fixture([[200,120,33]]).doc,cn,all,'jp'),null);
+  assert.equal(captureModePosition(null,cn,all,'split'),null);
 });

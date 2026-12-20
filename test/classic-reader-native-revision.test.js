@@ -109,12 +109,13 @@ test('JP-origin revision survives actual reader pipeline, TXT, regenerated searc
   assert.deepEqual(rows[added].cnSlot,rows[added].jpSlot,'new Chinese uses its own Japanese native occurrence, not old CN offset');
   const modules=classicModules(),parse=t=>parseStoryContent(t,{mergeConsecutiveTextLines:false}).lines;
   const currentNativeCorrespondence=await fs.readFile(path.join(target,`data/legacy-vn/${identity}.alignment.json`),'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
-  const actual=modules.fragments('app/reader/[id]/page.tsx',['nativeAlignmentState','nativeCounterpartState','nativePresentationState'],{
-    ...modules.load('lib/legacy-vn-alignment.ts'),...modules.load('lib/legacy-vn-correspondence.ts'),...modules.load('lib/native-section-anchors.ts'),projectNativeReaderRevisionRows,
-    currentStory:entry,
+  const actual=modules.fragments('app/reader/[id]/page.tsx',['nativeAlignmentState','nativeCounterpartState','mergedNativeRows','currentTranslationReview','readingCoverage','hasChineseDisplay','hasJapaneseDisplay','mode','nativePresentationState'],{
+    ...modules.load('lib/legacy-vn-alignment.ts'),...modules.load('lib/legacy-vn-correspondence.ts'),...modules.load('lib/native-section-anchors.ts'), ...modules.load('lib/native-prose.ts'),projectNativeReaderRevisionRows,
+    currentStory:entry, ...modules.load('lib/generic-progress.ts'),cnLines:[],jpLines:parse(loaded.jp),selectedMode:null,
     currentNativeEditSource:loaded.source,nativeEditState:{error:''},useMemo:f=>f(),legacyVoiceRoute:loaded.route,cnEventLines:parse(loaded.cn),jpEventLines:parse(loaded.jp),
-    currentLegacyVoiceRoutePath:'/native/routes',currentNativeCorrespondence,nativeCorrespondenceState:{error:''},isEditMode:false,editedCnLines:[],mode:'split',
+    currentLegacyVoiceRoutePath:'/native/routes',currentNativeCorrespondence,nativeCorrespondenceState:{error:''},isEditMode:false,editedCnLines:[],
   });
+  assert.equal(actual.mode,'split','JP-only source acquires its Chinese display from a verified revision');
   assert.equal(actual.nativeAlignmentState.error,'');assert.deepEqual(actual.nativeAlignmentState.rows,rows);
   assert.deepEqual(actual.nativePresentationState.rows,mergeNativeAlignedRows(rows));
   const downloaded=[];modules.fragments('app/reader/[id]/page.tsx',['downloadNativeRevisionText'],{currentNativeEditSource:loaded.source,serializeNativeRevisionText,triggerUtf8Download:(bytes,name)=>downloaded.push({bytes,name}),id:entry.id}).downloadNativeRevisionText();
@@ -240,4 +241,44 @@ test('revised JP-origin row never steals a CN sequence follow target merely beca
   assert.equal(buildLegacyVoiceSequence(route,'zh-CN',[own,foreign])[0].rowIndex,0);
   assert.equal(buildLegacyVoiceSequence(route,'zh-CN',[foreign])[0].rowIndex,null);
   assert.equal(buildLegacyVoiceSequence(route,'zh-CN',[own,{eventIds:['mjo-bf9'],cues:[]}])[0].rowIndex,0);
+});
+
+test('translated JP-only options follow the original route, not a same-offset CN event', async () => {
+  const modules = classicModules();
+  const { indexNativeEventRows } = modules.load('lib/native-section-anchors.ts');
+  for (const [identity, targets] of [
+    ['narcissu-3rd/product', [[6, 11], [7, 18], [8, 41], [9, 46], [15, 18], [16, 41]]],
+    ['narcissu-himeko/omake_062', [[48, 50], [49, 68]]],
+  ]) {
+    const rows = mergeNativeAlignedRows((await stateFor(identity)).rows);
+    if (identity === 'narcissu-3rd/product') {
+      assert.equal(rows[6].cn.choiceTargetId, rows[15].cn.choiceTargetId);
+      assert.equal(rows[15].cn.choiceTargetId, 'mjo-222');
+      assert.deepEqual(rows[15].cnIndices, []);
+    }
+    for (const lang of ['split', 'cn', 'jp']) {
+      const renderList = rows.filter(r => lang === 'split' || r[lang]);
+      const nativeEventRows = indexNativeEventRows(renderList);
+      const calls = [];
+      const { jumpToChoice } = modules.fragments('app/reader/[id]/page.tsx', ['jumpToChoice'], {
+        renderList, nativeEventRows, currentLegacyVoiceRoutePath: identity,
+        revealRow: (idx, focus) => calls.push([rows.indexOf(renderList[idx]), focus]),
+      });
+      const expected = [];
+      for (const [from, to] of targets) {
+        const index = renderList.indexOf(rows[from]);
+        if (index < 0) continue;
+        const option = rows[from][lang === 'jp' ? 'jp' : 'cn'];
+        assert.ok(option?.isChoice);
+        jumpToChoice(index, option);
+        expected.push([to, true]);
+      }
+      assert.deepEqual(calls, expected, identity + ' ' + lang);
+      if (identity === 'narcissu-3rd/product' && lang !== 'jp') {
+        nativeEventRows.jp.delete('mjo-222');
+        jumpToChoice(renderList.indexOf(rows[15]), rows[15].cn);
+        assert.deepEqual(calls, expected, 'no fallback to CN afterword when JP target is absent');
+      }
+    }
+  }
 });

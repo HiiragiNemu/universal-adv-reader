@@ -30,7 +30,7 @@ export function createSearchWorkerClient<T>(options: {
     timer = undefined;
     if (stopped) return;
     try {
-      const current = (options.createWorker ?? (() => new Worker('/search-worker.js?v=3')))();
+      const current = (options.createWorker ?? (() => new Worker('/search-worker.js?v=6')))();
       worker = current;
       current.onmessage = event => { if (!stopped && worker === current) options.onmessage(event); };
       current.onerror = event => {

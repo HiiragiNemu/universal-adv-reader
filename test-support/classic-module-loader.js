@@ -75,6 +75,7 @@ export function readerRowFragments(theme = 'frost') {
     NativeCorrespondenceReview: modules.load('components/NativeCorrespondenceReview.tsx').default,
     StoryText: text.default, LineBreakMarkerText: text.LineBreakMarkerText,
     ...dictionary, ...layout, ...titles, ...modules.load('lib/native-section-anchors.ts'),
+    ...modules.load('lib/search.ts'), ...modules.load('lib/native-inline-speaker.ts'),
     isNightTheme: value => ['dark', 'frost'].includes(value),
     useGlobal: () => ({ nameColorsEnabled: true }),
     // Voice behavior has its own real routing/player tests. No voice control is

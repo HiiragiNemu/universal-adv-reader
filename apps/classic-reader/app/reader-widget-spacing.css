@@ -65,3 +65,13 @@
     }
   }
 }
+
+@layer reader-visual-revision {
+  /* The curved scrollbar's pointer rail sits outside the filtered surface.
+     Keep the docked close control clear of it without shrinking the hit rail. */
+  html[data-reader-theme] body #magi-reader-display.magi-reader-root:has(.magi-reader-main.magi-optical-scroll-owned)
+    .magi-reader-utility-widget[data-default-dock="top-right"]:not([style*="left:"]) {
+    right: max(2.125rem, env(safe-area-inset-right)) !important;
+    max-width: calc(100% - max(2.125rem, env(safe-area-inset-right)) - .35rem) !important;
+  }
+}

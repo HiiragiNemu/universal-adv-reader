@@ -14,8 +14,8 @@ function fixture(identity){
   const cnText=fs.readFileSync(path.join(pub,story.path_cn),'utf8'),jpText=fs.readFileSync(path.join(pub,story.path_jp),'utf8');
   const cn=parser.parseStoryContent(cnText,{mergeConsecutiveTextLines:false}).lines,jp=parser.parseStoryContent(jpText,{mergeConsecutiveTextLines:false}).lines;
   const doc=route.chineseVariantId===route.japaneseVariantId?null:read(path.join(pub,`data/legacy-vn/${identity}.alignment.json`));
-  const state=modules.fragments(page,['activeLegacyVoiceSlot','currentNativeCorrespondence','nativeAlignmentState','nativeCounterpartState','nativePresentationState','cnVoiceSlots','jpVoiceSlots','renderList','activeVoiceSlots'],{
-    ...routing,...alignment,...cross,...modules.load('lib/native-reader-revision.ts'),...modules.load('lib/native-section-anchors.ts'),
+  const state=modules.fragments(page,['activeLegacyVoiceSlot','currentNativeCorrespondence','nativeAlignmentState','nativeCounterpartState','mergedNativeRows', 'nativePresentationState','cnVoiceSlots','jpVoiceSlots','renderList','activeVoiceSlots'],{
+    ...routing,...alignment,...cross,...modules.load('lib/native-reader-revision.ts'),...modules.load('lib/native-section-anchors.ts'), ...modules.load('lib/native-prose.ts'),
     currentStory:story,useMemo:f=>f(),currentNativeEditSource:null,nativeEditState:{error:''},legacyVoiceRoute:route,
     cnEventLines:cn,jpEventLines:jp,cnSource:{raw:cnText},jpSource:{raw:jpText},currentLegacyVoiceRoutePath:routing.legacyVoiceRoutePath(identity),
     nativeCorrespondenceState:{route,cnRaw:cnText,jpRaw:jpText,data:doc,error:'',loading:false},isEditMode:false,editedCnLines:[],mode:'split',
@@ -26,6 +26,7 @@ function fixture(identity){
 }
 const text=modules.load('components/StoryText.tsx');
 const {StoryRow}=modules.fragments(page,['countLineBreaks','translatedSpeaker','lineTextAlignClass','lineKindClass','speakerColor','SourceStatistics','SpeakerLabel','StoryRow'],{
+  ...modules.load('lib/search.ts'), ...modules.load('lib/native-inline-speaker.ts'), ...modules.load('lib/native-section-anchors.ts'),
   StoryText:text.default,LineBreakMarkerText:text.LineBreakMarkerText,...modules.load('app/config/dictionary.ts'),...modules.load('lib/bilingual-layout.ts'),...modules.load('lib/official-tw-titles.ts'),
   isNightTheme:v=>['dark','frost'].includes(v),useGlobal:()=>({nameColorsEnabled:true}),VoicePlayButton:()=>{throw Error('Unexpected voice mount')},
 });

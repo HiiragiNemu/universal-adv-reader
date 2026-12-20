@@ -50,6 +50,8 @@ try {
     assert((await browser.evaluate("document.querySelector('[data-edit-startup-status]')?.textContent")).includes('自动打开'));
     await browser.evaluate('window.__holdNativeEdit = false');
     await browser.wait("!!document.querySelector('[data-native-review-submit=export-only]') && !!document.querySelector('.magi-translation-textarea')", 45000);
+    assert.equal(await browser.evaluate("document.querySelectorAll('.magi-proofreading-fields').length"), 0,
+      'Native exports must not ask for a nickname or note that the patch cannot save');
     const original = await browser.evaluate("document.querySelector('.magi-translation-textarea').value");
     const replacement = original + '〔导出回归测试，不上传〕';
     await browser.evaluate(`(() => { const field=document.querySelector('.magi-translation-textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,${JSON.stringify(replacement)});field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true})); })()`);

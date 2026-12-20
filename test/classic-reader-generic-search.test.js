@@ -31,7 +31,7 @@ const manifest = () => JSON.parse(read('search_index_manifest.generic.json'));
 const indexBytes = m => Buffer.concat(m.chunks.map((_, i) => read(`search-chunks/generic/${m.sha256}/${String(i).padStart(4, '0')}.part`)));
 async function workerHarness(m, failure = false) {
   let listener; const messages = [], urls = [];
-  const sandbox = { Uint8Array, Uint32Array, TextDecoder, TextEncoder, AbortController, DOMException, URL, crypto: webcrypto, setTimeout,
+  const sandbox = { Map, Uint8Array, Uint32Array, TextDecoder, TextEncoder, AbortController, DOMException, URL, crypto: webcrypto, setTimeout,
     self: { addEventListener(_name, fn) { listener = fn; }, postMessage(message) { messages.push(message); } },
     fetch: async (url, options) => { urls.push(url); assert.match(url, /^\/search-chunks\/generic\/[a-f0-9]{64}\/\d{4}\.part$/); if (options.signal.aborted) throw new DOMException('Aborted', 'AbortError');
       if (failure) return new Response('missing', { status: 404 });
@@ -40,7 +40,8 @@ async function workerHarness(m, failure = false) {
   vm.runInNewContext(fs.readFileSync(path.join(classicApp, 'public/search-worker.js'), 'utf8'), sandbox);
   const send = data => listener({ data });
   const wait = async predicate => { for(let i=0;i<1000;i++){ const found = messages.find(predicate); if(found) return JSON.parse(JSON.stringify(found)); await new Promise(r=>setTimeout(r,5)); } throw Error('Worker result timed out'); };
-  send({ type: 'init', sources: [{ ...m, chunk_base_url: `/search-chunks/generic/${m.sha256}/` }] });
+  const { bindSearchProse } = modules.load('lib/native-prose.ts');
+  send({ type: 'init', sources: [{ ...m, readingProse: bindSearchProse(m.sources), chunk_base_url: `/search-chunks/generic/${m.sha256}/` }] });
   return { send, wait, messages, urls };
 }
 test('generic search artifacts bind the current selected catalog, every CN/JP body and chunk digest', () => {
@@ -78,6 +79,66 @@ test('real inherited worker prepares local chunks, reports progress and filters 
   }
   assert.equal(h.urls.length,m.chunks.length,'loaded index is reused');
 });
+test('the final transcript is searchable by either line of its two-turn paragraph but never by an internal transcription code',async()=>{
+  const h=await workerHarness(manifest()),id='legacy-narcissu-texts-bride-012';
+  for(const [sequence,query] of ['修正液','反面教材','0-F-0021'].entries()){
+    h.send({type:'search',sequence:sequence+1,query,includeJapanese:false});
+    const result=await h.wait(x=>x.type==='results'&&x.sequence===sequence+1);
+    const hit=result.matches.find(x=>x[0]===id);
+    if(sequence===2)assert.equal(hit,undefined);
+    else {assert.ok(hit?.[1].includes(query));assert.doesNotMatch(hit[1],/\[0-F-/);}
+  }
+});
+
+test('generic worker finds recovered Chinese prose without reintroducing the dropped negative or duplicate quote', async () => {
+  const m = manifest();
+  const { getSearchIndexSources } = modules.load('lib/search-index-scope.ts');
+  const [source] = await getSearchIndexSources(new AbortController().signal, m.story_index_sha256, 'generic', async () => Response.json(m));
+  assert.equal(structuredClone(source).readingProse.size, 8);
+  const h = await workerHarness(m);
+  let sequence = 0;
+  for (const [suffix, query, present] of [
+    ['narb01','看来不像是摔伤',true], ['narb01','看来摔伤的吧',false],
+    ['narb04','反正我也就不到一个月命了',true], ['narb04','帮你要是把小姐',false],
+    ['nar3_00','这就是这个世界的真理',true], ['nara00','掌握与绝望抗争',true],
+    ['nard01','但是老爷爷总是',true],
+  ]) {
+    h.send({type:'search', sequence:++sequence, query, includeJapanese:false});
+    const result = await h.wait(x => x.type === 'results' && x.sequence === sequence);
+    const hit = result.matches.find(x => x[0] === 'legacy-narcissu-3rd-' + suffix);
+    assert.equal(Boolean(hit),present,query);
+    if (hit) assert.ok(hit[1].replace(/[^\p{L}\p{N}]+/gu,'').includes(query));
+  }
+});
+
+test('name variants keep source spelling and voiced kana keep the whole original range', () => {
+  const { normalizeSearchText, splitHighlightSegments, findNormalizedRanges } = modules.load('lib/search.ts');
+  for (const [body, query, expected] of [
+    ['「瀨津美……」', '濑津美', '瀨津美'], ['𠮷・濑～津～美！', '瀨津美', '濑～津～美'],
+    ['ﾋﾞﾆｰﾙテープ', 'ビニール', 'ﾋﾞﾆｰﾙ'], ['白いビニール', 'ﾋﾞﾆｰﾙ', 'ビニール'],
+    ['前𠮷後', '𠮷', '𠮷'], ['ハ\u309aパ', 'パ', 'ハ\u309a'],
+  ]) {
+    const pieces = splitHighlightSegments(body, query);
+    assert.equal(pieces.map(x => x.text).join(''), body);
+    assert.equal(pieces.find(x => x.highlight)?.text, expected);
+  }
+  assert.notEqual(normalizeSearchText('瀬田'), normalizeSearchText('濑田'));
+  for (const typo of ['赖津美', '濑当美']) assert.equal(findNormalizedRanges(typo, '濑津美').length, 0);
+});
+test('body hits survive speaker removal, punctuation and cross-edition name variants', async () => {
+  const m = manifest(), h = await workerHarness(m), entries = JSON.parse(indexBytes(m));
+  const normalize = modules.load('lib/search.ts').normalizeSearchText;
+  let sequence = 0;
+  for (const [query, includeJapanese] of [['濑津美',false],['瀨津美',false],['ﾋﾞﾆｰﾙ',true]]) {
+    h.send({type:'search', sequence:++sequence, query, includeJapanese});
+    const result = await h.wait(x => x.type === 'results' && x.sequence === sequence);
+    const q = normalize(query);
+    const ids = [...new Set(entries.filter(e => (includeJapanese || e.l === 'cn') && normalize(e.c).includes(q)).map(e => e.id))];
+    assert.deepEqual(result.matches.map(([id]) => id), ids);
+    assert.ok(ids.includes('legacy-narcissu-3rd-nar2_20'));
+    for (const [id, snippet] of result.matches) assert.ok(normalize(snippet).includes(q), id);
+  }
+});
 test('local worker failures stay local and can retry after a failed request', async () => {
   const h=await workerHarness(manifest(),true);h.send({type:'search',sequence:1,query:'病院',includeJapanese:true});await h.wait(x=>x.type==='error'&&x.sequence===1);
   h.send({type:'search',sequence:2,query:'病院',includeJapanese:true});await h.wait(x=>x.type==='error'&&x.sequence===2);assert.equal(h.urls.length,2);
@@ -87,9 +148,9 @@ function homeGrouping(bindings) {
   const filename=path.join(classicApp,'app/page.tsx'),source=fs.readFileSync(filename,'utf8');const tree=ts.createSourceFile(filename,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let found;
   const visit=n=>{if(ts.isVariableDeclaration(n)&&n.name.getText(tree)==='{ categories, displayedGroups }')found=n;ts.forEachChild(n,visit);};visit(tree);assert.ok(found);
   return modules.compile(`const ${found.getText(tree)};export {categories,displayedGroups};`,filename,{
-    useMemo:fn=>fn(),enrichedStories:stories,lastCategory:'main_story',normalizedQuery:'',searchMode:'title',textMatches:{},onlyNeedsReview:false,
+    useMemo:fn=>fn(),enrichedStories:stories,lastCategory:'main_story',normalizedQuery:'',searchTerm:bindings.normalizedQuery ?? '',searchMode:'title',textMatches:{},onlyNeedsReview:false,
     selectedCategories:new Set(['main_story']),sourceConnections:new Map(),ALL_SOURCE_CONNECTION:new Set(['all']),storyMatchesCategorySourceFilters:()=>true,
-    ...modules.load('lib/search.ts'),...modules.load('lib/generic-search-catalog.ts'),...modules.load('lib/category-order.ts'),...modules.load('lib/native-story-navigation.ts'),
+    ...modules.load('lib/search.ts'),...modules.load('lib/story-search-link.ts'),...modules.load('lib/generic-search-catalog.ts'),...modules.load('lib/category-order.ts'),...modules.load('lib/native-story-navigation.ts'),
     NATURAL_COLLATOR:new Intl.Collator(['zh-CN','ja-JP'],{numeric:true}),searchJp:false,...bindings,
   });
 }
@@ -103,7 +164,9 @@ test('actual home grouping exposes all three games and the separate text archive
   assert.equal(homeGrouping({enrichedStories:[artificial],selectedCategories:all,normalizedQuery:'日本語固有名',searchJp:false}).displayedGroups.length,0);
   assert.equal(homeGrouping({enrichedStories:[artificial],selectedCategories:all,normalizedQuery:'日本語固有名',searchJp:true}).displayedGroups.length,1);
   assert.equal(homeGrouping({selectedCategories:new Set(['character_story']),normalizedQuery:'任意',searchMode:'content',textMatches:{[stories[0].id]:'任意'}}).displayedGroups.length,0);
-  assert.equal(homeGrouping({selectedCategories:all,normalizedQuery:'任意',searchMode:'all',textMatches:{[stories[0].id]:'任意'}}).displayedGroups.length,1);
+  const { displayedGroups } = homeGrouping({selectedCategories:all,normalizedQuery:'任意',searchMode:'all',textMatches:{[stories[0].id]:'任意'}});
+  assert.equal(displayedGroups.length,1);
+  assert.equal(displayedGroups[0].searchHash, '#find=' + encodeURIComponent('任意'));
 });
 test('actual home uses formal progress/retry client and all-work selection without old game switch or global label mutation', () => {
   const p=fs.readFileSync(path.join(classicApp,'app/page.tsx'),'utf8'),layout=fs.readFileSync(path.join(classicApp,'app/layout.tsx'),'utf8');

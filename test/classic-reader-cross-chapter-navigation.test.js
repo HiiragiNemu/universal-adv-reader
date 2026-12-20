@@ -52,3 +52,63 @@ test('cross-chapter metadata rejects unsafe routes, duplicate ids, invalid local
     cross_chapter_relations: { ...relation },
   }]), /cross_chapter_relations/u);
 });
+
+const { indexIrisLocations, crossChapterRelationForRow, nativeChapterRelationHref } =
+  classicModules().load('lib/native-section-anchors.ts');
+
+test('Iris 06/07 sentence links match all 46 CN and 45 JP native sources, not the chapter header', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(publicRoot, 'native-reader-revisions.json'), 'utf8'));
+  const revision = registry.entries[target.source_identity];
+  const review = JSON.parse(fs.readFileSync(path.join(publicRoot, revision.path), 'utf8')).translationReview.rows;
+  const before = structuredClone([source, target]);
+  const cn = indexIrisLocations(source, stories), jp = indexIrisLocations(target, stories);
+  const groups = new Map();
+  for (const id of target.cross_chapter_relations[0].source_event_ids) {
+    const reviewed = review['["mjo/narcissu3/scenario.arc.unpacked/nar3_07","main"]/' + id];
+    const [origin] = reviewed.sources;
+    assert.equal(origin.identity, source.source_identity);
+    assert.equal(reviewed.state, 'reviewed');
+    const key = origin.eventIds.join(',');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(id);
+  }
+  assert.equal(groups.size, 44);
+  assert.equal(cn.size, 46);
+  assert.equal(jp.size, 45);
+  for (const [ids, events] of groups) {
+    const cnIds = ids.split(',');
+    const forward = {cn:{text:'句'}, cnSlot:{eventIds:cnIds}};
+    const reverse = {jp:{text:'文'}, jpSlot:{eventIds:events}};
+    assert.equal(nativeChapterRelationHref(crossChapterRelationForRow(source, forward, cn)),
+      '/reader/' + target.id + '#source-jp-' + events[0]);
+    assert.equal(nativeChapterRelationHref(crossChapterRelationForRow(target, reverse, jp)),
+      '/reader/' + source.id + '#source-cn-' + cnIds[0]);
+    for (const id of cnIds) assert.equal(cn.get(id).target_event_id, events[0]);
+    for (const id of events) assert.equal(jp.get(id).target_event_id, cnIds[0]);
+  }
+  assert.deepEqual([source, target], before);
+  assert.equal(nativeChapterRelationHref(source.cross_chapter_relations[0]), '/reader/' + target.id + '#source-jp-mjo-c5');
+});
+
+test('Iris row hints require both intact scene lists, one unambiguous group and the original source language', () => {
+  const row = { cn: { text:'句' }, cnSlot: {eventIds:['mjo-5f5d']} };
+  const links = indexIrisLocations(source, stories);
+  for (const invalid of [{...row, jp:{text:'文'}}, {jp:row.cn, jpSlot:row.cnSlot},
+    ...[['mjo-5f5d','mjo-5ef6'], ['mjo-5f5d','mjo-5f5d'], ['mjo-absent'], []]
+      .map(eventIds => ({...row,cnSlot:{eventIds}}))]) {
+    assert.equal(crossChapterRelationForRow(source, invalid, links), undefined);
+  }
+  for (const modify of [
+    (s, t) => t.cross_chapter_relations[0].source_event_ids.reverse(),
+    (s, t) => { t.source_identity = 'narcissu-iris/nar3_07'; },
+    (s, t) => { s.cross_chapter_relations[0].target_event_id = 'mjo-1138'; },
+    (s, t) => { s.cross_chapter_relations[0].source_locale = 'ja-JP'; },
+    (s, t) => { t.cross_chapter_relations = []; },
+  ]) {
+    const [s, t] = structuredClone([source, target]);
+    modify(s,t);
+    assert.equal(crossChapterRelationForRow(s, row, indexIrisLocations(s, [s,t])), undefined);
+  }
+  assert.equal(crossChapterRelationForRow(source, row, indexIrisLocations(source, [])), undefined);
+  assert.equal(indexIrisLocations({id:'another'}, stories), undefined);
+});

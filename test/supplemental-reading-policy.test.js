@@ -4,6 +4,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
 import {classicApp} from '../test-support/classic-module-loader.js';
+import {isSupplementalText,supplementalComparison,supplementalReadingLines} from '../apps/classic-reader/lib/supplemental-text.ts';
 import {parseStoryContent} from '../apps/classic-reader/lib/story-parser.ts';
 import {buildCurrentGenericProgress,loadCurrentGenericProgress} from '../apps/classic-reader/lib/generic-progress-server.ts';
 const pub=path.resolve(process.env.ADV_CLASSIC_PUBLIC_ROOT??path.join(classicApp,'public'));
@@ -45,6 +46,26 @@ test('each supplied paragraph remains a separate source-bound reading row with n
  }
 });
 
+test('direct supplemental links keep unmerged paragraphs before and after the index; only the final transcription loses its prefixes in reading mode',async()=>{
+ for(const story of index){
+  const expected=story.source_format==='supplemental-text/v1';
+  assert.equal(isSupplementalText(story.id,false),expected,story.id);
+  assert.equal(isSupplementalText(story.id,false,story.source_format),expected,story.id);
+  assert.equal(isSupplementalText(story.id,true),false);
+ }
+ const id='legacy-narcissu-texts-bride-012',source=manifest.entries.find(e=>e.id===id);
+ const events=parseStoryContent((await read(source.path)).toString('utf8'),{mergeConsecutiveTextLines:false}).lines.filter(x=>!x.isHeader);
+ const copy=structuredClone(events),view=supplementalReadingLines(id,events);
+ assert.equal(view.length,202);
+ assert.deepEqual(view.map(x=>x.text),source.paragraphs.map(p=>p.original.trim().replace(/^\[0-F-\d{4}\][ \t　]*/gm,'')));
+ assert.equal(view[21].text.split('\n').length,2);
+ assert.equal(view[21].text.includes('反面教材'),true);
+ assert.deepEqual(events,copy);
+ assert.equal(supplementalReadingLines('legacy-narcissu-texts-bride-011',events),events);
+ assert.deepEqual(supplementalReadingLines(id,view),view);
+ assert.equal(supplementalReadingLines(id,[{speaker:'旁白',text:'原注 [0-F-0012]'}])[0].text,'原注 [0-F-0012]');
+});
+
 test('single-newline novel and Himeko editions never collapse a whole chapter into one narration cell',()=>{
  for(const source of manifest.sources.filter(s=>['novel1','himeko'].includes(s.id))){
   const records=manifest.entries.filter(e=>e.sourceSha256===source.sha256);
@@ -79,4 +100,40 @@ test('native projection separates two pending and six relocated Japanese rows fr
   assert.equal(missing,0,e.identity+' has no unexplained Chinese gap');
   const s=index.find(s=>s.id===e.id);assert.equal(s.reviewed_rows,e.reviewedRows);assert.equal(s.pending_review_rows,e.pendingReviewRows);assert.equal(s.progress_rows,e.rows);
  }
+});
+
+test('edition notes are scoped to the unchanged archive and link to real playable-edition CN events',async()=>{
+ const found=index.map(story=>[story,supplementalComparison(story,index)]).filter(([,link])=>link);
+ const first = new Map([
+  ['one-003', ['nar1_01', 'mjo-5099']],
+  ['one-013', ['nar1_06', 'mjo-19a8']],
+  ['one-014', ['nar1_06', 'mjo-4954']],
+  ['one-016', ['nar1_07', 'mjo-5513']],
+ ]);
+ assert.equal(found.length,4 + first.size);
+ assert.equal(found.filter(([s])=>s.source_identity.startsWith('narcissu-texts/bride-')).length,4);
+ for(const [story,link]of found){
+  const [route,anchor]=link.href.split('#');
+  const target=index.find(s=>'/reader/'+s.id===route);
+  assert.ok(target?.has_cn && target.has_jp);
+  const doc=await json('data/legacy-vn/'+target.source_identity+'.routes.json');
+  const cn=doc.variantRoutes.find(v=>v.variantId===doc.chineseVariantId);
+  const hits=cn.sections.flatMap(s=>s.events).filter(e=>'source-cn-'+e.eventId===anchor);
+  assert.equal(hits.length,1);
+  const piece=story.source_identity.split('/').at(-1);
+  if(first.has(piece)){
+   const [script,event]=first.get(piece);
+   assert.equal(target.source_identity,'narcissu-3rd/'+script);
+   assert.equal(hits[0].eventId,event);
+   const voices=hits[0].cues?.filter(c=>c.kind==='voice').map(c=>c.raw.sourceKey)??[];
+   assert.deepEqual(voices,piece==='one-014'?['nv310']:[]);
+   const other=index.find(s=>s.source_identity==='narcissu-texts/bride-005');
+   assert.equal(supplementalComparison({...story,supplement_source:other.supplement_source},index),undefined);
+   first.delete(piece);
+  }
+  assert.equal(supplementalComparison({...story,supplement_source:{...story.supplement_source,sha256:'changed'}},index),undefined);
+  assert.equal(supplementalComparison(story,index.filter(s=>s!==target)),undefined);
+  assert.equal(supplementalComparison({...story,source_format:'other'},index),undefined);
+ }
+ assert.equal(first.size,0);
 });

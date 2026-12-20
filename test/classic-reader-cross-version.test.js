@@ -43,8 +43,8 @@ function fixture(story) {
 function manifest(f) { return JSON.parse(read(`/data/legacy-vn/${f.route.canonicalStoryId}.alignment.json`)); }
 function actualPage(f, document, mode = 'split') {
   return modules.fragments('app/reader/[id]/page.tsx', [
-    'activeLegacyVoiceSlot', 'currentNativeCorrespondence', 'nativeAlignmentState', 'nativeCounterpartState', 'nativePresentationState', 'cnVoiceSlots', 'jpVoiceSlots', 'renderList', 'activeVoiceSlots',
-  ], { ...routing, ...alignment(), ...cross(), ...modules.load('lib/native-section-anchors.ts'),
+    'activeLegacyVoiceSlot', 'currentNativeCorrespondence', 'nativeAlignmentState', 'nativeCounterpartState', 'mergedNativeRows', 'nativePresentationState', 'cnVoiceSlots', 'jpVoiceSlots', 'renderList', 'activeVoiceSlots',
+  ], { ...routing, ...alignment(), ...cross(), ...modules.load('lib/native-section-anchors.ts'), ...modules.load('lib/native-prose.ts'),
     currentStory: stories.find(story => story.source_identity === f.route.canonicalStoryId),
     currentNativeEditSource: null, nativeEditState: { error: '' }, ...modules.load('lib/native-reader-revision.ts'), useMemo: fn => fn(), legacyVoiceRoute: f.route,
     cnEventLines: f.cn, jpEventLines: f.jp, cnSource: { raw: f.cnText }, jpSource: { raw: f.jpText },
@@ -60,6 +60,11 @@ fs.mkdirSync(path.join(root, 'work/test-results'), { recursive: true });
 
 test('effective cross-version sidecars bind exact source bytes and independently cover every native body, choice and raw editor key', async () => {
   const x = cross(), a = alignment(), tested = [];
+  const recovered = [];
+  const expectedReadings = new Set([
+    'nar3_00/2d6', 'nara00/ac', 'narb01/25ee', 'narb03/5df7', 'narb04/24c1',
+    'narb04/3503', 'narb10/6725', 'nard00/1d26', 'nard01/5d83',
+  ]);
   for (const story of stories) {
     const f = fixture(story);
     assertSelectedSourceVariants(story, f.route, sources);
@@ -120,7 +125,28 @@ test('effective cross-version sidecars bind exact source bytes and independently
     }
     const state = actualPage(f, sidecar);
     assert.equal(state.nativeAlignmentState.error, '');
-    assert.deepEqual(state.renderList, compact);
+    // Keep the all-row comparison independent of the UI projection table.
+    // Read the original operand at the exact reviewed event; no other field,
+    // language, audio slot, chapter or body may change.
+    const expectedDisplay = compact.map(row => {
+      const ids = row.cnSlot?.eventIds;
+      if (ids?.length !== 1 || !story.source_identity.startsWith('narcissu-3rd/')) return row;
+      const key = story.source_identity.split('/')[1] + '/' + ids[0].slice(4);
+      if (!expectedReadings.has(key)) return row;
+      const original = JSON.parse(read(routing.legacyVoiceRoutePath(story.source_identity)));
+      const event = original.variantRoutes.find(v => v.variantId === original.chineseVariantId)
+        .sections.flatMap(section => section.events).find(e => e.eventId === ids[0]);
+      const ruby = event.source.nativeUnit.ruby[0], insert = ruby.reading.trim();
+      let text = row.cn.text.replace(ruby.text, insert + ruby.text);
+      if (key === 'nar3_00/2d6') {
+        text = '我想\n' + insert + '任何人、任何事物，都绝对逃避不了的真理。';
+        assert.ok(read('data/legacy-vn/narcissu-texts/iris-001_cn.txt').replaceAll('\\n','\n').includes(text));
+      }
+      if (key === 'narb04/3503') text = '「嘛，' + insert + row.cn.text.split('」')[1].replaceAll('　','') + '」';
+      recovered.push(key);
+      return { ...row, cn: { ...row.cn, text } };
+    });
+    assert.deepEqual(state.renderList, expectedDisplay);
     const edits = a.seedNativeEditableLines(rows, 'current');
     assert.deepEqual(edits.map(line => line.nativeAlignmentKey), rows.flatMap(row => row.nativeKeys));
     const applied = a.applyNativeEditedLines(rows, [...edits].reverse());
@@ -136,6 +162,7 @@ test('effective cross-version sidecars bind exact source bytes and independently
     assert.equal(JSON.stringify(f), before, 'source text, speakers, control graph and cue identities remain unchanged');
   }
   const expected = [...sources.entries()].filter(([, source]) => requiresParallelNativeCorrespondence(source)).map(([identity]) => identity).sort();
+  assert.deepEqual(recovered.sort(), [...expectedReadings].sort());
   assert.deepEqual(tested.sort(), expected, 'every effective source requiring cross-version evidence was checked');
 });
 

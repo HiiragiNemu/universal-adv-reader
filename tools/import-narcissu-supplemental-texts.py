@@ -57,6 +57,12 @@ def paragraph_blocks(code, segment):
  if code in {'novel1', 'himeko'}:
   return [line for line in segment.split('\n') if line.strip()]
  return [block for block in re.split(r'\n\s*\n', segment) if block.strip()]
+def transcript_text(code, block):
+ display=block.strip()
+ tag=r'\[(?:\d+-\d+-\d+|0-F-\d{4})\]' if code=='bride' else r'\[\d+-\d+-\d+\]'
+ codes=re.findall(tag,display)
+ if code=='bride':display=re.sub(r'(?m)^\s*'+tag+r'\s*','',display)
+ return display,codes
 def encode(s):return s.replace('\\','\\\\').replace('\n','\\n')
 def main():
  if len(sys.argv)!=2:raise SystemExit('Usage: python tools/import-narcissu-supplemental-texts.py CANDIDATE_PUBLIC')
@@ -77,8 +83,7 @@ def main():
    for block in blocks:
     # Lossless original bytes above retain every code and line. Presentation only
     # removes a clearly marked transcription id, never its associated text.
-    display=block.strip();codes=re.findall(r'\[\d+-\d+-\d+\]',display)
-    if code=='bride':display=re.sub(r'(?m)^\s*\[\d+-\d+-\d+\]\s*','',display)
+    display,codes=transcript_text(code,block)
     speaker='旁白';body=display
     if code=='iris':
      m=re.match(r'^([^：:\n]{1,12})[：:]\s*(.+)$',display,re.S)

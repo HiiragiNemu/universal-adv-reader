@@ -1,3 +1,5 @@
+import { bindSearchProse, type SearchProse } from './native-prose.ts';
+
 export type SearchIndexScope = 'generic';
 
 export type SearchIndexChunk = {
@@ -16,6 +18,7 @@ type SearchIndexManifestV1 = {
 
 type SearchIndexManifestV2 = Omit<SearchIndexManifestV1, 'version'> & {
   version: 2;
+  sources?: unknown;
   chunk_bytes: number;
   chunks: SearchIndexChunk[];
 };
@@ -31,6 +34,7 @@ export type SearchIndexSource = Pick<
   version: 1 | 2;
   chunk_bytes?: number;
   chunks?: SearchIndexChunk[];
+  readingProse?: SearchProse;
 };
 
 export const SEARCH_INDEX_SCOPE_CONFIG: Record<
@@ -113,6 +117,7 @@ const sourceFromManifest = (
     ? {
         chunk_bytes: manifest.chunk_bytes,
         chunks: manifest.chunks,
+        readingProse: bindSearchProse(manifest.sources),
       }
     : {}),
 });

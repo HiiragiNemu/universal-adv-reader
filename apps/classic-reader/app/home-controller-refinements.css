@@ -549,7 +549,7 @@ html[data-reader-theme='dark'][data-night-phosphor] body .magi-floating-window[d
 }
 
 /* Each theme keeps an actual text-metric lane; no overlay or opaque metric bar. */
-html body .magi-reader-root:is(.magi-reader-theme-paper,.magi-reader-theme-green,.magi-reader-theme-light) .magi-reader-document [data-lines-cn] {
+html body .magi-reader-root:is(.magi-reader-theme-paper,.magi-reader-theme-green,.magi-reader-theme-light) .magi-reader-document .magi-reader-text-row {
   padding-top: 19px !important;
 }
 

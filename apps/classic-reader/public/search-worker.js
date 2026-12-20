@@ -7,6 +7,7 @@ const MAX_MANIFEST_CHUNK_BYTES = 1024 * 1024;
 const MAX_INDEX_ENTRY_CHARS = 1024 * 1024;
 
 let sources = [];
+let readingProse;
 let entries = null;
 let loadingPromise = null;
 let activeLoadController = null;
@@ -20,14 +21,15 @@ const normalize = (value) => {
   for (const character of String(value ?? '').normalize('NFKC').toLocaleLowerCase()) {
     if (/[\p{L}\p{N}]/u.test(character)) result += character;
   }
-  return result;
+  // Match lib/search.ts without altering stored names, snippets or exports.
+  return result.replaceAll('瀨', '濑');
 };
 
-const cleanContent = (value) =>
+const cleanContent = (value, keepSpeaker = false) =>
   String(value ?? '')
     .replace(/\\n/g, ' ')
     .replace(/[@\n\r]/g, ' ')
-    .replace(/(^|\s)[^:：\s]+[:：]\s*/g, ' ')
+    .replace(/(^|\s)[^:：\s]+[:：]\s*/g, text => keepSpeaker ? text : ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -374,7 +376,10 @@ const validateCompactEntry = (entry) => {
   ) {
     throw new Error('索引条目格式不正确');
   }
-  return { id: entry.id, c: entry.c, l: entry.l };
+  // Project after validating the raw index. No extra per-query work or
+  // second copy of the full text; the cached chunks stay byte-identical.
+  const text = entry.l === 'cn' ? readingProse?.get(entry.id)?.get(entry.c) : undefined;
+  return { id: entry.id, c: text ?? entry.c, l: entry.l };
 };
 
 const isJsonWhitespace = (character) =>
@@ -764,6 +769,27 @@ const loadIndex = async () => {
   }
 };
 
+// Called once per matching story, never for every row in the index.
+const excerpt = (value, query, matchAt) => {
+  // A normalized offset can be far from the original in punctuated dialogue.
+  // Prefer the old short excerpt, but only if it still explains the hit.
+  const brief = cleanContent(value.slice(Math.max(0, matchAt - 24), matchAt + query.length + 48));
+  if (normalize(brief).includes(query)) return brief;
+
+  let start = 0, end = 0, length = 0;
+  while (end < value.length && length < matchAt + query.length) {
+    const pos = end;
+    end += value.codePointAt(end) > 0xffff ? 2 : 1;
+    if (/[\u3099\u309a\uff9e\uff9f]/u.test(value.charAt(end))) end++;
+    if (length <= matchAt) start = pos;
+    length += normalize(value.slice(pos, end)).length;
+  }
+  // The speaker itself may be the only match. Do not strip it in that case.
+  const raw = value.slice(Math.max(0, start - 24), end + 48);
+  const body = cleanContent(raw);
+  return normalize(body).includes(query) ? body : cleanContent(raw, true);
+};
+
 const search = async ({ sequence, query, includeJapanese }) => {
   latestSequence = Math.max(latestSequence, sequence);
   try {
@@ -783,19 +809,14 @@ const search = async ({ sequence, query, includeJapanese }) => {
         const entry = index[indexPosition];
         if ((!includeJapanese && entry.l === 'jp') || matchedIds.has(entry.id)) continue;
 
-        const normalizedContent = normalize(entry.c);
+        // Older indexes include the final chapter's transcription IDs, not dialogue.
+        const content = entry.id === 'legacy-narcissu-texts-bride-012' && entry.l === 'cn'
+          ? entry.c.replace(/^(旁白：)?\[0-F-\d{4}\][ \t　]*/gm, '$1') : entry.c;
+        const normalizedContent = normalize(content);
         const matchAt = normalizedContent.indexOf(normalizedQuery);
         if (matchAt < 0) continue;
 
-        // The normalized offset is only a positioning hint. Keeping a little
-        // extra context makes snippets useful even with full-width characters.
-        const approximateAt = Math.min(matchAt, entry.c.length);
-        const start = Math.max(0, approximateAt - 24);
-        const endAt = Math.min(entry.c.length, approximateAt + query.length + 48);
-        matches.push([
-          entry.id,
-          cleanContent(entry.c.slice(start, endAt)),
-        ]);
+        matches.push([entry.id, excerpt(content, normalizedQuery, matchAt)]);
         matchedIds.add(entry.id);
 
         if (matches.length >= SEARCH_RESULT_LIMIT) {
@@ -839,6 +860,8 @@ self.addEventListener('message', (event) => {
     sources = Array.isArray(message.sources)
       ? message.sources.map(sanitizeSource).filter(Boolean)
       : [];
+    const prose = message.sources?.[0]?.readingProse;
+    readingProse = prose instanceof Map ? prose : undefined;
     initialized = true;
     const queuedSearch = pendingSearch;
     pendingSearch = null;
